@@ -9,8 +9,226 @@
     <meta property="og:description" content="2027 釜山 Family Trip。Bu想San班，就去釜山！">
     <meta property="og:url" content="https://huanavov.github.io/Hua/">
     <meta property="og:type" content="website">
-    <!-- Apple Touch Icon -->
-    <link id="appleTouchIcon" rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23F6F2EA'/><circle cx='22' cy='26' r='7' fill='%23F2CBCB' opacity='0.75'/><path d='M 62 24 Q 67 20 72 24 Q 77 20 82 24' stroke='%238C8278' stroke-width='2' stroke-linecap='round' fill='none'/><path d='M0 64 Q 25 60 50 64 T 100 64 L 100 100 L 0 100 Z' fill='%236B9AC4' opacity='0.35'/><path d='M0 70 Q 25 66 50 70 T 100 70 L 100 100 L 0 100 Z' fill='%233B719F'/><path d='M0 78 Q 25 74 50 78 T 100 78 L 100 100 L 0 100 Z' fill='%2328537A'/><line x1='21' y1='58' x2='21' y2='80' stroke='%237D736A' stroke-width='2.6'/><line x1='51' y1='58' x2='51' y2='80' stroke='%237D736A' stroke-width='2.6'/><line x1='81' y1='58' x2='81' y2='80' stroke='%237D736A' stroke-width='2.6'/><path d='M 14 58 L 14 38 L 36 58 Z' fill='none' stroke='%238C8278' stroke-width='2.5'/><line x1='14' y1='46' x2='36' y2='58' stroke='%238C8278' stroke-width='1.5'/><path d='M 80 58 L 80 42 L 85 42 L 85 46 L 82.5 46 L 82.5 58' fill='%238C8278'/><circle cx='82.5' cy='37' r='3.2' fill='%23D96B53'/><line x1='12' y1='58' x2='89' y2='58' stroke='%235C544C' stroke-width='3'/><line x1='12' y1='60' x2='89' y2='60' stroke='%23B5A89E' stroke-width='1.2'/><rect x='31' y='47' width='18' height='10' rx='4' fill='%23D96B53'/><rect x='52' y='47' width='18' height='10' rx='4' fill='%23E6B84D'/><rect x='35' y='50' width='10' height='4' rx='1' fill='%23FFFFFF'/><rect x='56' y='50' width='10' height='4' rx='1' fill='%23FFFFFF'/><circle cx='36' cy='57.5' r='1.5' fill='%23222'/><circle cx='44' cy='57.5' r='1.5' fill='%23222'/><circle cx='57' cy='57.5' r='1.5' fill='%23222'/><circle cx='65' cy='57.5' r='1.5' fill='%23222'/></svg>">
+    <meta name="apple-mobile-web-app-title" content="釜山·冬日遊">
+    <!-- Favicon（供桌面瀏覽器分頁顯示原版圓角 SVG 圖示） -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23F6F2EA'/><circle cx='22' cy='26' r='7' fill='%23F2CBCB' opacity='0.75'/><path d='M 62 24 Q 67 20 72 24 Q 77 20 82 24' stroke='%238C8278' stroke-width='2' stroke-linecap='round' fill='none'/><path d='M0 64 Q 25 60 50 64 T 100 64 L 100 100 L 0 100 Z' fill='%236B9AC4' opacity='0.35'/><path d='M0 70 Q 25 66 50 70 T 100 70 L 100 100 L 0 100 Z' fill='%233B719F'/><path d='M0 78 Q 25 74 50 78 T 100 78 L 100 100 L 0 100 Z' fill='%2328537A'/><line x1='21' y1='58' x2='21' y2='80' stroke='%237D736A' stroke-width='2.6'/><line x1='51' y1='58' x2='51' y2='80' stroke='%237D736A' stroke-width='2.6'/><line x1='81' y1='58' x2='81' y2='80' stroke='%237D736A' stroke-width='2.6'/><path d='M 14 58 L 14 38 L 36 58 Z' fill='none' stroke='%238C8278' stroke-width='2.5'/><line x1='14' y1='46' x2='36' y2='58' stroke='%238C8278' stroke-width='1.5'/><path d='M 80 58 L 80 42 L 85 42 L 85 46 L 82.5 46 L 82.5 58' fill='%238C8278'/><circle cx='82.5' cy='37' r='3.2' fill='%23D96B53'/><line x1='12' y1='58' x2='89' y2='58' stroke='%235C544C' stroke-width='3'/><line x1='12' y1='60' x2='89' y2='60' stroke='%23B5A89E' stroke-width='1.2'/><rect x='31' y='47' width='18' height='10' rx='4' fill='%23D96B53'/><rect x='52' y='47' width='18' height='10' rx='4' fill='%23E6B84D'/><rect x='35' y='50' width='10' height='4' rx='1' fill='%23FFFFFF'/><rect x='56' y='50' width='10' height='4' rx='1' fill='%23FFFFFF'/><circle cx='36' cy='57.5' r='1.5' fill='%23222'/><circle cx='44' cy='57.5' r='1.5' fill='%23222'/><circle cx='57' cy='57.5' r='1.5' fill='%23222'/><circle cx='65' cy='57.5' r='1.5' fill='%23222'/></svg>">
+    <!-- Apple Touch Icon：iOS 加入主畫面不支援 SVG，改由下方同步 Canvas 腳本生成 180x180 不透明 PNG -->
+    <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180">
+    <script>
+        (function () {
+            // 依據原版 SVG 座標同步繪製 180x180 PNG 圖示，避免 iOS Safari 忽略 SVG 或將圓角透明區補成黑邊
+            function traceRoundRect(ctx, x, y, w, h, r) {
+                ctx.beginPath();
+                ctx.moveTo(x + r, y);
+                ctx.lineTo(x + w - r, y);
+                ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+                ctx.lineTo(x + w, y + h - r);
+                ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+                ctx.lineTo(x + r, y + h);
+                ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+                ctx.lineTo(x, y + r);
+                ctx.quadraticCurveTo(x, y, x + r, y);
+                ctx.closePath();
+            }
+
+            function renderBusanIconPng(size, rounded) {
+                var canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                var ctx = canvas.getContext('2d');
+                if (!ctx) return '';
+
+                ctx.scale(size / 100, size / 100);
+
+                // iOS 主畫面圖示由系統裁切圓角，須使用滿版不透明背景；瀏覽器分頁備援則裁切圓角
+                if (rounded) {
+                    traceRoundRect(ctx, 0, 0, 100, 100, 22);
+                    ctx.clip();
+                }
+
+                // 奶油底色
+                ctx.fillStyle = '#F6F2EA';
+                ctx.fillRect(0, 0, 100, 100);
+
+                // 左上淡粉太陽
+                ctx.save();
+                ctx.globalAlpha = 0.75;
+                ctx.fillStyle = '#F2CBCB';
+                ctx.beginPath();
+                ctx.arc(22, 26, 7, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+
+                // 右上海鷗
+                ctx.strokeStyle = '#8C8278';
+                ctx.lineWidth = 2;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(62, 24);
+                ctx.quadraticCurveTo(67, 20, 72, 24);
+                ctx.quadraticCurveTo(77, 20, 82, 24);
+                ctx.stroke();
+
+                // 三層海浪（對應原版 SVG Q 曲線與 T 平滑反射控制點）
+                ctx.save();
+                ctx.globalAlpha = 0.35;
+                ctx.fillStyle = '#6B9AC4';
+                ctx.beginPath();
+                ctx.moveTo(0, 64);
+                ctx.quadraticCurveTo(25, 60, 50, 64);
+                ctx.quadraticCurveTo(75, 68, 100, 64);
+                ctx.lineTo(100, 100);
+                ctx.lineTo(0, 100);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+
+                ctx.fillStyle = '#3B719F';
+                ctx.beginPath();
+                ctx.moveTo(0, 70);
+                ctx.quadraticCurveTo(25, 66, 50, 70);
+                ctx.quadraticCurveTo(75, 74, 100, 70);
+                ctx.lineTo(100, 100);
+                ctx.lineTo(0, 100);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#28537A';
+                ctx.beginPath();
+                ctx.moveTo(0, 78);
+                ctx.quadraticCurveTo(25, 74, 50, 78);
+                ctx.quadraticCurveTo(75, 82, 100, 78);
+                ctx.lineTo(100, 100);
+                ctx.lineTo(0, 100);
+                ctx.closePath();
+                ctx.fill();
+
+                // 三根橋墩
+                ctx.strokeStyle = '#7D736A';
+                ctx.lineWidth = 2.6;
+                ctx.lineCap = 'butt';
+                [21, 51, 81].forEach(function (px) {
+                    ctx.beginPath();
+                    ctx.moveTo(px, 58);
+                    ctx.lineTo(px, 80);
+                    ctx.stroke();
+                });
+
+                // 左側橋塔三角架與斜拉線
+                ctx.strokeStyle = '#8C8278';
+                ctx.lineWidth = 2.5;
+                ctx.lineJoin = 'miter';
+                ctx.beginPath();
+                ctx.moveTo(14, 58);
+                ctx.lineTo(14, 38);
+                ctx.lineTo(36, 58);
+                ctx.closePath();
+                ctx.stroke();
+
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(14, 46);
+                ctx.lineTo(36, 58);
+                ctx.stroke();
+
+                // 右側號誌燈柱與紅燈圓點
+                ctx.fillStyle = '#8C8278';
+                ctx.beginPath();
+                ctx.moveTo(80, 58);
+                ctx.lineTo(80, 42);
+                ctx.lineTo(85, 42);
+                ctx.lineTo(85, 46);
+                ctx.lineTo(82.5, 46);
+                ctx.lineTo(82.5, 58);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#D96B53';
+                ctx.beginPath();
+                ctx.arc(82.5, 37, 3.2, 0, Math.PI * 2);
+                ctx.fill();
+
+                // 軌道橋面
+                ctx.strokeStyle = '#5C544C';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(12, 58);
+                ctx.lineTo(89, 58);
+                ctx.stroke();
+
+                ctx.strokeStyle = '#B5A89E';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(12, 60);
+                ctx.lineTo(89, 60);
+                ctx.stroke();
+
+                // 紅、黃天空膠囊車廂與車窗
+                traceRoundRect(ctx, 31, 47, 18, 10, 4);
+                ctx.fillStyle = '#D96B53';
+                ctx.fill();
+
+                traceRoundRect(ctx, 52, 47, 18, 10, 4);
+                ctx.fillStyle = '#E6B84D';
+                ctx.fill();
+
+                traceRoundRect(ctx, 35, 50, 10, 4, 1);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fill();
+
+                traceRoundRect(ctx, 56, 50, 10, 4, 1);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fill();
+
+                // 四顆車輪
+                ctx.fillStyle = '#222222';
+                [36, 44, 57, 65].forEach(function (wx) {
+                    ctx.beginPath();
+                    ctx.arc(wx, 57.5, 1.5, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                return canvas.toDataURL('image/png');
+            }
+
+            try {
+                var head = document.head || document.getElementsByTagName('head')[0];
+                var touchPng = renderBusanIconPng(180, false);
+                var tabPng = renderBusanIconPng(180, true);
+
+                if (touchPng && head) {
+                    // 移除舊 placeholder 並重新插入 PNG apple-touch-icon（含 precomposed 相容）
+                    var oldTouch = document.getElementById('appleTouchIcon');
+                    if (oldTouch && oldTouch.parentNode) oldTouch.parentNode.removeChild(oldTouch);
+
+                    var touchLink = document.createElement('link');
+                    touchLink.id = 'appleTouchIcon';
+                    touchLink.rel = 'apple-touch-icon';
+                    touchLink.sizes = '180x180';
+                    touchLink.type = 'image/png';
+                    touchLink.href = touchPng;
+                    head.appendChild(touchLink);
+
+                    var preLink = document.createElement('link');
+                    preLink.rel = 'apple-touch-icon-precomposed';
+                    preLink.sizes = '180x180';
+                    preLink.type = 'image/png';
+                    preLink.href = touchPng;
+                    head.appendChild(preLink);
+                }
+
+                if (tabPng && head) {
+                    // 舊版 Safari 分頁 icon PNG 備援
+                    var pngIcon = document.createElement('link');
+                    pngIcon.rel = 'icon';
+                    pngIcon.type = 'image/png';
+                    pngIcon.sizes = '180x180';
+                    pngIcon.href = tabPng;
+                    head.appendChild(pngIcon);
+                }
+            } catch (err) {}
+        })();
+    </script>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
     <!-- GSAP & TextPlugin -->
@@ -70,7 +288,7 @@
             background-color: var(--bg-color);
             color: var(--ink-color);
             line-height: 1.65;
-            padding-bottom: 120px;
+            padding-bottom: 92px;
             min-height: 100vh;
             width: 100%;
             margin: 0 auto;
@@ -85,11 +303,11 @@
             max-width: 480px;
             width: 100%;
             margin: 0 auto;
-            padding: 20px 18px;
+            padding: 14px 18px;
             box-sizing: border-box;
         }
 
-        /* 頁首標題區（與日期標籤一起凍結視窗 Sticky） */
+        /* 頁首標題區（針對 iPhone 16 Pro / 17 / 18 Pro 精簡高度，保留中間行程視野） */
         .hero-banner {
             position: sticky;
             top: 0;
@@ -97,8 +315,8 @@
             background: rgba(252, 250, 242, 0.96);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            margin: -20px -18px 0 -18px;
-            padding: 22px 22px 10px 22px;
+            margin: -14px -18px 0 -18px;
+            padding: calc(10px + env(safe-area-inset-top, 0px)) 20px 6px 20px;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
@@ -106,33 +324,33 @@
         }
 
         .hero-subhead {
-            font-size: 0.78rem;
+            font-size: 0.68rem;
             color: var(--accent-warm);
-            letter-spacing: 1.8px;
+            letter-spacing: 1.6px;
             font-weight: 500;
-            margin: 0 0 4px 0;
-            padding: 0 0 0 0.5em;
-            line-height: 1.4;
+            margin: 0 0 1px 0;
+            padding: 0 0 0 0.45em;
+            line-height: 1.25;
             transform: translateY(1px); /* 視覺光學微調對齊 */
         }
 
         .title-group {
             display: flex;
             align-items: baseline;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
             margin: 0;
             padding: 0;
         }
 
         .hero-title {
-            font-size: 1.75rem;
+            font-size: 1.42rem;
             font-weight: 700;
             color: var(--ink-color);
             letter-spacing: 1px;
             margin: 0;
             padding: 0;
-            line-height: 1.25;
+            line-height: 1.2;
             display: inline-flex;
         }
 
@@ -147,12 +365,12 @@
             position: relative;
             display: inline-flex;
             align-items: baseline;
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             color: var(--ink-muted);
             font-weight: 400;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.3px;
             font-family: 'Noto Sans TC', sans-serif;
-            padding-top: 10px;
+            padding-top: 6px;
         }
 
         .karaoke-char {
@@ -172,8 +390,8 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: 6px;
-            height: 6px;
+            width: 5px;
+            height: 5px;
             border-radius: 50%;
             background: var(--primary-coral);
             box-shadow: 0 0 8px rgba(217, 122, 108, 0.85), 0 0 14px rgba(197, 155, 125, 0.6);
@@ -184,12 +402,12 @@
         }
 
         .hero-date {
-            font-size: 0.84rem;
+            font-size: 0.76rem;
             color: var(--ink-muted);
-            letter-spacing: 0.8px;
-            margin: 8px 0 8px 0;
+            letter-spacing: 0.6px;
+            margin: 4px 0 4px 0;
             padding: 0 0 0 1px;
-            line-height: 1.4;
+            line-height: 1.3;
             align-self: flex-start;
             text-align: left;
         }
@@ -199,13 +417,13 @@
             align-items: center;
             background: #EFEAE2;
             color: #6E655F;
-            font-size: 0.76rem;
+            font-size: 0.7rem;
             font-weight: 500;
-            padding: 4px 12px;
+            padding: 2px 10px;
             border-radius: 20px;
-            letter-spacing: 2.2px;
-            margin: 2px 0 4px 0;
-            min-height: 28px;
+            letter-spacing: 1.8px;
+            margin: 1px 0 2px 0;
+            min-height: 22px;
         }
 
         .typing-cursor {
@@ -381,16 +599,16 @@
             line-height: 1.3;
         }
 
-        /* 日期選擇 Tabs：與標題區一起凍結視窗 Sticky */
+        /* 日期選擇 Tabs：與標題區一起凍結視窗 Sticky（精簡高度） */
         .day-tabs-wrapper {
             position: sticky;
-            top: var(--hero-sticky-h, 138px);
+            top: var(--hero-sticky-h, 102px);
             z-index: 940;
             background: rgba(252, 250, 242, 0.96);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            margin: 0 -18px 22px -18px;
-            padding: 6px 18px 10px 18px;
+            margin: 0 -18px 16px -18px;
+            padding: 4px 18px 7px 18px;
             border-bottom: 1px solid #EFEAE2;
         }
         .day-tabs-row {
@@ -403,7 +621,7 @@
         .day-tab-btn {
             background: none;
             border: none;
-            padding: 6px 2px;
+            padding: 3px 2px;
             cursor: pointer;
             display: flex;
             flex-direction: column;
@@ -415,20 +633,20 @@
         }
 
         .day-tab-label {
-            font-size: 0.72rem;
+            font-size: 0.66rem;
             text-transform: uppercase;
             color: var(--ink-muted);
             letter-spacing: 0.5px;
             font-weight: 500;
-            margin-bottom: 2px;
+            margin-bottom: 1px;
         }
 
         .day-tab-date {
-            font-size: 1.15rem;
+            font-size: 1.02rem;
             font-family: 'Noto Serif TC', serif;
             font-weight: 600;
             color: var(--ink-color);
-            line-height: 1.2;
+            line-height: 1.15;
         }
 
         .day-tab-btn.active {
@@ -448,7 +666,7 @@
         .day-tab-btn::after {
             content: '';
             position: absolute;
-            bottom: -10px;
+            bottom: -7px;
             left: 20%;
             width: 60%;
             height: 2.5px;
@@ -1945,13 +2163,13 @@
         /* 凍結頂部打卡分頁列（雙子分頁切換列 + 頂部提示文字 + 通路分類篩選列） */
         .checkin-sticky-header {
             position: sticky;
-            top: var(--hero-sticky-h, 138px);
+            top: var(--hero-sticky-h, 102px);
             z-index: 930;
             background: rgba(252, 250, 242, 0.96);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            margin: -4px -18px 14px -18px;
-            padding: 8px 18px 12px 18px;
+            margin: -4px -18px 12px -18px;
+            padding: 6px 18px 9px 18px;
             border-bottom: 1px solid #EFEAE2;
         }
 
@@ -1961,17 +2179,17 @@
             background: #EFECE4;
             border: 1px solid #E5DFC9;
             border-radius: 999px;
-            padding: 4px;
+            padding: 3px;
             gap: 4px;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .checkin-mode-btn {
             background: none;
             border: none;
-            padding: 8px 12px;
+            padding: 6px 10px;
             border-radius: 999px;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 700;
             color: var(--ink-muted);
             cursor: pointer;
@@ -2015,11 +2233,12 @@
             color: var(--primary-coral);
         }
 
+        /* 微調上下 padding 為 7px 12px，在 480px 窄螢幕露出更多卡片 */
         .checkin-guide-banner {
             background: #FAF8F4;
             border: 1px solid #EFEAE2;
             border-radius: 10px;
-            padding: 10px 14px;
+            padding: 7px 12px;
             font-size: 0.78rem;
             color: var(--ink-muted);
             display: flex;
@@ -2103,12 +2322,23 @@
             z-index: 4;
         }
 
-        .shop-slide-card:hover .shop-info-panel,
+        /* 僅在有精準滑鼠懸停的裝置啟用 :hover 展開，避免 iOS 手機點擊後黏住 hover 導致面板卡住 */
+        @media (hover: hover) and (pointer: fine) {
+            .shop-slide-card:hover .shop-info-panel {
+                transform: translateY(0);
+            }
+            .shop-slide-card:hover .shop-card-visual {
+                transform: translateY(-10px) scale(1.08);
+            }
+            .shop-slide-card:hover .shop-panel-details {
+                opacity: 1;
+            }
+        }
+
         .shop-slide-card.panel-open .shop-info-panel {
             transform: translateY(0);
         }
 
-        .shop-slide-card:hover .shop-card-visual,
         .shop-slide-card.panel-open .shop-card-visual {
             transform: translateY(-10px) scale(1.08);
         }
@@ -2156,7 +2386,6 @@
             justify-content: space-between;
         }
 
-        .shop-slide-card:hover .shop-panel-details,
         .shop-slide-card.panel-open .shop-panel-details {
             opacity: 1;
         }
@@ -2399,14 +2628,14 @@
             line-height: 1.45;
         }
 
-        /* 底部導覽列 */
+        /* 底部導覽列（針對 iPhone 16 Pro / 17 / 18 Pro 適度縮小，釋放中間瀏覽空間） */
         .bottom-nav {
             position: fixed;
-            bottom: 18px;
+            bottom: max(12px, env(safe-area-inset-bottom, 12px));
             left: 50%;
             transform: translateX(-50%);
-            width: calc(100% - 32px);
-            max-width: 440px;
+            width: calc(100% - 36px);
+            max-width: 420px;
             background: rgba(253, 251, 247, 0.95);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
@@ -2416,16 +2645,16 @@
             display: flex;
             justify-content: space-around;
             align-items: center;
-            padding: 6px 6px;
+            padding: 4px 5px;
             z-index: 999;
         }
 
         .nav-indicator {
             position: absolute;
-            top: 5px;
-            bottom: 5px;
+            top: 4px;
+            bottom: 4px;
             left: 0;
-            width: 76px;
+            width: 72px;
             background: #EFEAE2;
             border: 1px solid rgba(197, 155, 125, 0.35);
             border-radius: 999px;
@@ -2442,18 +2671,20 @@
             justify-content: center;
             text-decoration: none;
             color: #7D756D;
-            font-size: 0.74rem;
+            font-size: 0.68rem;
             font-family: 'Noto Sans TC', sans-serif;
             font-weight: 400;
-            gap: 3px;
+            gap: 2px;
             cursor: pointer;
             width: 25%;
-            padding: 5px 0;
+            padding: 3px 0;
             border-radius: 999px;
             transition: color 0.25s ease;
         }
 
         .nav-item svg {
+            width: 18px;
+            height: 18px;
             stroke: #7D756D;
             stroke-width: 1.6;
             fill: none;
@@ -2484,6 +2715,384 @@
             z-index: 4000;
         }
         .toast-msg.show { opacity: 1; }
+
+        /* 商圈逛街地圖 Bottom Sheet 專屬樣式（雙區塊滑動切換＋實際地理地標） */
+        .sm-zone-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            background: #EFECE4;
+            border: 1px solid #E5DFC9;
+            border-radius: 999px;
+            padding: 3px;
+            margin-bottom: 10px;
+        }
+        .sm-zone-btn {
+            background: none;
+            border: none;
+            border-radius: 999px;
+            padding: 6px 8px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--ink-muted);
+            cursor: pointer;
+            transition: all 0.22s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .sm-zone-btn.active {
+            background: #FFFFFF;
+            color: var(--ink-color);
+            box-shadow: 0 2px 8px rgba(56, 52, 49, 0.08);
+        }
+        .sm-map-card {
+            background: #F4EFE6;
+            border: 1.5px solid #E5DFC9;
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 12px;
+            box-shadow: 0 3px 12px rgba(56, 52, 49, 0.05);
+        }
+        .sm-map-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 11px;
+            background: rgba(255, 255, 255, 0.9);
+            border-bottom: 1px solid #EAE4D8;
+            font-size: 0.71rem;
+            color: var(--ink-muted);
+            font-weight: 600;
+        }
+        .sm-topbar-title {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .sm-naver-all {
+            background: #03C75A;
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.66rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .sm-map-viewport {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background: #F6F2E9;
+            overflow: hidden;
+            touch-action: pan-y;
+        }
+        .sm-map-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            will-change: transform, opacity;
+        }
+        .sm-svg-bg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .sm-slide-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #DFD7C8;
+            color: var(--ink-color);
+            font-size: 0.95rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 15;
+            box-shadow: 0 2px 6px rgba(56, 52, 49, 0.14);
+        }
+        .sm-slide-arrow.prev { left: 6px; }
+        .sm-slide-arrow.next { right: 6px; }
+        .sm-slide-arrow.hidden { display: none; }
+        .sm-swipe-hint {
+            position: absolute;
+            right: 8px;
+            bottom: 6px;
+            background: rgba(56, 52, 49, 0.68);
+            color: #FFFFFF;
+            font-size: 0.58rem;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 999px;
+            z-index: 14;
+            pointer-events: none;
+            letter-spacing: 0.4px;
+        }
+        .sm-pin {
+            position: absolute;
+            transform: translate(-50%, -100%);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 4;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .sm-pin:hover,
+        .sm-pin.active {
+            transform: translate(-50%, -110%) scale(1.14);
+            z-index: 13;
+        }
+        .sm-pin-dot {
+            width: 21px;
+            height: 21px;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            background: var(--pin-color, #E0959E);
+            border: 1.5px solid #FFFFFF;
+            box-shadow: 0 2px 6px rgba(56, 52, 49, 0.24);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .sm-pin-num {
+            transform: rotate(45deg);
+            color: #FFFFFF;
+            font-size: 0.58rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+        .sm-pin.visited .sm-pin-dot {
+            background: #B5A89E;
+            opacity: 0.85;
+        }
+        .sm-pin-label {
+            margin-top: 2px;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--ink-color);
+            font-size: 0.55rem;
+            font-weight: 700;
+            padding: 1px 4px;
+            border-radius: 3px;
+            border: 1px solid #E5DFC9;
+            white-space: nowrap;
+            line-height: 1.15;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+        .sm-pin.active .sm-pin-label {
+            background: var(--ink-color);
+            color: #FFFFFF;
+            border-color: var(--ink-color);
+        }
+        .sm-pin.visited .sm-pin-label {
+            color: var(--ink-muted);
+            opacity: 0.85;
+        }
+        .sm-selected-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            background: #FFFFFF;
+            border-top: 1px solid #EAE4D8;
+        }
+        .sm-sel-info {
+            min-width: 0;
+            flex: 1;
+        }
+        .sm-sel-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--ink-color);
+            font-family: 'Noto Serif TC', serif;
+            line-height: 1.3;
+        }
+        .sm-sel-desc {
+            font-size: 0.72rem;
+            color: var(--ink-muted);
+            margin-top: 2px;
+            line-height: 1.4;
+        }
+        /* 早關或公休提醒：稍微淡化紅底紅字，保持醒目但不搶眼 */
+        .sm-sel-alert {
+            display: inline-block;
+            margin-top: 4px;
+            font-size: 0.66rem;
+            font-weight: 600;
+            color: #9E5245;
+            background: #FAF0EE;
+            border: 1px solid #EAD2CD;
+            padding: 1px 7px;
+            border-radius: 5px;
+            line-height: 1.35;
+        }
+        /* 一般正常營業時間（非早關/公休）：以低調清爽 🕒 柔灰字樣顯示 */
+        .sm-sel-hours {
+            display: inline-block;
+            margin-top: 3px;
+            font-size: 0.68rem;
+            font-weight: 500;
+            color: #8C827A;
+            line-height: 1.35;
+        }
+        .sm-btn-naver-go {
+            background: #03C75A;
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 6px 11px;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+        .sm-filter-row {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            scrollbar-width: none;
+        }
+        .sm-filter-row::-webkit-scrollbar { display: none; }
+        .sm-filter-chip {
+            background: #FAF6F0;
+            border: 1px solid #E5DFC9;
+            color: var(--ink-muted);
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .sm-filter-chip.active {
+            background: var(--accent-warm);
+            border-color: var(--accent-warm);
+            color: #FFFFFF;
+        }
+        .sm-shop-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .sm-shop-row {
+            background: #FFFFFF;
+            border: 1px solid #EAE4D8;
+            border-left: 4px solid var(--row-color, #E0959E);
+            border-radius: 12px;
+            padding: 11px 12px;
+            cursor: pointer;
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .sm-shop-row.active {
+            border-color: var(--accent-warm);
+            box-shadow: 0 3px 12px rgba(56, 52, 49, 0.08);
+        }
+        .sm-shop-row.visited {
+            opacity: 0.65;
+            background: #F8F5EF;
+        }
+        .sm-row-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .sm-row-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            flex: 1;
+            min-width: 0;
+        }
+        .sm-index-badge {
+            width: 21px;
+            height: 21px;
+            border-radius: 50%;
+            background: var(--row-color, #E0959E);
+            color: #FFFFFF;
+            font-size: 0.68rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .sm-name-zh {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--ink-color);
+            font-family: 'Noto Serif TC', serif;
+        }
+        .sm-shop-row.visited .sm-name-zh {
+            text-decoration: line-through;
+        }
+        .sm-name-kr {
+            font-size: 0.72rem;
+            color: var(--accent-warm);
+            font-weight: 600;
+            margin-top: 1px;
+        }
+        .sm-feature {
+            font-size: 0.73rem;
+            color: var(--ink-muted);
+            margin-top: 3px;
+            line-height: 1.45;
+        }
+        .sm-check-btn {
+            background: #FAF6F0;
+            border: 1px solid #DFD7C8;
+            color: var(--ink-muted);
+            font-size: 0.66rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .sm-shop-row.visited .sm-check-btn {
+            background: var(--primary-coral);
+            border-color: var(--primary-coral);
+            color: #FFFFFF;
+        }
+        .sm-row-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            padding-top: 7px;
+            border-top: 1px dashed #EFEAE2;
+        }
+        .sm-cat-tag {
+            font-size: 0.64rem;
+            color: #6E655F;
+            background: #EFEAE2;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        .sm-naver-sm {
+            background: rgba(3, 199, 90, 0.12);
+            border: 1px solid rgba(3, 199, 90, 0.4);
+            color: #028A3E;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
     </style>
 </head>
 <body>
@@ -2709,7 +3318,7 @@
 
                     <div class="hotel-card">
                         <div class="hotel-name">
-                            <a href="https://naver.me/xUZ2MLSG" target="_blank">L7 海雲臺 (L7 Haeundae) 🔗</a>
+                            <a href="https://naver.me/xUZ2MLSG" target="_blank" rel="noopener noreferrer">L7 海雲臺 (L7 Haeundae) 🔗</a>
                         </div>
                         <div class="hotel-subtext">2027/01/13 ~ 01/15 (2晚) · 入住 15:00後 / 退房 11:00前</div>
                         <div class="hotel-addr-box" id="addr1">부산광역시 해운대구 해운대로570번길 55</div>
@@ -2718,7 +3327,7 @@
 
                     <div class="hotel-card">
                         <div class="hotel-name">
-                            <a href="https://naver.me/xUZ2MLSG" target="_blank">Urban Groove Hotel 🔗</a>
+                            <a href="https://naver.me/GPdHlOfc" target="_blank" rel="noopener noreferrer">Urban Groove Hotel 🔗</a>
                         </div>
                         <div class="hotel-subtext">2027/01/15 ~ 01/18 (3晚) · 入住 17:00後 / 退房 12:00前</div>
                         <div class="hotel-addr-box" id="addr2">부산광역시 부산진구 황령대로17번길 18 어반그루브호텔</div>
@@ -2888,7 +3497,6 @@
                                 <button type="button" class="expense-filter-btn" data-store="超市" onclick="setShopStoreFilter('超市', this)">超市</button>
                                 <button type="button" class="expense-filter-btn" data-store="大創" onclick="setShopStoreFilter('大創', this)">大創</button>
                                 <button type="button" class="expense-filter-btn" data-store="Olive young" onclick="setShopStoreFilter('Olive young', this)">Olive young</button>
-                                <button type="button" class="expense-filter-btn" data-store="伴手禮" onclick="setShopStoreFilter('伴手禮', this)">伴手禮</button>
                                 <button type="button" class="expense-filter-btn" data-store="其他" onclick="setShopStoreFilter('其他', this)">其他</button>
                             </div>
                         </div>
@@ -3148,7 +3756,7 @@
                             <div style="font-size:0.76rem; color:var(--ink-muted); margin-top:4px; line-height:1.4;">55, Haeun-daero 570beon-gil, Haeundae-gu, Busan, Republic of Korea, 釜山, 韓國, 48094</div>
                             <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
                                 <button type="button" class="btn-copy-addr" onclick="copyText('sheetAddrL7')">複製韓文地址</button>
-                                <a href="https://naver.me/xUZ2MLSG" target="_blank" style="background:#F2EDE4; color:var(--ink-color); text-decoration:none; padding:6px 14px; border-radius:8px; font-size:0.75rem; font-weight:600;">開啟 Naver Map 導航 🔗</a>
+                                <a href="https://naver.me/xUZ2MLSG" target="_blank" rel="noopener noreferrer" style="background:#F2EDE4; color:var(--ink-color); text-decoration:none; padding:6px 14px; border-radius:8px; font-size:0.75rem; font-weight:600;">開啟 Naver Map 導航 🔗</a>
                             </div>
                         </div>
                         <div class="sheet-ticket-footer">L7 HAEUNDAE · HAEUNDAE BEACH</div>
@@ -3171,7 +3779,7 @@
                 </div>
             </div>
 
-            <!-- VIEW 3: Urban Groove Hotel -->
+            <!-- VIEW 3: Urban Groove Hotel (Day 3 住宿抽屜) -->
             <div class="sheet-view" id="sheet-view-urbangroove" style="display:none;">
                 <div class="sheet-header" style="border-left-color: #7FA98B;">
                     <div class="sheet-meta-row">
@@ -3205,7 +3813,7 @@
                             <div style="font-size:0.76rem; color:var(--ink-muted); margin-top:4px; line-height:1.4;">18, Hwangnyeong-daero 17beon-gil, Busanjin-gu, 釜山, 韓國, 47353</div>
                             <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
                                 <button type="button" class="btn-copy-addr" onclick="copyText('sheetAddrUG')">複製韓文地址</button>
-                                <a href="https://naver.me/xUZ2MLSG" target="_blank" style="background:#F2EDE4; color:var(--ink-color); text-decoration:none; padding:6px 14px; border-radius:8px; font-size:0.75rem; font-weight:600;">開啟 Naver Map 導航 🔗</a>
+                                <a href="https://naver.me/GPdHlOfc" target="_blank" rel="noopener noreferrer" style="background:#F2EDE4; color:var(--ink-color); text-decoration:none; padding:6px 14px; border-radius:8px; font-size:0.75rem; font-weight:600;">開啟 Naver Map 導航 🔗</a>
                             </div>
                         </div>
                         <div class="sheet-ticket-footer">SEOMYEON · URBAN GROOVE HOTEL</div>
@@ -3225,6 +3833,124 @@
                         <span class="ps-zh">我要辦理入住 (Check-in)</span>
                         <span class="ps-kr">체크인 부탁합니다</span>
                     </div>
+                </div>
+            </div>
+
+            <!-- VIEW 4: 天空膠囊列車 (Day 2) -->
+            <div class="sheet-view" id="sheet-view-skycapsule" style="display:none;">
+                <div class="sheet-header" style="border-left-color: #D97A6C;">
+                    <div class="sheet-meta-row">
+                        <div class="sheet-meta-left">
+                            <span class="sheet-cat-box" style="border-color:#D97A6C; color:#B84A39; background:rgba(217,122,108,0.08);">TRANSPORT</span>
+                            <span class="sheet-time-label">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                11:00 ~ 11:30
+                            </span>
+                        </div>
+                        <button type="button" class="sheet-close-btn" onclick="closeBottomSheet()">✕</button>
+                    </div>
+                    <div class="sheet-title">天空膠囊列車（해운대 블루라인파크）</div>
+                </div>
+
+                <div class="sheet-scroll-body">
+                    <div class="sheet-ticket-card sheet-stagger-item">
+                        <div class="sheet-ticket-section">
+                            <div>
+                                <div class="sheet-ticket-label">BOARDING DATE & SESSION</div>
+                                <div class="sheet-ticket-val">2027年1月14日（週四）第六場</div>
+                            </div>
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D97A6C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="4" y="3" width="16" height="16" rx="3"/>
+                                <path d="M4 11h16M12 3v8M8 19l-2 3M16 19l2 3"/>
+                            </svg>
+                        </div>
+                        <div class="sheet-ticket-section">
+                            <div>
+                                <div class="sheet-ticket-label">BOARDING TIME</div>
+                                <div class="sheet-ticket-val" style="color: var(--primary-coral);">乘車時間：11:00 ~ 11:30</div>
+                            </div>
+                        </div>
+                        <div class="sheet-ticket-section">
+                            <div>
+                                <div class="sheet-ticket-label">TICKET TYPE & ROUTE</div>
+                                <div class="sheet-ticket-val">天空膠囊單程票（3人票）</div>
+                                <div style="font-size:0.8rem; color:var(--ink-muted); font-weight:600; margin-top:3px;">從 尾浦 出發 ➔ 往 青沙浦 方向</div>
+                            </div>
+                        </div>
+                        <div class="sheet-ticket-footer">미포 (MIPO) ➔ 청사포 (CHEONGSAPO)</div>
+                    </div>
+
+                    <div class="sheet-stagger-item" style="margin-bottom: 18px;">
+                        <a href="https://tket.me/je8hFq7" target="_blank" rel="noopener noreferrer" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; height:46px; background:var(--primary-coral); color:#FFFFFF; text-decoration:none; border-radius:12px; font-weight:700; font-size:0.9rem; letter-spacing:0.8px; box-shadow:0 4px 14px rgba(217, 122, 108, 0.32);">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+                                <path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>
+                            </svg>
+                            <span>開啟電子訂單憑證 (tket.me)</span>
+                            <span style="font-size:0.82rem; opacity:0.9;">↗</span>
+                        </a>
+                    </div>
+
+                    <div class="sheet-subhead sheet-stagger-item">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>
+                        </svg>
+                        會話 (POINT & SPEAK)
+                    </div>
+
+                    <div class="point-speak-card sheet-stagger-item" style="cursor:pointer;" onclick="openFlashcard('스카이캡슐 11시 예약했습니다. 세 명이에요.', '(我們預約了11點的天空膠囊，總共三位)')">
+                        <span class="ps-zh">預約了 11 點天空膠囊，三位</span>
+                        <span class="ps-kr">스카이캡슐 11시 예약했습니다. 세 명이에요.</span>
+                    </div>
+                    <div class="point-speak-card sheet-stagger-item" style="cursor:pointer;" onclick="openFlashcard('미포 정거장 어디에 있어요?', '(請問尾浦乘車處在哪裡？)')">
+                        <span class="ps-zh">請問尾浦乘車處在哪裡？</span>
+                        <span class="ps-kr">미포 정거장 어디에 있어요?</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 5: 四大商圈逛街地圖 (海雲台/海理團路、西面/田浦、廣安里、南浦洞) -->
+            <div class="sheet-view" id="sheet-view-shoppingmap" style="display:none;">
+                <div class="sheet-header" style="border-left-color: #E0959E;">
+                    <div class="sheet-meta-row">
+                        <div class="sheet-meta-left">
+                            <span class="sheet-cat-box" style="border-color:#E0959E; color:#B05C67; background:rgba(224,149,158,0.12);">SHOPPING</span>
+                            <span class="sheet-time-label" id="smSheetSub">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                17:00
+                            </span>
+                        </div>
+                        <button type="button" class="sheet-close-btn" onclick="closeBottomSheet()">✕</button>
+                    </div>
+                    <div class="sheet-title" id="smSheetTitle">商圈逛街地圖</div>
+                </div>
+
+                <div class="sheet-scroll-body">
+                    <!-- 雙區塊切換列（可點選或左右滑動地圖） -->
+                    <div class="sm-zone-tabs sheet-stagger-item" id="smZoneTabs"></div>
+
+                    <div class="sm-map-card sheet-stagger-item">
+                        <div class="sm-map-topbar">
+                            <span class="sm-topbar-title" id="smAreaSubtitle">📍 商圈周邊</span>
+                            <a class="sm-naver-all" href="https://naver.me/xUZsGX7S" target="_blank" rel="noopener noreferrer">Naver 清單 ↗</a>
+                        </div>
+                        <div class="sm-map-viewport" id="smMapViewport">
+                            <button type="button" class="sm-slide-arrow prev" id="smPrevZoneBtn" onclick="stepShoppingZone(-1)" aria-label="上一個區塊">‹</button>
+                            <button type="button" class="sm-slide-arrow next" id="smNextZoneBtn" onclick="stepShoppingZone(1)" aria-label="下一個區塊">›</button>
+                            <div class="sm-map-slide" id="smMapSlideActive"></div>
+                            <span class="sm-swipe-hint" id="smSwipeHint">⇄ 左右滑動切換區域</span>
+                        </div>
+                        <div class="sm-selected-bar" id="smSelectedBar"></div>
+                    </div>
+
+                    <!-- 僅保留兩種分類：逛街 / 飲食 -->
+                    <div class="sm-filter-row sheet-stagger-item" id="smFilterRow">
+                        <button type="button" class="sm-filter-chip active" data-cat="ALL" onclick="setShoppingMapFilter('ALL', this)">全部</button>
+                        <button type="button" class="sm-filter-chip" data-cat="逛街" onclick="setShoppingMapFilter('逛街', this)">逛街</button>
+                        <button type="button" class="sm-filter-chip" data-cat="飲食" onclick="setShoppingMapFilter('飲食', this)">飲食</button>
+                    </div>
+
+                    <div class="sm-shop-list sheet-stagger-item" id="smShopList"></div>
                 </div>
             </div>
         </div>
@@ -3280,6 +4006,34 @@
     <div id="toast" class="toast-msg">已複製韓文地址！</div>
 
     <script>
+        // 安全讀取 localStorage JSON（避免快取損毀造成全域語法錯誤）
+        function safeReadStorage(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) return fallback;
+                return JSON.parse(raw);
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        // 安全寫入 localStorage JSON（避免私密瀏覽模式或空間已滿時拋錯中斷流程）
+        function safeWriteStorage(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (e) {}
+        }
+
+        // HTML 特殊字元跳脫（防止記帳項目輸入符號導致跑版或 XSS）
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
         let headerAnimTl = null;
 
         function playOnceBounce() {
@@ -3298,7 +4052,7 @@
             headerAnimTl = gsap.timeline();
 
             bounceChars.forEach((charEl, idx) => {
-                headerAnimTl.fromTo(charEl, 
+                headerAnimTl.fromTo(charEl,
                     { scaleX: 1, scaleY: 1, y: 0 },
                     {
                         keyframes: [
@@ -3399,6 +4153,10 @@
             }
 
             updateStickyHeaderOffset();
+            // 字型載入完成後重新計算首屏凍結高度，避免字高微調導致 sticky 偏移
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => updateStickyHeaderOffset());
+            }
             initNavIndicator();
             initExpenseFilterNav();
             initShopFilterNav();
@@ -3526,8 +4284,10 @@
                 renderShoppingGrid();
                 renderFoodPocketList();
                 requestAnimationFrame(() => {
-                    updateActiveShopFilterPill();
-                    updateActiveFoodFilterPill();
+                    setTimeout(() => {
+                        updateActiveShopFilterPill();
+                        updateActiveFoodFilterPill();
+                    }, 40);
                 });
             }
         }
@@ -3597,7 +4357,7 @@
         const stations = ["尾浦 Mipo", "青沙浦 Cheongsapo", "松亭 Songjeong"];
         const stationPositions = [25, 145, 265];
         let currentStationIndex = 0;
-        
+
         function moveTrain(direction) {
             currentStationIndex += direction;
             if (currentStationIndex < 0) currentStationIndex = 0;
@@ -3718,52 +4478,51 @@
             1: [
                 { time: '05:30', category: 'TRANSPORT', icon: SVG_ICONS.train, title: '家 ➔ 台中機場', desc: '機場接送' },
                 { time: '08:00', category: 'FLIGHT', icon: SVG_ICONS.plane, title: '出發 (JX310)', desc: '台中 ➔ 11:15 抵達 釜山' },
-                { time: '11:30', category: 'EXPERIENCE', icon: SVG_ICONS.pin, title: '辦理 SES 快速通關', desc: '2F 出境大廳 Check-in D區右方' },
+                { time: '11:30', category: 'EXPERIENCE', icon: SVG_ICONS.pin, title: '辦理 SES 快速通關', desc: '2F 出境大廳 Check-in D區右方<br>12:00–13:00 午休不受理' },
                 { time: '12:15', category: 'TRANSPORT', icon: SVG_ICONS.train, title: '前往海雲臺', desc: '機場巴士 3號月台 ❘ 票價：₩9,500/人', highlight: true, sheetId: 'haeundae' },
-                { time: '13:30', category: 'FOOD', icon: SVG_ICONS.food, title: '廣安木烤肉', desc: '' },
-                { time: '15:30', category: 'SHOPPING', icon: SVG_ICONS.shop, title: 'E-MART 海雲臺店', desc: '', metro: '海雲台 → 中洞 7號出口', metroName: '釜山2號線', metroColor: 'var(--metro-line-2)' },
-                { time: '17:30', category: 'SHOPPING', icon: SVG_ICONS.shop, title: '海雲台市場', desc: '海鮮蔥餅、名品糖餅' },
+                { time: '13:30', category: 'FOOD', icon: SVG_ICONS.food, title: '廣安木烤肉', desc: '15:00–16:30 休息' },
+                { time: '15:00', category: 'SHOPPING', icon: SVG_ICONS.shop, title: '海雲台/海理團路逛街', desc: '點擊查看海雲台/海理團路逛街地圖', sheetId: 'map:haeundae' },
+                { time: '16:30', category: 'SHOPPING', icon: SVG_ICONS.shop, title: 'E-MART 海雲臺店', desc: '', metro: '海雲台 → 中洞 7號出口', metroName: '釜山2號線', metroColor: 'var(--metro-line-2)' },
+                { time: '17:30', category: 'SHOPPING', icon: SVG_ICONS.shop, title: '海雲臺市場', desc: '' },
                 { time: '19:30', category: 'FOOD', icon: SVG_ICONS.food, title: '東大門獵奇辣炒年糕', desc: '推薦 玫瑰奶油辣炒年糕+寬粉+起司' },
                 { time: '住宿資訊', isLabelTime: true, category: 'HOTEL', icon: SVG_ICONS.hotel, title: 'L7 海雲臺', desc: '點擊查看飯店地址與入住時間', sheetId: 'l7hotel' }
             ],
             2: [
-                { time: '08:00', category: 'FOOD', icon: SVG_ICONS.food, title: '極東豬肉湯飯', desc: '' },
-                { time: '09:00', category: 'FOOD', icon: SVG_ICONS.food, title: 'Strut Coffee / Mega Coffee', desc: '推薦 千層蛋塔' },
-                { time: '09:30', category: 'TRANSPORT', icon: SVG_ICONS.train, title: '天空膠囊列車', desc: '尾浦 ➔ 青沙浦' },
-                { time: '11:00', category: 'SIGHTSEEING', icon: SVG_ICONS.pin, title: '灌籃高手平交道 / 天空步道', desc: '' },
+                { time: '09:00', category: 'FOOD', icon: SVG_ICONS.food, title: '極東豬肉湯飯', desc: '' },
+                { time: '10:00', category: 'FOOD', icon: SVG_ICONS.food, title: 'Strut Coffee / Mega Coffee', desc: '推薦 千層蛋塔' },
+                { time: '11:00', category: 'TRANSPORT', icon: SVG_ICONS.train, title: '天空膠囊列車', desc: '尾浦 ➔ 青沙浦 ❘ 11:00~11:30 第六場（3人票）', highlight: true, sheetId: 'skycapsule' },
+                { time: '11:40', category: 'SIGHTSEEING', icon: SVG_ICONS.pin, title: '灌籃高手平交道 / 天空步道', desc: '' },
                 { time: '12:00', category: 'FOOD', icon: SVG_ICONS.food, title: '道熙家', desc: '推薦 綜合烤海鮮' },
                 { time: '14:00', category: 'ENTERTAINMENT', icon: SVG_ICONS.car, title: 'Skyline Luge 斜坡滑車', desc: '' },
                 { time: '16:00', category: 'SHOPPING', icon: SVG_ICONS.shop, title: 'Lotte Outlet', desc: '' },
                 { time: '17:00', category: 'FOOD', icon: SVG_ICONS.food, title: 'Solsot 釜飯', desc: '推薦牛排、鮭魚釜飯' },
-                { time: '21:00', category: 'FOOD', icon: SVG_ICONS.food, title: 'Puraduk 炸雞', desc: '推薦 烤玉米起司口味' }
+                { time: '21:00', category: 'FOOD', icon: SVG_ICONS.food, title: 'Puradak 炸雞', desc: '推薦 烤玉米起司口味' }
             ],
             3: [
                 { time: '09:30', category: 'FOOD', icon: SVG_ICONS.food, title: 'Working Holiday', desc: '推薦 Galette、濃湯' },
                 { time: '11:00', category: 'EXPERIENCE', icon: SVG_ICONS.spa, title: 'Spa Land 汗蒸幕', desc: '' },
                 { time: '14:00', category: 'SHOPPING', icon: SVG_ICONS.shop, title: '新世界百貨', desc: '3F 外國人服務中心領折價券' },
                 { time: '16:00', category: 'TRANSPORT', icon: SVG_ICONS.train, title: '前往西面', desc: '', metro: '海雲臺 ➔ 西面', metroName: '釜山2號線', metroColor: 'var(--metro-line-2)' },
-                { time: '17:00', category: 'SHOPPING', icon: SVG_ICONS.shop, title: '西面商圈逛街', desc: 'Musinsa、大創' },
+                { time: '17:00', category: 'SHOPPING', icon: SVG_ICONS.shop, title: '西面 / 田浦逛街', desc: '點擊查看西面 / 田浦逛街地圖', sheetId: 'map:seomyeon' },
                 { time: '19:00', category: 'FOOD', icon: SVG_ICONS.food, title: '83 獬豸', desc: 'CatchTable 現場預約' },
                 { time: '住宿資訊', isLabelTime: true, category: 'HOTEL', icon: SVG_ICONS.hotel, title: 'Urban Groove Hotel', desc: '點擊查看飯店地址與入住時間', sheetId: 'urbangroove' }
             ],
             4: [
-                { time: '09:00', category: 'FOOD', icon: SVG_ICONS.food, title: 'Isaac Toast', desc: '', metro: '凡內谷 ➔ 西面 9號出口', metroName: '釜山1號線', metroColor: 'var(--metro-line-1)' },
-                { time: '09:30', category: 'FOOD', icon: SVG_ICONS.food, title: 'OOZY Coffee', desc: '推薦 石榴冰茶' },
-                { time: '10:00', category: 'FOOD', icon: SVG_ICONS.food, title: 'All Sunday 西面店', desc: '買完先回飯店放' },
-                { time: '11:00', category: 'TRANSPORT', icon: SVG_ICONS.train, title: '前往甘川洞文化村', desc: '', metro: '凡內谷 ➔ 土城 6號出口', metroName: '釜山1號線', metroColor: 'var(--metro-line-1)' },
-                { time: '12:00', category: 'SIGHTSEEING', icon: SVG_ICONS.pin, title: '甘川洞文化村', desc: '襪子店、拍照打卡' },
-                { time: '14:00', category: 'FOOD', icon: SVG_ICONS.food, title: '李在模披薩', desc: '推薦 雙重起司餅皮' },
-                { time: '16:00', category: 'SHOPPING', icon: SVG_ICONS.shop, title: '南浦洞商圈', desc: 'BIFF廣場、光復路' },
-                { time: '19:00', category: 'SIGHTSEEING', icon: SVG_ICONS.pin, title: '廣安里 M 無人機燈光秀', desc: '19:00 及 21:00' },
-                { time: '19:30', category: 'FOOD', icon: SVG_ICONS.food, title: '石雞', desc: '' }
+                { time: '10:00', category: 'FOOD', icon: SVG_ICONS.food, title: 'All Sunday', desc: '買完先回飯店放' },
+                { time: '10:30', category: 'FOOD', icon: SVG_ICONS.food, title: 'OOZY Coffee', desc: '推薦 石榴冰茶' },
+                { time: '12:00', category: 'FOOD', icon: SVG_ICONS.food, title: '李在模披薩', desc: '推薦 雙重起司餅皮' },
+                { time: '13:30', category: 'SHOPPING', icon: SVG_ICONS.shop, title: '南浦洞 / 國際市場逛街', desc: '點擊查看南浦洞 / 國際市場逛街地圖', sheetId: 'map:nampo' },
+                { time: '17:00', category: 'FOOD', icon: SVG_ICONS.food, title: '石雞', desc: '' },
+                { time: '18:30', category: 'SHOPPING', icon: SVG_ICONS.shop, title: '廣安里逛街', desc: '點擊查看廣安里逛街地圖', sheetId: 'map:gwangalli' },
+                { time: '21:00', category: 'SIGHTSEEING', icon: SVG_ICONS.pin, title: '廣安里 M 無人機燈光秀', desc: '21:00' }
             ],
             5: [
-                { time: '08:30', category: 'FOOD', icon: SVG_ICONS.food, title: 'Egg Drop', desc: '', metro: '凡內谷 ➔ 西面 9號出口', metroName: '釜山1號線', metroColor: 'var(--metro-line-1)' },
-                { time: '09:30', category: 'TRANSPORT', icon: SVG_ICONS.train, title: '前往松島', desc: '', metro: '西面 ➔ 札嘎其，轉搭計程車', metroName: '釜山1號線', metroColor: 'var(--metro-line-1)' },
-                { time: '10:30', category: 'SIGHTSEEING', icon: SVG_ICONS.pin, title: '松島海上纜車', desc: '' },
-                { time: '12:30', category: 'SIGHTSEEING', icon: SVG_ICONS.pin, title: '白淺灘文化村', desc: '' },
+                { time: '09:00', category: 'FOOD', icon: SVG_ICONS.food, title: 'Isaac Toast', desc: '' },
+                { time: '10:00', category: 'SIGHTSEEING', icon: SVG_ICONS.pin, title: '甘川洞文化村', desc: '襪子店、拍照打卡' },
+                { time: '12:00', category: 'SIGHTSEEING', icon: SVG_ICONS.pin, title: '松島海上纜車', desc: '' },
+                { time: '13:30', category: 'SIGHTSEEING', icon: SVG_ICONS.pin, title: '白淺灘文化村', desc: '' },
                 { time: '15:00', category: 'SIGHTSEEING', icon: SVG_ICONS.pin, title: 'Arte Museum', desc: '' },
-                { time: '17:00', category: 'FOOD', icon: SVG_ICONS.food, title: 'Momos Coffee', desc: '推薦 無花果奶油乳酪麵包' },
+                { time: '16:30', category: 'FOOD', icon: SVG_ICONS.food, title: 'Momos Coffee 影島店', desc: '推薦 無花果奶油乳酪麵包' },
                 { time: '19:00', category: 'SHOPPING', icon: SVG_ICONS.shop, title: '樂天超市 光復店', desc: '' }
             ],
             6: [
@@ -3849,16 +4608,624 @@
         switchDay(1);
 
         let sheetTl = null;
+
+        // ==================== 四大商圈雙區塊互動逛街地圖（依 Naver / 實際道路門牌校正＋顯著地標＋早關/公休提醒） ====================
+        const SM_VISITED_KEY = 'busan_v2_sm_visited_v3';
+        let smVisitedMap = safeReadStorage(SM_VISITED_KEY, {});
+        let currentSmAreaKey = 'seomyeon';
+        let currentSmZoneIdx = 0;
+        let currentSmFilter = 'ALL';
+        let currentSmSelectedId = null;
+        let smSwipeBound = false;
+
+        function buildNaverSearchUrl(query) {
+            return 'https://map.naver.com/p/search/' + encodeURIComponent(query);
+        }
+
+        const SHOPPING_MAPS_DATA = {
+            seomyeon: {
+                title: '西面 / 田浦逛街地圖（서면 · 전포）',
+                time: '17:00',
+                zones: [
+                    {
+                        tabLabel: '① 西面主街區',
+                        subtitle: '📍 西面站 1·2·4·6·7 號出口 ～ 中央大路周邊',
+                        svgBg: `<svg class="sm-svg-bg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+                            <rect width="400" height="300" fill="#F6F2E9"/>
+                            <!-- 樂天百貨區塊 -->
+                            <rect x="14" y="54" width="66" height="72" rx="6" fill="#EAE3D5" stroke="#DBD2C2" stroke-width="1"/>
+                            <text x="47" y="88" font-size="7" fill="#7D736A" text-anchor="middle" font-weight="700">樂天百貨</text>
+                            <text x="47" y="98" font-size="5.5" fill="#9E958C" text-anchor="middle">롯데백화점</text>
+                            <!-- 主要幹道（伽倻大路、中央大路、중앙대로702/692/680번길、東川路） -->
+                            <path d="M 0 42 L 400 42" stroke="#FFFFFF" stroke-width="14"/>
+                            <path d="M 150 0 L 150 300" stroke="#FFFFFF" stroke-width="16"/>
+                            <path d="M 150 82 L 150 300" stroke="#F7E4A6" stroke-width="4.5" opacity="0.75"/>
+                            <path d="M 0 112 L 400 112" stroke="#FFFFFF" stroke-width="8"/>
+                            <path d="M 0 168 L 400 168" stroke="#FFFFFF" stroke-width="8"/>
+                            <path d="M 0 228 L 400 228" stroke="#FFFFFF" stroke-width="8"/>
+                            <path d="M 96 42 L 96 300" stroke="#FFFFFF" stroke-width="8"/>
+                            <path d="M 226 42 L 226 300" stroke="#FFFFFF" stroke-width="8"/>
+                            <path d="M 308 42 L 308 300" stroke="#FFFFFF" stroke-width="8"/>
+                            <!-- 地鐵 1 號線 (橘) & 2 號線 (綠) -->
+                            <path d="M 0 42 L 400 42" stroke="#33A852" stroke-width="2.6" stroke-dasharray="5 3" fill="none" opacity="0.65"/>
+                            <path d="M 150 0 L 150 92" stroke="#F37321" stroke-width="3" fill="none" opacity="0.72"/>
+                            <!-- 西面站與出口標記 -->
+                            <rect x="122" y="29" width="56" height="22" rx="11" fill="#383431"/>
+                            <text x="150" y="43" font-size="9" fill="#FFFFFF" text-anchor="middle" font-weight="700">西面站</text>
+                            <circle cx="114" cy="54" r="7" fill="#F37321"/><text x="114" y="56.5" font-size="6.5" fill="#FFF" text-anchor="middle" font-weight="700">7</text>
+                            <circle cx="136" cy="64" r="7" fill="#F37321"/><text x="136" y="66.5" font-size="6.5" fill="#FFF" text-anchor="middle" font-weight="700">1</text>
+                            <circle cx="164" cy="64" r="7" fill="#F37321"/><text x="164" y="66.5" font-size="6.5" fill="#FFF" text-anchor="middle" font-weight="700">2</text>
+                            <circle cx="188" cy="54" r="7" fill="#33A852"/><text x="188" y="56.5" font-size="6.5" fill="#FFF" text-anchor="middle" font-weight="700">4</text>
+                            <circle cx="212" cy="54" r="7" fill="#33A852"/><text x="212" y="56.5" font-size="6.5" fill="#FFF" text-anchor="middle" font-weight="700">6</text>
+                            <!-- 明顯標的物：麥當勞、超商、地下街 -->
+                            <rect x="206" y="102" width="38" height="14" rx="4" fill="#DA291C"/><text x="225" y="111.5" font-size="6" fill="#FFC72C" text-anchor="middle" font-weight="700">M 麥當勞</text>
+                            <rect x="82" y="158" width="24" height="12" rx="3" fill="#6D28D9"/><text x="94" y="166.5" font-size="5.5" fill="#FFF" text-anchor="middle" font-weight="700">CU</text>
+                            <rect x="292" y="218" width="28" height="12" rx="3" fill="#0284C7"/><text x="306" y="226.5" font-size="5.5" fill="#FFF" text-anchor="middle" font-weight="700">GS25</text>
+                            <text x="150" y="96" font-size="5.8" fill="#A68B5B" text-anchor="middle" font-weight="700">西面地下街</text>
+                            <text x="364" y="150" font-size="6.2" fill="#8C827A" text-anchor="middle" font-weight="700">往田浦咖啡街 →</text>
+                        </svg>`,
+                        shops: [
+                            // 依實際門牌校正：西側(서면로74 / 중앙대로713 / 685-1) vs 東側(702번길19→43 / 주디스태화694 / 692번길16→38→39 / 삼정타워672)
+                            { id: 'sm_365', name: '365藥局', shortName: '365藥局', kr: '서면365약국', cat: '逛街', x: 22, y: 29, feature: '서면로 74（樂天百貨旁、西面站 7 號出口側）大型藥局，可一次採買痘痘藥、除疤膏與保健品', alert: '全年無休 09:00–23:00', naverQuery: '서면365약국' },
+                            { id: 'sm_oozy', name: 'OOZY COFFEE', shortName: 'OOZY', kr: '우지커피 서면', cat: '飲食', x: 33, y: 44, feature: '중앙대로 713（1 號出口南側；三鼎塔附近另有分店）！招牌推薦：深焙拿鐵(딥카페라떼)、花生奶油拿鐵(피넛크림라떼)、石榴冰茶(석류 아이스티)、草莓拿鐵(딸기 라떼)', alert: '平日 07:30–21:00 / 週末 09:00–21:00', naverQuery: '우지커피 서면' },
+                            { id: 'sm_blue', name: 'Blue Elephant', shortName: 'Blue Ele.', kr: '블루엘리펀트 서면', cat: '逛街', x: 50, y: 34, feature: '중앙대로702번길 19（1~3F）平價高質感墨鏡與眼鏡品牌，被譽為小 Gentle Monster', alert: '11:00–23:00', naverQuery: '블루엘리펀트 서면' },
+                            { id: 'sm_daiso', name: 'DAISO 大創', shortName: 'DAISO', kr: '다이소 서면점', cat: '逛街', x: 68, y: 36, feature: '중앙대로702번길 43（B1）西面大型大創，美妝棉片、去漬筆、生活雜貨必掃（中央大路西側 693 號另有 2 號店）', alert: '10:00–22:00', naverQuery: '다이소 서면점' },
+                            { id: 'sm_musinsa', name: 'Musinsa Standard', shortName: 'Musinsa', kr: '무신사 스탠다드 서면점', cat: '逛街', x: 42, y: 49, feature: '중앙대로 694（Judies Taehwa 1~3F）韓國人氣簡約服飾品牌旗艦店，男女基本款、牛仔褲與冬裝超好逛', alert: '11:00–22:00', naverQuery: '무신사 스탠다드 서면점' },
+                            { id: 'sm_hapa', name: 'Hapa Kristin (윙크)', shortName: 'Hapa K.', kr: '하파크리스틴 서면', cat: '逛街', x: 50, y: 62, feature: '중앙대로692번길 16（Winc 聯名店）張員瑛代言人氣美瞳隱形眼鏡，花色齊全可現場挑選', alert: '10:30–22:30', naverQuery: '윙크 부산 서면점' },
+                            { id: 'sm_spao', name: 'SPAO 西面中央店', shortName: 'SPAO', kr: '스파오 서면중앙점', cat: '逛街', x: 65, y: 54, feature: '중앙대로692번길 38，韓國國民平價休閒服飾旗艦門市，聯名睡衣與冬季保暖衣很好買', alert: '10:30–22:00', naverQuery: '스파오 서면중앙점' },
+                            { id: 'sm_artbox', name: 'ARTBOX', shortName: 'ARTBOX', kr: '아트박스 서면점', cat: '逛街', x: 74, y: 64, feature: '중앙대로692번길 39（SPAO 西面中央店對面）人氣文具、雜貨、飾品與可愛小禮品連鎖店', alert: '11:00–23:00', naverQuery: '아트박스 서면점' },
+                            { id: 'sm_davich', name: 'Davich 眼鏡店', shortName: 'Davich', kr: '다비치안경 서면점', cat: '逛街', x: 31, y: 72, feature: '중앙대로 685-1（中央大路西側）韓國大型連鎖眼鏡行，驗光專業、平價鏡框選擇多', alert: '10:00–21:00', naverQuery: '다비치안경 서면점' },
+                            { id: 'sm_gelati', name: 'Gelati Gelati', shortName: 'Gelati', kr: '젤라띠젤라띠 삼정타워점', cat: '飲食', x: 47, y: 85, feature: '중앙대로 672（三鼎塔 삼정타워）人氣義式冰淇淋！招牌必點「利川大米 이천쌀」、「開心果 피스타치오」', alert: '11:00–22:00', naverQuery: '젤라띠젤라띠 삼정타워점' }
+                        ]
+                    },
+                    {
+                        tabLabel: '② 田浦選物區',
+                        subtitle: '📍 東川路 ～ 田浦大路 ～ 田浦站 5·6·7·8 號出口周邊',
+                        svgBg: `<svg class="sm-svg-bg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+                            <rect width="400" height="300" fill="#F6F2E9"/>
+                            <!-- 釜田圖書館與田浦商圈區塊 -->
+                            <rect x="26" y="18" width="76" height="44" rx="6" fill="#E5ECD9" stroke="#D3DEC4" stroke-width="1"/>
+                            <text x="64" y="42" font-size="6.5" fill="#5D7352" text-anchor="middle" font-weight="700">釜田圖書館(休)</text>
+                            <!-- 田浦主要道路（서전로 / 전포대로209·210번길 / 동성로） -->
+                            <path d="M 0 88 L 400 88" stroke="#FFFFFF" stroke-width="11"/>
+                            <path d="M 0 156 L 400 156" stroke="#FFFFFF" stroke-width="9"/>
+                            <path d="M 0 226 L 400 226" stroke="#FFFFFF" stroke-width="10"/>
+                            <path d="M 88 0 L 88 300" stroke="#FFFFFF" stroke-width="9"/>
+                            <path d="M 192 0 L 192 300" stroke="#FFFFFF" stroke-width="10"/>
+                            <path d="M 326 0 L 326 300" stroke="#FFFFFF" stroke-width="15"/>
+                            <!-- 地鐵 2 號線 (綠) -->
+                            <path d="M 326 0 L 326 300" stroke="#33A852" stroke-width="3" stroke-dasharray="5 3" fill="none" opacity="0.7"/>
+                            <rect x="298" y="188" width="56" height="22" rx="11" fill="#33A852"/>
+                            <text x="326" y="202" font-size="9" fill="#FFFFFF" text-anchor="middle" font-weight="700">田浦站</text>
+                            <circle cx="308" cy="144" r="7" fill="#33A852"/><text x="308" y="146.5" font-size="6.5" fill="#FFF" text-anchor="middle" font-weight="700">7</text>
+                            <circle cx="344" cy="144" r="7" fill="#33A852"/><text x="344" y="146.5" font-size="6.5" fill="#FFF" text-anchor="middle" font-weight="700">8</text>
+                            <circle cx="308" cy="236" r="7" fill="#33A852"/><text x="308" y="238.5" font-size="6.5" fill="#FFF" text-anchor="middle" font-weight="700">5</text>
+                            <circle cx="344" cy="236" r="7" fill="#33A852"/><text x="344" y="238.5" font-size="6.5" fill="#FFF" text-anchor="middle" font-weight="700">6</text>
+                            <!-- 明顯標的物：CU、GS25、7-11 -->
+                            <rect x="74" y="79" width="24" height="12" rx="3" fill="#6D28D9"/><text x="86" y="87.5" font-size="5.5" fill="#FFF" text-anchor="middle" font-weight="700">CU</text>
+                            <rect x="176" y="218" width="28" height="12" rx="3" fill="#0284C7"/><text x="190" y="226.5" font-size="5.5" fill="#FFF" text-anchor="middle" font-weight="700">GS25</text>
+                            <rect x="308" y="79" width="32" height="12" rx="3" fill="#15803D"/><text x="324" y="87.5" font-size="5.2" fill="#FFF" text-anchor="middle" font-weight="700">7-11</text>
+                            <text x="36" y="152" font-size="6.2" fill="#8C827A" text-anchor="middle" font-weight="700">← 往西面主街</text>
+                        </svg>`,
+                        shops: [
+                            // 依實際道路位置校正：동천로66(西) → 209번길11/18 & 전포대로203(中) → 210번길3(東) / 서전로58·57번길(東北)
+                            { id: 'jp_avivere', name: 'Avivere 選物店', shortName: 'Avivere', kr: '아비베르컴퍼니', cat: '逛街', x: 22, y: 44, feature: '동천로 66（西面與田浦交界）超人氣粉紅洋樓選物店，韓系服飾、包包與飾品超好挖寶', alert: '11:00–23:00', naverQuery: '아비베르컴퍼니' },
+                            { id: 'jp_sangga', name: 'Object Sangga', shortName: 'Sangga DIY', kr: '옵젵상가 서면점', cat: '逛街', x: 37, y: 46, feature: '전포대로209번길 11，Object 旗下自製小物體驗空間！可現場挑選刺繡布貼 DIY 專屬吊飾與收納包', alert: '⚠️ 20:00 關門（12:00–20:00）', naverQuery: '옵젵상가 서면점' },
+                            { id: 'jp_crr', name: 'CRR 전포', shortName: 'CRR 전포', kr: 'CRR 전포', cat: '逛街', x: 40, y: 62, feature: '전포대로209번길 18（Object Sangga 對面巷弄）cluster round 質感寵物用品＆可愛毛孩衣服選品店', alert: '⚠️ 平日 20:00 關門（週一～四 12:00–20:00 / 五～日至 22:00）', naverQuery: 'CRR 전포' },
+                            { id: 'jp_object', name: 'Object 西面店', shortName: 'Object', kr: '오브젝트 서면점', cat: '逛街', x: 52, y: 53, feature: '전포대로 203（田浦大路主街）韓國知名獨立文創品牌集合店，貼紙、帆布袋、杯盤種類豐富', alert: '12:00–21:00', naverQuery: '오브젝트 서면점' },
+                            { id: 'jp_stellaria', name: 'Stellaria', shortName: 'Stellaria', kr: '별꽃상점 부산점', cat: '逛街', x: 33, y: 74, feature: '전포동 688-2（田浦咖啡街西側小巷）可愛療癒貓咪雜貨與韓系飾品小物店', alert: '⚠️ 20:00 關門（12:00–20:00）', naverQuery: '별꽃상점 부산점' },
+                            { id: 'jp_tuoi', name: 'TUOI 義式冰淇淋', shortName: 'TUOI 冰', kr: '뚜오이', cat: '飲食', x: 60, y: 69, feature: '전포대로210번길 3（田浦大路東側巷內）人氣手作義式冰淇淋 Gelato，多款季節水果與濃郁堅果口味', alert: '12:00–23:00', naverQuery: '전포 뚜오이' },
+                            { id: 'jp_things', name: 'Things of Note', shortName: 'Things Note', kr: '띵스오브노트 전포점', cat: '逛街', x: 67, y: 36, feature: '서전로58번길 6（田浦東北區）質感文具與紙品選物店，適合挑選明信片、手帳與伴手禮', alert: '⚠️ 20:00 關門（12:00–20:00，偶有不定休）', naverQuery: '띵스오브노트 전포점' },
+                            { id: 'jp_panier', name: 'PANIER', shortName: 'PANIER', kr: '파니에 전포', cat: '逛街', x: 82, y: 31, feature: '서전로57번길 12（田浦站東北側）法式溫柔風格選物店，自然面料服飾、家飾小物，支援現場退稅', alert: '⚠️ 20:00 關門（12:00–20:00）', naverQuery: '파니에 전포' }
+                        ]
+                    }
+                ]
+            },
+            gwangalli: {
+                title: '廣安里逛街地圖（광안리）',
+                time: '18:30',
+                zones: [
+                    {
+                        tabLabel: '① 廣安路選物街',
+                        subtitle: '📍 廣安站 3·5 號出口 ➔ 廣安路（광안로）沿線',
+                        svgBg: `<svg class="sm-svg-bg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+                            <rect width="400" height="300" fill="#F6F2E9"/>
+                            <!-- 廣安路主軸（北到南往海邊） -->
+                            <path d="M 0 44 L 400 44" stroke="#FFFFFF" stroke-width="14"/>
+                            <path d="M 196 44 L 196 300" stroke="#FFFFFF" stroke-width="14"/>
+                            <path d="M 0 132 L 400 132" stroke="#FFFFFF" stroke-width="9"/>
+                            <path d="M 0 218 L 400 218" stroke="#FFFFFF" stroke-width="10"/>
+                            <path d="M 96 44 L 96 300" stroke="#FFFFFF" stroke-width="8"/>
+                            <path d="M 304 44 L 304 300" stroke="#FFFFFF" stroke-width="8"/>
+                            <!-- 地鐵 2 號線 (綠) -->
+                            <path d="M 0 44 L 400 44" stroke="#33A852" stroke-width="3" stroke-dasharray="5 3" fill="none" opacity="0.65"/>
+                            <rect x="168" y="31" width="56" height="22" rx="11" fill="#33A852"/>
+                            <text x="196" y="45" font-size="9" fill="#FFFFFF" text-anchor="middle" font-weight="700">廣安站</text>
+                            <circle cx="156" cy="56" r="7" fill="#33A852"/><text x="156" y="58.5" font-size="6.5" fill="#FFF" text-anchor="middle" font-weight="700">5</text>
+                            <circle cx="236" cy="56" r="7" fill="#33A852"/><text x="236" y="58.5" font-size="6.5" fill="#FFF" text-anchor="middle" font-weight="700">3</text>
+                            <!-- 明顯標的物：Olive Young、CU、GS25、往海邊方向 -->
+                            <rect x="242" y="122" width="44" height="13" rx="3" fill="#65A30D"/><text x="264" y="131" font-size="5.2" fill="#FFF" text-anchor="middle" font-weight="700">Olive Young</text>
+                            <rect x="82" y="124" width="24" height="12" rx="3" fill="#6D28D9"/><text x="94" y="132.5" font-size="5.5" fill="#FFF" text-anchor="middle" font-weight="700">CU</text>
+                            <rect x="180" y="210" width="28" height="12" rx="3" fill="#0284C7"/><text x="194" y="218.5" font-size="5.5" fill="#FFF" text-anchor="middle" font-weight="700">GS25</text>
+                            <text x="196" y="292" font-size="6.5" fill="#5B89A6" text-anchor="middle" font-weight="700">↓ 往廣安里海水浴場（右滑看海邊第一排）</text>
+                        </svg>`,
+                        shops: [
+                            // 依實際 광안로 門牌順序由北到南排列：17-1 → 25 → 31 → 41 → 45번길2 → 49-1 → 51
+                            { id: 'gw_soutem', name: 'SOUTEM 無人商店', shortName: 'SOUTEM', kr: '소유템 광안리점', cat: '逛街', x: 42, y: 30, feature: '광안로 17-1，廣安站直走即達的人氣無人自助飾品選物店，隨時都能逛免壓力', alert: '24 小時全年無休', naverQuery: '소유템 광안리점' },
+                            { id: 'gw_scentica', name: 'SCENTICA 香氛店', shortName: 'SCENTICA', kr: '센티카 광안', cat: '逛街', x: 56, y: 39, feature: '광안로 25，質感香氛、擴香與護手霜旗艦店', alert: '11:00–21:00', naverQuery: '센티카 광안' },
+                            { id: 'gw_gamja', name: 'GAMJAMOONG CASE', shortName: '手機殼無人', kr: '감자뭉케이스 광안리점', cat: '逛街', x: 42, y: 49, feature: '광안로 31（SCENTICA 與 panier 之間）可愛插畫手機殼與配件無人自助商店', alert: '24 小時全年無休', naverQuery: '감자뭉케이스 광안리점' },
+                            { id: 'gw_panier', name: 'panier 家居選物', shortName: 'panier', kr: '파니에 광안점', cat: '逛街', x: 56, y: 58, feature: '광안로 41 主街上！人氣家居與生活質感選物店', alert: '平日 12:00–21:00 / 週末至 22:00', naverQuery: '파니에 광안점' },
+                            { id: 'gw_pinkys', name: 'Pinky’s', shortName: 'Pinky’s', kr: '분홍이네', cat: '逛街', x: 42, y: 69, feature: '광안로45번길 2（B1）超人氣地下室大型可愛小物店，分區擺滿粉嫩文創雜貨', alert: '11:00–21:00', naverQuery: '광안리 분홍이네' },
+                            { id: 'gw_crr', name: 'CRR 寵物選品店', shortName: 'CRR 寵物', kr: 'CRR 광안점', cat: '逛街', x: 56, y: 78, feature: '광안로 49-1，超可愛狗狗貓貓寵物用品＆選品店！毛孩衣服、項圈與玩具超好買', alert: '⚠️ 平日 20:00 關門（五～日至 22:00）', naverQuery: 'CRR 광안점' },
+                            { id: 'gw_heartbear', name: 'Love is giving heart bear', shortName: 'Heart Bear', kr: '러브이즈기빙하트베어', cat: '逛街', x: 45, y: 87, feature: '광안로 51（CRR 隔壁）愛心小熊主題文創選物，吊飾、手帳貼紙與明信片超可愛', alert: '⚠️ 日～四 20:00 關門（週五至 21:00 / 週六至 23:00）', naverQuery: '러브이즈기빙하트베어' }
+                        ]
+                    },
+                    {
+                        tabLabel: '② 海灘第一排 & 南川',
+                        subtitle: '📍 廣安海邊路（광안해변로） ＆ 金蓮山／南川側',
+                        svgBg: `<svg class="sm-svg-bg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+                            <rect width="400" height="300" fill="#F6F2E9"/>
+                            <!-- 海岸主幹道（廣安海邊路 & 廣南路） -->
+                            <path d="M 0 84 L 400 84" stroke="#FFFFFF" stroke-width="11"/>
+                            <path d="M 0 182 L 400 182" stroke="#FFFFFF" stroke-width="14"/>
+                            <path d="M 90 0 L 90 218" stroke="#FFFFFF" stroke-width="9"/>
+                            <path d="M 208 0 L 208 218" stroke="#FFFFFF" stroke-width="10"/>
+                            <path d="M 322 0 L 322 218" stroke="#FFFFFF" stroke-width="9"/>
+                            <!-- 廣安里沙灘與海面 -->
+                            <path d="M 0 218 Q 200 206 400 218 L 400 242 Q 200 230 0 242 Z" fill="#EFE0BE"/>
+                            <path d="M 0 242 Q 200 230 400 242 L 400 300 L 0 300 Z" fill="#D4E5F0"/>
+                            <path d="M 24 274 Q 200 250 376 274" stroke="#FFFFFF" stroke-width="2" fill="none" opacity="0.85"/>
+                            <text x="200" y="286" font-size="8" fill="#587B94" text-anchor="middle" font-weight="700">廣安里海水浴場 · 21:00 無人機燈光秀方向</text>
+                            <!-- 金蓮山站標示 & 明顯標的物 -->
+                            <rect x="14" y="22" width="60" height="20" rx="10" fill="#33A852"/>
+                            <text x="44" y="35" font-size="8" fill="#FFFFFF" text-anchor="middle" font-weight="700">金蓮山站</text>
+                            <rect x="22" y="168" width="38" height="13" rx="3" fill="#DA291C"/><text x="41" y="177" font-size="5.5" fill="#FFC72C" text-anchor="middle" font-weight="700">M 麥當勞</text>
+                            <rect x="190" y="75" width="36" height="12" rx="3" fill="#00704A"/><text x="208" y="83.5" font-size="5.2" fill="#FFF" text-anchor="middle" font-weight="700">星巴克</text>
+                            <rect x="330" y="173" width="24" height="12" rx="3" fill="#6D28D9"/><text x="342" y="181.5" font-size="5.5" fill="#FFF" text-anchor="middle" font-weight="700">CU</text>
+                        </svg>`,
+                        shops: [
+                            // 依實際東西順序校正：남천바다로38(最西) → 광남로151(ROOM FOR ONE) → 광남로175(Cosy Mosy) → 광안해변로233 → 243-1 → 245-1(最東)
+                            { id: 'gw_bluelab', name: 'BLUELAB 藥局', shortName: 'BLUELAB藥局', kr: '블루랩약국', cat: '逛街', x: 18, y: 62, feature: '남천바다로 38（1–3F）大型藥局！支援即時退稅，藥妝與保健品齊全', alert: '全年無休 10:00–23:00', naverQuery: '블루랩약국 광안리' },
+                            { id: 'gw_room', name: 'ROOM FOR ONE', shortName: 'ROOM ONE', kr: '룸포원', cat: '逛街', x: 44, y: 36, feature: '광남로 151（Cosy Mosy 西側）韓系彩色質感選物店，磁鐵、玻璃杯與生活雜貨很精緻', alert: '日～四 11:00–22:10 / 五六至 23:10', naverQuery: '광안리 룸포원' },
+                            { id: 'gw_cosy', name: 'Cosy Mosy 選物店', shortName: 'Cosy Mosy', kr: '코지모지', cat: '逛街', x: 68, y: 36, feature: '광남로 175（ROOM FOR ONE 東側）有兩隻可愛駐店貓咪的療癒文創選物空間', alert: '⚠️ 19:00 關門（11:00–19:00）', naverQuery: '광안리 코지모지' },
+                            { id: 'gw_blue', name: 'Blue Elephant', shortName: 'Blue Ele.', kr: '블루엘리펀트 광안', cat: '逛街', x: 46, y: 64, feature: '광안해변로 233（1~3F）海邊第一排平價質感墨鏡與光學眼鏡，順路試戴超方便', alert: '11:00–23:00', naverQuery: '블루엘리펀트 광안' },
+                            { id: 'gw_lafeuille', name: 'LA FEUILLE 麵包店', shortName: 'LA FEUILLE', kr: '라푀유 광안점', cat: '飲食', x: 66, y: 62, feature: '광안해변로 243-1（海邊第一排）必吃招牌鹽可頌(소금빵)、巧克力可頌，高樓層可看廣安大橋', alert: '全年無休 09:00–23:30', naverQuery: '라푀유 광안점' },
+                            { id: 'gw_orange', name: '橘子海洋', shortName: '橘子海洋', kr: '오랜지바다', cat: '逛街', x: 84, y: 66, feature: '광안해변로 245-1（LA FEUILLE 東側緊鄰）釜山必逛人氣海邊明信片、磁鐵與手作紀念品店', alert: '全年無休 12:00–22:00', naverQuery: '광안리 오랜지바다' }
+                        ]
+                    }
+                ]
+            },
+            haeundae: {
+                title: '海雲台 / 海理團路逛街地圖（해운대）',
+                time: '15:00',
+                zones: [
+                    {
+                        tabLabel: '① 海理團路（北側）',
+                        subtitle: '📍 海雲台站 2·4 號出口 ➔ 우동1로38번가길（北側選物區）',
+                        svgBg: `<svg class="sm-svg-bg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+                            <rect width="400" height="300" fill="#F6F2E9"/>
+                            <!-- 海理團路區域底色 -->
+                            <rect x="20" y="18" width="360" height="178" rx="10" fill="#EFEAE0" opacity="0.65"/>
+                            <text x="56" y="34" font-size="7" fill="#8C827A" font-weight="700">海理團路 해리단길</text>
+                            <!-- 巷弄街道格網 -->
+                            <path d="M 0 74 L 400 74" stroke="#FFFFFF" stroke-width="8"/>
+                            <path d="M 0 138 L 400 138" stroke="#FFFFFF" stroke-width="8"/>
+                            <path d="M 0 218 L 400 218" stroke="#FFFFFF" stroke-width="14"/>
+                            <path d="M 106 18 L 106 218" stroke="#FFFFFF" stroke-width="8"/>
+                            <path d="M 200 18 L 200 300" stroke="#FFFFFF" stroke-width="12"/>
+                            <path d="M 304 18 L 304 218" stroke="#FFFFFF" stroke-width="8"/>
+                            <!-- 舊海雲台車站地標 -->
+                            <rect x="166" y="182" width="68" height="18" rx="4" fill="#D8CEBE"/>
+                            <text x="200" y="194" font-size="6.2" fill="#5C544C" text-anchor="middle" font-weight="700">舊海雲台車站</text>
+                            <!-- 地鐵 2 號線海雲台站 -->
+                            <path d="M 0 218 L 400 218" stroke="#33A852" stroke-width="3" stroke-dasharray="5 3" fill="none" opacity="0.65"/>
+                            <rect x="168" y="230" width="64" height="22" rx="11" fill="#33A852"/>
+                            <text x="200" y="244" font-size="8.8" fill="#FFFFFF" text-anchor="middle" font-weight="700">海雲台站</text>
+                            <circle cx="152" cy="218" r="7" fill="#33A852"/><text x="152" y="220.5" font-size="6.5" fill="#FFF" text-anchor="middle" font-weight="700">2</text>
+                            <circle cx="248" cy="218" r="7" fill="#33A852"/><text x="248" y="220.5" font-size="6.5" fill="#FFF" text-anchor="middle" font-weight="700">4</text>
+                            <!-- 明顯標的物：CU、GS25 -->
+                            <rect x="94" y="132" width="24" height="12" rx="3" fill="#6D28D9"/><text x="106" y="140.5" font-size="5.5" fill="#FFF" text-anchor="middle" font-weight="700">CU</text>
+                            <rect x="292" y="208" width="28" height="12" rx="3" fill="#0284C7"/><text x="306" y="216.5" font-size="5.5" fill="#FFF" text-anchor="middle" font-weight="700">GS25</text>
+                            <text x="200" y="286" font-size="6.5" fill="#5B89A6" text-anchor="middle" font-weight="700">↓ 往龜南路主街 & 海雲台市場（右滑查看 EPT / 魚糕）</text>
+                        </svg>`,
+                        shops: [
+                            // 依實際 우동1로38번가길 門牌順序由南（車站側）往北：1(LUFT/Hippy) → 5(omyo) → 14-5(Keveren) → 20(DUPLIT)
+                            { id: 'hd_duplit', name: 'DUPLIT MARKET', shortName: 'DUPLIT', kr: '듀플릿마켓', cat: '逛街', x: 36, y: 29, feature: '우동1로38번가길 20，海理團路質感生活選物與手工藝品紀念品店', alert: '24 小時（無人商店模式，實際依現場公告）', naverQuery: '듀플릿마켓 해리단길' },
+                            { id: 'hd_keveren', name: 'Keveren House 甜點店', shortName: 'Keveren', kr: '케베렌하우스', cat: '飲食', x: 58, y: 31, feature: '우동1로38번가길 14-5，海理團路人氣質感甜點烘焙咖啡廳，招牌手工派與奶油甜點', alert: '⚠️ 20:00 關門（11:00–20:00）', naverQuery: '케베렌하우스 해운대' },
+                            { id: 'hd_omyo', name: 'object.omyo', shortName: 'omyo', kr: '오브젝트 오묘', cat: '逛街', x: 46, y: 44, feature: '우동1로38번가길 5（2F）海理團路人氣古董感文創與風格生活選物小店', alert: '⚠️ 19:00 關門（11:00–19:00）建議優先逛！', naverQuery: '오묘한상점 해리단길' },
+                            { id: 'hd_luft', name: 'LUFT MANSION', shortName: 'LUFT', kr: '루프트맨션', cat: '逛街', x: 36, y: 58, feature: '우동1로38번가길 1（2F）海理團路代表性選物店！服飾、香氛與文創小物齊全，可退稅', alert: '⚠️ 19:00 關門（11:00–19:00）', naverQuery: '루프트맨션 해리단길' },
+                            { id: 'hd_hippy', name: 'Hippy Mond Living', shortName: 'Hippy Mond', kr: '히피몬드리빙', cat: '逛街', x: 56, y: 58, feature: '우동1로38번가길 1（LUFT 同棟）橘色外觀超好認！滿滿釜山特色居家飾品與療癒雜貨', alert: '⚠️ 建議 20:00 前逛', naverQuery: '히피몬드리빙 해운대' }
+                        ]
+                    },
+                    {
+                        tabLabel: '② 龜南路 & 海雲台市場',
+                        subtitle: '📍 海雲台站 3·5 號出口 ➔ 龜南路主街 ～ 海灘',
+                        svgBg: `<svg class="sm-svg-bg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+                            <rect width="400" height="300" fill="#F6F2E9"/>
+                            <!-- 地鐵站與龜南路主軸 -->
+                            <path d="M 0 38 L 400 38" stroke="#FFFFFF" stroke-width="14"/>
+                            <path d="M 192 38 L 192 248" stroke="#FFFFFF" stroke-width="22"/>
+                            <path d="M 0 118 L 400 118" stroke="#FFFFFF" stroke-width="8"/>
+                            <path d="M 0 186 L 400 186" stroke="#FFFFFF" stroke-width="8"/>
+                            <path d="M 296 118 L 296 248" stroke="#F8E7D2" stroke-width="14"/>
+                            <text x="296" y="156" font-size="6.5" fill="#B86B43" text-anchor="middle" font-weight="700">海雲台市場</text>
+                            <!-- 地鐵 2 號線 -->
+                            <path d="M 0 38 L 400 38" stroke="#33A852" stroke-width="3" stroke-dasharray="5 3" fill="none" opacity="0.65"/>
+                            <rect x="160" y="26" width="64" height="22" rx="11" fill="#33A852"/>
+                            <text x="192" y="40" font-size="8.8" fill="#FFFFFF" text-anchor="middle" font-weight="700">海雲台站</text>
+                            <circle cx="144" cy="48" r="7" fill="#33A852"/><text x="144" y="50.5" font-size="6.5" fill="#FFF" text-anchor="middle" font-weight="700">5</text>
+                            <circle cx="240" cy="48" r="7" fill="#33A852"/><text x="240" y="50.5" font-size="6.5" fill="#FFF" text-anchor="middle" font-weight="700">3</text>
+                            <!-- 明顯標的物：麥當勞、KFC、星巴克、CU -->
+                            <rect x="86" y="110" width="38" height="13" rx="3" fill="#DA291C"/><text x="105" y="119" font-size="5.5" fill="#FFC72C" text-anchor="middle" font-weight="700">M 麥當勞</text>
+                            <rect x="78" y="178" width="32" height="12" rx="3" fill="#B91C1C"/><text x="94" y="186.5" font-size="5.5" fill="#FFF" text-anchor="middle" font-weight="700">KFC</text>
+                            <rect x="148" y="220" width="34" height="12" rx="3" fill="#00704A"/><text x="165" y="228.5" font-size="5.2" fill="#FFF" text-anchor="middle" font-weight="700">星巴克</text>
+                            <rect x="248" y="110" width="24" height="12" rx="3" fill="#6D28D9"/><text x="260" y="118.5" font-size="5.5" fill="#FFF" text-anchor="middle" font-weight="700">CU</text>
+                            <!-- 海雲台海水浴場 -->
+                            <path d="M 0 250 Q 200 238 400 250 L 400 300 L 0 300 Z" fill="#D4E5F0"/>
+                            <text x="200" y="280" font-size="8.5" fill="#587B94" text-anchor="middle" font-weight="700">海雲台海水浴場（L7 飯店在右前方）</text>
+                        </svg>`,
+                        shops: [
+                            // 依實際經緯度與門牌順序校正：구남로 14(古來思，北！近5號出口) → 구남로21번길4(EPT) → 구남로37(T1) → 구남로42(Delight，南！近海灘)
+                            { id: 'hd_hapa', name: 'Hapa Kristin', shortName: 'Hapa K.', kr: '하파크리스틴 해운대', cat: '逛街', x: 34, y: 28, feature: '海雲台站出口周邊人氣美瞳隱形眼鏡店（윙크렌즈스토어），日拋月拋花色齊全', alert: '11:00–21:00', naverQuery: '윙크렌즈스토어 해운대역점' },
+                            { id: 'hd_goraesa', name: '古來思魚糕', shortName: '古來思魚糕', kr: '고래사어묵 해운대점', cat: '飲食', x: 42, y: 41, feature: '구남로 14（海雲台站 5 號出口附近，巨型魚糕招牌超好認！）必點起司魚糕棒(치즈어묵)、鮮蝦魚糕卷(새우어묵)', alert: '平日 09:00–21:00 / 週六至 21:30', naverQuery: '고래사어묵 해운대점' },
+                            { id: 'hd_hetras', name: 'Hetras', shortName: 'Hetras', kr: '헤트라스 해운대점', cat: '逛街', x: 26, y: 48, feature: '우동 618-17（龜南路西側）人氣顏料罐固態香氛、擴香與護手霜，可現場試聞 Daisy', alert: '11:00–23:30', naverQuery: '헤트라스 해운대점' },
+                            { id: 'hd_ept', name: 'EPT', shortName: 'EPT', kr: '이피티 해운대', cat: '逛街', x: 58, y: 48, feature: '구남로21번길 4（龜南路東側巷內）韓國爆紅休閒板鞋與球鞋品牌，焦糖底德訓鞋必試', alert: '10:00–23:00', naverQuery: '이피티 해운대' },
+                            { id: 'hd_t1', name: 'T1 BASE CAMP', shortName: 'T1 BASE', kr: '티원 베이스캠프 부산', cat: '逛街', x: 56, y: 63, feature: '구남로 37（2F）T1 電競戰隊官方周邊商店與主題空間，粉絲必朝聖', alert: '24 小時（周邊部依現場時段）', naverQuery: '티원 베이스캠프 부산' },
+                            { id: 'hd_delight', name: 'Delight Project', shortName: 'Delight', kr: '딜라이트 프로젝트 해운대', cat: '飲食', x: 40, y: 74, feature: '구남로 42（近海灘側）必買伴手禮貝果脆片專賣店（大蒜奶油、玉米濃湯口味）', alert: '11:00–22:00', naverQuery: '올리브영 딜라이트 프로젝트 해운대점' },
+                            { id: 'hd_spacea', name: 'SPACE A 襪子店', shortName: 'SPACE A', kr: '스페이스에이', cat: '逛街', x: 78, y: 44, feature: '중동 1394-202（海雲台市場東側）款式超多又好買的平價質感襪子專賣店', alert: '約 11:00–21:00', naverQuery: '해운대 스페이스에이' },
+                            { id: 'hd_hotteok', name: '名品糖餅（海雲台市場）', shortName: '名品糖餅', kr: '해운대 명품호떡', cat: '飲食', x: 80, y: 58, feature: '중동1로 38（海雲台市場內）必點蜂蜜堅果糖餅(꿀씨앗호떡)、起司堅果糖餅(치즈씨앗호떡)', alert: '⚠️ 每週三公休（Day1 適逢週三！12:00–23:00）', naverQuery: '해운대 명품호떡' },
+                            { id: 'hd_samyeong', name: 'Sam Yeong Jubang', shortName: '三永廚房', kr: '삼영그릇 (삼영주방)', cat: '逛街', x: 74, y: 71, feature: '구남로41번길 5（海灘市場南端）老字號餐具廚具專賣，韓式不鏽鋼碗筷與陶瓷器皿超好逛', alert: '平日 09:00–22:00 / 五六至 23:00 / 週日 12:00–22:00', naverQuery: '해운대 삼영주방' },
+                            { id: 'hd_yoajung', name: 'Yoajung 優格冰', shortName: 'Yoajung', kr: '요아정 해운대점', cat: '飲食', x: 87, y: 79, feature: '招牌優格冰＋整塊蜂巢蜜(벌집꿀)＋脆片（實際門市位於海雲台區佐洞／萇山站側，建議搭2號線或外送）', alert: '依分店時段（多營業至深夜）', naverQuery: '요아정 해운대점' }
+                        ]
+                    }
+                ]
+            },
+            nampo: {
+                title: '南浦洞 / BIFF / 國際市場地圖（남포동）',
+                time: '13:30',
+                zones: [
+                    {
+                        tabLabel: '① 光復路時尚街',
+                        subtitle: '📍 光復路（광복로 38→73）➔ 南浦站 1·3·7 號出口',
+                        svgBg: `<svg class="sm-svg-bg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+                            <rect width="400" height="300" fill="#F6F2E9"/>
+                            <!-- 龍頭山公園 -->
+                            <ellipse cx="176" cy="56" rx="76" ry="34" fill="#E3ECD6" stroke="#D1DFC0" stroke-width="1"/>
+                            <text x="176" y="59" font-size="7.5" fill="#5D7352" text-anchor="middle" font-weight="700">龍頭山公園（手扶梯）</text>
+                            <!-- 樂天百貨光復店 -->
+                            <rect x="334" y="182" width="56" height="84" rx="6" fill="#EAE3D5" stroke="#DBD2C2" stroke-width="1"/>
+                            <text x="362" y="220" font-size="6.8" fill="#7D736A" text-anchor="middle" font-weight="700">樂天百貨</text>
+                            <text x="362" y="230" font-size="5.6" fill="#9E958C" text-anchor="middle">B1 樂天超市</text>
+                            <!-- 光復路主街 & 南浦九德路 -->
+                            <path d="M 0 144 L 330 144" stroke="#FFFFFF" stroke-width="16"/>
+                            <path d="M 0 228 L 334 228" stroke="#FFFFFF" stroke-width="14"/>
+                            <path d="M 102 96 L 102 260" stroke="#FFFFFF" stroke-width="9"/>
+                            <path d="M 214 96 L 214 260" stroke="#FFFFFF" stroke-width="9"/>
+                            <path d="M 314 60 L 314 280" stroke="#FFFFFF" stroke-width="12"/>
+                            <!-- 地鐵 1 號線南浦站 -->
+                            <path d="M 0 228 L 334 228" stroke="#F37321" stroke-width="3" stroke-dasharray="5 3" fill="none" opacity="0.65"/>
+                            <rect x="242" y="216" width="58" height="22" rx="11" fill="#F37321"/>
+                            <text x="271" y="230" font-size="8.8" fill="#FFFFFF" text-anchor="middle" font-weight="700">南浦站</text>
+                            <circle cx="222" cy="212" r="7" fill="#F37321"/><text x="222" y="214.5" font-size="6.5" fill="#FFF" text-anchor="middle" font-weight="700">1</text>
+                            <circle cx="252" cy="204" r="7" fill="#F37321"/><text x="252" y="206.5" font-size="6.5" fill="#FFF" text-anchor="middle" font-weight="700">3</text>
+                            <circle cx="294" cy="204" r="7" fill="#F37321"/><text x="294" y="206.5" font-size="6.5" fill="#FFF" text-anchor="middle" font-weight="700">7</text>
+                            <!-- 明顯標的物：麥當勞、肯德基、CU -->
+                            <rect x="22" y="136" width="38" height="13" rx="3" fill="#DA291C"/><text x="41" y="145" font-size="5.5" fill="#FFC72C" text-anchor="middle" font-weight="700">M 麥當勞</text>
+                            <rect x="280" y="136" width="30" height="12" rx="3" fill="#B91C1C"/><text x="295" y="144.5" font-size="5.5" fill="#FFF" text-anchor="middle" font-weight="700">KFC</text>
+                            <rect x="130" y="218" width="24" height="12" rx="3" fill="#6D28D9"/><text x="142" y="226.5" font-size="5.5" fill="#FFF" text-anchor="middle" font-weight="700">CU</text>
+                            <text x="52" y="280" font-size="6.2" fill="#8C827A" text-anchor="middle" font-weight="700">← 往 BIFF / 國際市場（右滑）</text>
+                        </svg>`,
+                        shops: [
+                            // 依實際光復路門牌由西(38)往東(73)排列
+                            { id: 'np_stiikers', name: 'STiiKERS 拍貼機', shortName: 'STIIKERS', kr: '스티커즈 남포점', cat: '逛街', x: 16, y: 49, feature: '광복로 38（1F A-21，光復路西側近國際市場）人氣韓式拍貼機，適合家族合影留念', alert: '營業至深夜', naverQuery: '스티커즈 남포점' },
+                            { id: 'np_wacky', name: 'Wacky WiLLy', shortName: 'Wacky W.', kr: '와키윌리 부산광복점', cat: '逛街', x: 32, y: 46, feature: '광복로 56-1，潮流休閒服飾（原 What it isNt 品牌系列），樂天百貨光復店 AquaMall 1F 亦有設櫃', alert: '11:00–21:00', naverQuery: '와키윌리 부산광복점' },
+                            { id: 'np_ept', name: 'EPT', shortName: 'EPT', kr: '이피티 광복점', cat: '逛街', x: 38, y: 58, feature: '광복로 57-1（1~2F）韓國人氣潮牌鞋店，好穿百搭板鞋與德訓鞋', alert: '10:00–22:30', naverQuery: '이피티 광복점' },
+                            { id: 'np_butter', name: 'BUTTER', shortName: 'BUTTER', kr: '버터샵 부산광복점', cat: '逛街', x: 48, y: 44, feature: '광복로 58-1，平價高顏值生活雜貨與可愛玩偶、餐具選物店', alert: '10:30–22:00', naverQuery: '버터샵 부산광복점' },
+                            { id: 'np_8sec', name: '8SECONDS', shortName: '8SECONDS', kr: '에잇세컨즈 부산광복점', cat: '逛街', x: 59, y: 56, feature: '광복로 63-2，三星集團平價快時尚服飾，版型適合亞洲人且常有冬季折扣', alert: '11:00–22:00', naverQuery: '에잇세컨즈 부산광복점' },
+                            { id: 'np_oy', name: 'Olive Young 光復 / 南浦', shortName: 'OY釜山最大', kr: '올리브영 부산남포점', cat: '逛街', x: 68, y: 44, feature: '광복로 64-1（另 BIFF광장로 36 有「光復城」大型旗艦店）彩妝保養、貝果脆片一次掃完，支援退稅', alert: '10:00–22:30', naverQuery: '올리브영 광복타운' },
+                            { id: 'np_artbox', name: 'ARTBOX', shortName: 'ARTBOX', kr: '아트박스 부산광복점', cat: '逛街', x: 78, y: 49, feature: '광복로 73（近南浦站 7 號出口）必逛文具雜貨店，可愛公仔、手機配件與小禮物齊全', alert: '11:00–22:30', naverQuery: '아트박스 부산광복점' },
+                            { id: 'np_spao', name: 'SPAO（樂天光復）', shortName: 'SPAO', kr: '스파오 롯데백화점 광복점', cat: '逛街', x: 84, y: 66, feature: '樂天百貨光復店本館 8F（含 SPAO KIDS），逛完直接去 B1 樂天超市採買超順路', alert: '平日 10:30–20:00 / 週末至 20:30', naverQuery: '스파오 롯데백화점 광복점' }
+                        ]
+                    },
+                    {
+                        tabLabel: '② BIFF & 國際/罐頭市場',
+                        subtitle: '📍 札嘎其站 7 號出口 ➔ BIFF 廣場 ＆ 國際市場',
+                        svgBg: `<svg class="sm-svg-bg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+                            <rect width="400" height="300" fill="#F6F2E9"/>
+                            <!-- 富平罐頭市場 & 國際市場區塊 -->
+                            <rect x="16" y="20" width="112" height="104" rx="8" fill="#F4E9D8" stroke="#E3D3BA" stroke-width="1"/>
+                            <text x="72" y="42" font-size="7" fill="#9A6B3B" text-anchor="middle" font-weight="700">富平罐頭市場</text>
+                            <rect x="148" y="20" width="234" height="136" rx="8" fill="#EFE8DA" stroke="#DFD5C0" stroke-width="1"/>
+                            <text x="265" y="38" font-size="7.5" fill="#7D6B53" text-anchor="middle" font-weight="700">國際市場（棉被寢具街）</text>
+                            <!-- 道路格網 -->
+                            <path d="M 138 0 L 138 250" stroke="#FFFFFF" stroke-width="12"/>
+                            <path d="M 262 20 L 262 250" stroke="#FFFFFF" stroke-width="9"/>
+                            <path d="M 0 174 L 400 174" stroke="#FFFFFF" stroke-width="14"/>
+                            <path d="M 0 242 L 400 242" stroke="#FFFFFF" stroke-width="14"/>
+                            <!-- BIFF 廣場標示 -->
+                            <rect x="150" y="166" width="84" height="16" rx="8" fill="#D97A6C"/>
+                            <text x="192" y="177" font-size="6.8" fill="#FFFFFF" text-anchor="middle" font-weight="700">BIFF 廣場拱門</text>
+                            <!-- 地鐵 1 號線札嘎其站 -->
+                            <path d="M 0 242 L 400 242" stroke="#F37321" stroke-width="3" stroke-dasharray="5 3" fill="none" opacity="0.65"/>
+                            <rect x="108" y="230" width="64" height="22" rx="11" fill="#F37321"/>
+                            <text x="140" y="244" font-size="8.8" fill="#FFFFFF" text-anchor="middle" font-weight="700">札嘎其站</text>
+                            <circle cx="182" cy="226" r="7" fill="#F37321"/><text x="182" y="228.5" font-size="6.5" fill="#FFF" text-anchor="middle" font-weight="700">7</text>
+                            <!-- 明顯標的物：7-11、GS25 -->
+                            <rect x="272" y="166" width="32" height="12" rx="3" fill="#15803D"/><text x="288" y="174.5" font-size="5.2" fill="#FFF" text-anchor="middle" font-weight="700">7-11</text>
+                            <rect x="76" y="166" width="28" height="12" rx="3" fill="#0284C7"/><text x="90" y="174.5" font-size="5.5" fill="#FFF" text-anchor="middle" font-weight="700">GS25</text>
+                            <text x="348" y="280" font-size="6.2" fill="#8C827A" text-anchor="middle" font-weight="700">往光復路主街 →</text>
+                        </svg>`,
+                        shops: [
+                            // 依實際門牌：신창동3가 27-1(棉被168) / 신창동4가 56-4(永一) / 국제시장2길 25(大明) / 광복로39번길 21-1(新昌吐司) / 남포동3가 15(昇基糖餅)
+                            { id: 'np_168', name: '棉被168', shortName: '棉被168', kr: '이불168 (국제시장)', cat: '逛街', x: 46, y: 34, feature: '신창동3가 27-1，國際市場人氣棉被店，多款四季被、天絲冰絲被可真空壓縮帶回台灣', alert: '⚠️ 18:30 關門（09:30–18:30）', naverQuery: '국제시장 이불168' },
+                            { id: 'np_yeongil', name: '永一寢具', shortName: '永一寢具', kr: '영일침구 (국제시장)', cat: '逛街', x: 62, y: 39, feature: '신창동4가 56-4，老字號口碑寢具社，價格實在、協助免費真空壓縮打包', alert: '⚠️ 18:30 關門！每週三公休（10:00–18:30）', naverQuery: '국제시장 영일침구' },
+                            { id: 'np_daemyeong', name: '大明寢具', shortName: '大明寢具', kr: '대명침구 (대명가방)', cat: '逛街', x: 78, y: 35, feature: '국제시장2길 25（轉角處）人氣棉被毯子店，親膚毛毯可真空壓縮省行李空間', alert: '⚠️ 約 19:00 關門！留意週日公休', naverQuery: '국제시장 대명가방' },
+                            { id: 'np_sinchang', name: '新昌吐司', shortName: '新昌吐司', kr: '신창토스트', cat: '飲食', x: 74, y: 56, feature: '광복로39번길 21-1（國際市場 7-11 巷內）老字號鐵板奶油蔬菜蛋吐司配現打果汁', alert: '⚠️ 17:30 關門！每週三公休（07:00–17:30）', naverQuery: '국제시장 신창토스트' },
+                            { id: 'np_hotteok', name: '昇基 ＆ 元祖糖餅', shortName: '昇基/元祖糖餅', kr: '승기씨앗호떡 · 원조씨앗호떡', cat: '飲食', x: 48, y: 68, feature: '남포동3가 15（BIFF 廣場兩大必吃老字號）黑糖堅果糖餅，半煎炸外酥內滿葵花籽與花生', alert: '11:00–22:00（賣完提早收攤）', naverQuery: 'BIFF광장 승기씨앗호떡' }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        function getSmCatColor(cat) {
+            return cat === '飲食' ? '#E0B456' : '#E0959E';
+        }
+
+        // 僅含 ⚠️（早關 ≤20:00 或固定公休）以柔和紅底紅字標示，其餘正常營業時間改以清爽 🕒 柔灰字樣呈現
+        function renderSmHoursBadge(alertText) {
+            if (!alertText) return '';
+            if (alertText.includes('⚠️')) {
+                return `<div class="sm-sel-alert">${alertText}</div>`;
+            }
+            return `<div class="sm-sel-hours">🕒 ${alertText}</div>`;
+        }
+
+        function buildSmSlideHtml(zone) {
+            const filtered = zone.shops.filter(s => currentSmFilter === 'ALL' || s.cat === currentSmFilter);
+            const pinsHtml = filtered.map((shop, idx) => {
+                const isActive = shop.id === currentSmSelectedId;
+                const isVisited = !!smVisitedMap[shop.id];
+                const color = getSmCatColor(shop.cat);
+                return `
+                    <div class="sm-pin ${isActive ? 'active' : ''} ${isVisited ? 'visited' : ''}"
+                         style="left:${shop.x}%; top:${shop.y}%; --pin-color:${color};"
+                         onclick="selectShoppingShop('${shop.id}')">
+                        <div class="sm-pin-dot"><span class="sm-pin-num">${idx + 1}</span></div>
+                        <div class="sm-pin-label">${shop.shortName || shop.name}</div>
+                    </div>
+                `;
+            }).join('');
+            return zone.svgBg + pinsHtml;
+        }
+
+        function openShoppingMapArea(areaKey) {
+            const area = SHOPPING_MAPS_DATA[areaKey] || SHOPPING_MAPS_DATA.seomyeon;
+            currentSmAreaKey = SHOPPING_MAPS_DATA[areaKey] ? areaKey : 'seomyeon';
+            currentSmZoneIdx = 0;
+            currentSmFilter = 'ALL';
+            currentSmSelectedId = area.zones[0].shops[0].id;
+
+            document.getElementById('smSheetTitle').textContent = area.title;
+            const subEl = document.getElementById('smSheetSub');
+            if (subEl) {
+                subEl.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ${area.time}`;
+            }
+
+            document.querySelectorAll('#smFilterRow .sm-filter-chip').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.cat === 'ALL');
+            });
+
+            initShoppingMapSwipe();
+            renderShoppingMapUI(0);
+        }
+
+        function initShoppingMapSwipe() {
+            if (smSwipeBound) return;
+            const viewport = document.getElementById('smMapViewport');
+            if (!viewport) return;
+            smSwipeBound = true;
+
+            let startX = 0;
+            let startY = 0;
+            let tracking = false;
+
+            viewport.addEventListener('pointerdown', (e) => {
+                if (e.target.closest('button, a')) return;
+                tracking = true;
+                startX = e.clientX;
+                startY = e.clientY;
+            });
+
+            viewport.addEventListener('pointerup', (e) => {
+                if (!tracking) return;
+                tracking = false;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+                if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                    if (dx < 0) stepShoppingZone(1);
+                    else stepShoppingZone(-1);
+                }
+            });
+
+            viewport.addEventListener('pointercancel', () => { tracking = false; });
+        }
+
+        function stepShoppingZone(delta) {
+            const area = SHOPPING_MAPS_DATA[currentSmAreaKey];
+            if (!area) return;
+            const nextIdx = currentSmZoneIdx + delta;
+            if (nextIdx < 0 || nextIdx >= area.zones.length) return;
+            switchShoppingZone(nextIdx);
+        }
+
+        function switchShoppingZone(targetIdx) {
+            const area = SHOPPING_MAPS_DATA[currentSmAreaKey];
+            if (!area || targetIdx === currentSmZoneIdx || targetIdx < 0 || targetIdx >= area.zones.length) return;
+            const dir = targetIdx > currentSmZoneIdx ? 1 : -1;
+            currentSmZoneIdx = targetIdx;
+            const zone = area.zones[currentSmZoneIdx];
+            const filtered = zone.shops.filter(s => currentSmFilter === 'ALL' || s.cat === currentSmFilter);
+            currentSmSelectedId = (filtered[0] || zone.shops[0]).id;
+            renderShoppingMapUI(dir);
+        }
+
+        function setShoppingMapFilter(cat, el) {
+            currentSmFilter = cat;
+            document.querySelectorAll('#smFilterRow .sm-filter-chip').forEach(c => c.classList.remove('active'));
+            if (el) el.classList.add('active');
+            const area = SHOPPING_MAPS_DATA[currentSmAreaKey];
+            const zone = area.zones[currentSmZoneIdx];
+            const filtered = zone.shops.filter(s => currentSmFilter === 'ALL' || s.cat === currentSmFilter);
+            if (filtered.length > 0 && !filtered.some(s => s.id === currentSmSelectedId)) {
+                currentSmSelectedId = filtered[0].id;
+            }
+            renderShoppingMapUI(0);
+        }
+
+        function selectShoppingShop(id) {
+            currentSmSelectedId = id;
+            renderShoppingMapUI(0);
+        }
+
+        function toggleShoppingVisited(id, e) {
+            if (e) e.stopPropagation();
+            smVisitedMap[id] = !smVisitedMap[id];
+            safeWriteStorage(SM_VISITED_KEY, smVisitedMap);
+            renderShoppingMapUI(0);
+            showToast(smVisitedMap[id] ? '已打卡標記 ✓' : '已取消打卡');
+        }
+
+        function renderShoppingMapUI(slideDir) {
+            const area = SHOPPING_MAPS_DATA[currentSmAreaKey];
+            if (!area) return;
+            const zone = area.zones[currentSmZoneIdx];
+
+            const tabsEl = document.getElementById('smZoneTabs');
+            if (tabsEl) {
+                tabsEl.innerHTML = area.zones.map((z, i) => `
+                    <button type="button" class="sm-zone-btn ${i === currentSmZoneIdx ? 'active' : ''}" onclick="switchShoppingZone(${i})">
+                        ${z.tabLabel}
+                    </button>
+                `).join('');
+            }
+            const prevBtn = document.getElementById('smPrevZoneBtn');
+            const nextBtn = document.getElementById('smNextZoneBtn');
+            if (prevBtn) prevBtn.classList.toggle('hidden', currentSmZoneIdx === 0);
+            if (nextBtn) nextBtn.classList.toggle('hidden', currentSmZoneIdx === area.zones.length - 1);
+
+            const subTitleEl = document.getElementById('smAreaSubtitle');
+            if (subTitleEl) subTitleEl.textContent = zone.subtitle;
+
+            const viewport = document.getElementById('smMapViewport');
+            const activeSlide = document.getElementById('smMapSlideActive');
+            if (viewport && activeSlide) {
+                // 清除先前未結束的滑動殘影，避免連續快點切換時疊影
+                viewport.querySelectorAll('.sm-map-ghost').forEach(el => {
+                    if (window.gsap) gsap.killTweensOf(el);
+                    el.remove();
+                });
+                const nextHtml = buildSmSlideHtml(zone);
+                if (slideDir && window.gsap) {
+                    const ghost = document.createElement('div');
+                    ghost.className = 'sm-map-slide sm-map-ghost';
+                    ghost.style.zIndex = '2';
+                    ghost.style.pointerEvents = 'none';
+                    ghost.innerHTML = activeSlide.innerHTML;
+                    viewport.insertBefore(ghost, activeSlide);
+
+                    activeSlide.innerHTML = nextHtml;
+                    activeSlide.style.zIndex = '3';
+                    gsap.killTweensOf(activeSlide);
+                    gsap.fromTo(ghost,
+                        { xPercent: 0, opacity: 1 },
+                        { xPercent: -28 * slideDir, opacity: 0, duration: 0.36, ease: 'power2.out', onComplete: () => ghost.remove() }
+                    );
+                    gsap.fromTo(activeSlide,
+                        { xPercent: 100 * slideDir, opacity: 0.92 },
+                        { xPercent: 0, opacity: 1, duration: 0.38, ease: 'power3.out', clearProps: 'transform,opacity' }
+                    );
+                } else {
+                    activeSlide.innerHTML = nextHtml;
+                }
+            }
+
+            const filtered = zone.shops.filter(s => currentSmFilter === 'ALL' || s.cat === currentSmFilter);
+            const selShop = filtered.find(s => s.id === currentSmSelectedId) || filtered[0];
+            const selBar = document.getElementById('smSelectedBar');
+            if (selBar) {
+                if (selShop) {
+                    const naverUrl = buildNaverSearchUrl(selShop.naverQuery);
+                    selBar.innerHTML = `
+                        <div class="sm-sel-info">
+                            <div class="sm-sel-title">${selShop.name} <span style="font-size:0.72rem; color:var(--accent-warm); font-weight:600;">${selShop.kr}</span></div>
+                            <div class="sm-sel-desc">${selShop.feature}</div>
+                            ${renderSmHoursBadge(selShop.alert)}
+                        </div>
+                        <a class="sm-btn-naver-go" href="${naverUrl}" target="_blank" rel="noopener noreferrer">導航 ↗</a>
+                    `;
+                } else {
+                    selBar.innerHTML = `<div class="sm-sel-info"><div class="sm-sel-desc">此區塊目前分類無店家，可切換至另一個區塊或「全部」查看</div></div>`;
+                }
+            }
+
+            const listEl = document.getElementById('smShopList');
+            if (listEl) {
+                if (filtered.length === 0) {
+                    listEl.innerHTML = `<div style="text-align:center; padding:20px; color:var(--ink-muted); font-size:0.8rem; background:#FAF8F4; border:1px dashed #E5DFC9; border-radius:12px;">此區塊目前沒有「${currentSmFilter}」項目，請切換上方區塊分頁</div>`;
+                } else {
+                    listEl.innerHTML = filtered.map((shop, idx) => {
+                        const color = getSmCatColor(shop.cat);
+                        const isVisited = !!smVisitedMap[shop.id];
+                        const isActive = shop.id === currentSmSelectedId;
+                        const naverUrl = buildNaverSearchUrl(shop.naverQuery);
+                        return `
+                            <div class="sm-shop-row ${isActive ? 'active' : ''} ${isVisited ? 'visited' : ''}"
+                                 style="--row-color:${color};"
+                                 onclick="selectShoppingShop('${shop.id}')">
+                                <div class="sm-row-top">
+                                    <div class="sm-row-left">
+                                        <div class="sm-index-badge">${idx + 1}</div>
+                                        <div style="min-width:0;">
+                                            <div class="sm-name-zh">${shop.name}</div>
+                                            <div class="sm-name-kr">${shop.kr}</div>
+                                            <div class="sm-feature">${shop.feature}</div>
+                                            ${renderSmHoursBadge(shop.alert)}
+                                        </div>
+                                    </div>
+                                    <button type="button" class="sm-check-btn" onclick="toggleShoppingVisited('${shop.id}', event)">
+                                        ${isVisited ? '✓ 已逛' : '打卡'}
+                                    </button>
+                                </div>
+                                <div class="sm-row-bottom">
+                                    <span class="sm-cat-tag">${shop.cat}</span>
+                                    <a class="sm-naver-sm" href="${naverUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Naver 導航 ↗</a>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+        }
+
         function openBottomSheet(sheetId) {
             const overlay = document.getElementById('haeundaeSheetOverlay');
             const backdrop = document.getElementById('haeundaeSheetBackdrop');
             const panel = document.getElementById('haeundaeSheetPanel');
-            if (!overlay || !backdrop || !panel || !window.gsap) return;
+            if (!overlay || !backdrop || !panel) return;
 
             panel.querySelectorAll('.sheet-view').forEach(view => {
                 view.style.display = 'none';
             });
-            const activeView = document.getElementById('sheet-view-' + (sheetId || 'haeundae'));
+
+            let targetViewId = 'sheet-view-' + (sheetId || 'haeundae');
+            if (sheetId && sheetId.startsWith('map:')) {
+                const areaKey = sheetId.split(':')[1];
+                openShoppingMapArea(areaKey);
+                targetViewId = 'sheet-view-shoppingmap';
+            }
+
+            const activeView = document.getElementById(targetViewId);
             if (activeView) {
                 activeView.style.display = 'flex';
             }
@@ -3867,6 +5234,16 @@
             document.body.style.overflow = 'hidden';
 
             const staggerItems = activeView ? activeView.querySelectorAll('.sheet-stagger-item') : panel.querySelectorAll('.sheet-stagger-item');
+            // 離線或 GSAP 載入失敗時的直接顯示備援
+            if (!window.gsap) {
+                backdrop.style.opacity = '1';
+                panel.style.transform = '';
+                staggerItems.forEach(item => {
+                    item.style.opacity = '1';
+                    item.style.transform = '';
+                });
+                return;
+            }
             if (sheetTl) sheetTl.kill();
 
             gsap.set(backdrop, { opacity: 0 });
@@ -3897,7 +5274,15 @@
             const overlay = document.getElementById('haeundaeSheetOverlay');
             const backdrop = document.getElementById('haeundaeSheetBackdrop');
             const panel = document.getElementById('haeundaeSheetPanel');
-            if (!overlay || !backdrop || !panel || !window.gsap) return;
+            if (!overlay || !backdrop || !panel) return;
+
+            if (!window.gsap) {
+                overlay.classList.remove('open');
+                document.body.style.overflow = '';
+                backdrop.style.opacity = '';
+                panel.style.transform = '';
+                return;
+            }
 
             if (sheetTl) sheetTl.kill();
             sheetTl = gsap.timeline({
@@ -3988,14 +5373,14 @@
         let RATE = 0.0243;
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzBHHj0ZD4xK0ZdIWZ2LMeiG_FKV8z3LNT-jWgTseRVoleSri2itZBBRJBs-Ag7eDE74g/exec";
         const LOCAL_STORAGE_KEY = 'busan_v2_expenses_clean';
-        let expenses = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]');
+        let expenses = safeReadStorage(LOCAL_STORAGE_KEY, []);
         let isWritingLock = false;
         let currentExpenseFilter = 'ALL';
 
         function moveFilterPillTo(targetBtn) {
             const pill = document.getElementById('expenseFilterPill');
             const nav = document.getElementById('expenseFilterNav');
-            if (!pill || !targetBtn || !nav) return;
+            if (!pill || !targetBtn || !nav || targetBtn.offsetWidth === 0) return;
 
             pill.style.width = `${targetBtn.offsetWidth}px`;
             pill.style.transform = `translateX(${targetBtn.offsetLeft}px)`;
@@ -4196,7 +5581,7 @@
                 if (Array.isArray(rawList)) {
                     const normalized = rawList.map(normalizeItem).filter(Boolean);
                     expenses = normalized;
-                    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(expenses));
+                    safeWriteStorage(LOCAL_STORAGE_KEY, expenses);
                     renderExpenses();
                 }
             } catch (e) {
@@ -4294,10 +5679,10 @@
             const uniqueId = 'exp_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5);
             const twd = Math.round(krw * RATE);
             const newExp = { id: uniqueId, day, payer, item, krw, twd };
-            
+
             isWritingLock = true;
             expenses.push(newExp);
-            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(expenses));
+            safeWriteStorage(LOCAL_STORAGE_KEY, expenses);
             renderExpenses();
 
             document.getElementById('accItem').value = '';
@@ -4320,22 +5705,30 @@
             }
         }
 
-        async function deleteExpense(index) {
-            const target = expenses[index];
+        async function deleteExpense(index, expectedId) {
+            let resolvedIndex = index;
+            if (expectedId) {
+                const foundIdx = expenses.findIndex(e => String(e.id || '') === String(expectedId));
+                if (foundIdx !== -1) {
+                    resolvedIndex = foundIdx;
+                }
+            }
+            const target = expenses[resolvedIndex];
             if (!target) return;
 
             isWritingLock = true;
-            expenses.splice(index, 1);
-            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(expenses));
+            expenses.splice(resolvedIndex, 1);
+            safeWriteStorage(LOCAL_STORAGE_KEY, expenses);
             renderExpenses();
             showToast('雲端同步刪除中...');
-            
+
             try {
                 await syncToCloud({
                     action: 'delete',
+                    matchBy: 'id',
                     id: String(target.id || ''),
-                    index: index,
-                    row: index + 2
+                    index: resolvedIndex,
+                    row: resolvedIndex + 2
                 });
                 showToast('已從雲端移除紀錄');
             } catch (e) {
@@ -4370,13 +5763,16 @@
                 const krwVal = parseFloat(exp.krw) || 0;
                 const twdVal = parseFloat(exp.twd) || Math.round(krwVal * RATE);
                 totalKrw += krwVal;
+                const safeDay = escapeHtml(exp.day);
+                const safePayer = escapeHtml(exp.payer);
+                const safeItem = escapeHtml(exp.item);
                 const div = document.createElement('div');
                 div.className = 'expense-card-item';
                 div.innerHTML = `
                     <div class="expense-left">
                         <div class="expense-title-row">
-                            <span class="day-chip day-chip-${exp.day}">${exp.day}</span>
-                            <span class="expense-name">${exp.item}</span>
+                            <span class="day-chip day-chip-${safeDay}">${safeDay}</span>
+                            <span class="expense-name">${safeItem}</span>
                         </div>
                         <button type="button" class="btn-hold-del" title="長按 1.2 秒刪除">
                             <span class="hold-fill"></span>
@@ -4384,7 +5780,7 @@
                         </button>
                     </div>
                     <div class="expense-right">
-                        <div class="payer-tag payer-tag-${exp.payer}">${exp.payer}</div>
+                        <div class="payer-tag payer-tag-${safePayer}">${safePayer}</div>
                         <div class="expense-krw">₩ ${Number(krwVal).toLocaleString()}</div>
                         <div class="expense-twd">約 NT$ ${Number(twdVal).toLocaleString()}</div>
                     </div>
@@ -4392,6 +5788,7 @@
 
                 const holdBtn = div.querySelector('.btn-hold-del');
                 const holdLabel = holdBtn.querySelector('.hold-label');
+                const targetExpId = exp.id;
                 let holdTimer = null;
                 let isConfirmed = false;
 
@@ -4405,7 +5802,7 @@
                         holdBtn.classList.add('confirmed');
                         holdLabel.textContent = '已刪除 ✓';
                         setTimeout(() => {
-                            deleteExpense(realIdx);
+                            deleteExpense(realIdx, targetExpId);
                         }, 320);
                     }, 1200);
                 };
@@ -4446,7 +5843,9 @@
                 if (paneFood) paneFood.style.display = 'none';
                 if (headShop) headShop.style.display = 'block';
                 if (headFood) headFood.style.display = 'none';
-                requestAnimationFrame(() => updateActiveShopFilterPill());
+                requestAnimationFrame(() => {
+                    setTimeout(() => updateActiveShopFilterPill(), 40);
+                });
             } else {
                 if (btnShop) btnShop.classList.remove('active');
                 if (btnFood) btnFood.classList.add('active');
@@ -4454,7 +5853,9 @@
                 if (paneFood) paneFood.style.display = 'block';
                 if (headShop) headShop.style.display = 'none';
                 if (headFood) headFood.style.display = 'block';
-                requestAnimationFrame(() => updateActiveFoodFilterPill());
+                requestAnimationFrame(() => {
+                    setTimeout(() => updateActiveFoodFilterPill(), 40);
+                });
             }
         }
 
@@ -4470,25 +5871,21 @@
                     </defs>
                     <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
                     <ellipse cx="82" cy="139" rx="48" ry="5.5" fill="#5C544C" opacity="0.12"/>
-                    <!-- 右側外盒 -->
                     <rect x="64" y="13" width="52" height="118" rx="4.5" fill="url(#celiBoxGrad)" stroke="#383431" stroke-width="1.5"/>
                     <rect x="64" y="13" width="52" height="15" rx="3.5" fill="#242322"/>
                     <text x="90" y="23" font-size="4.6" fill="#DCE775" text-anchor="middle" font-weight="700" letter-spacing="0.2">#모공쫀쫀 #탄력부스터</text>
                     <text x="90" y="40" font-size="8.5" fill="#242322" text-anchor="middle" font-weight="700">레티날샷</text>
                     <text x="90" y="50" font-size="7.8" fill="#242322" text-anchor="middle" font-weight="700">스팟크림</text>
-                    <!-- 盒面主軟管圖樣與右側小贈品圖樣 -->
                     <path d="M71 58 L85 58 L83 103 L73 103 Z" fill="#F2F4EC" stroke="#383431" stroke-width="1"/>
                     <rect x="76" y="103" width="4" height="9" fill="#B0B5B8" stroke="#383431" stroke-width="0.9"/>
                     <circle cx="101" cy="62" r="9.5" fill="#FFFFFF" stroke="#558B2F" stroke-width="1.2"/>
                     <text x="101" y="61" font-size="4.8" fill="#33691E" text-anchor="middle" font-weight="700">ONLY</text>
                     <text x="101" y="66.5" font-size="3.6" fill="#D84315" text-anchor="middle" font-weight="700">올리브영</text>
-                    <!-- 盒上小贈品3ml圖示 -->
                     <rect x="92" y="75" width="19" height="11" rx="3" fill="#242322"/>
                     <text x="101.5" y="82" font-size="3.8" fill="#FFF" text-anchor="middle" font-weight="700">+추가증정 3ml</text>
                     <path d="M95 88 L107 88 L105.5 110 L96.5 110 Z" fill="#FFFFFF" stroke="#383431" stroke-width="0.9"/>
                     <rect x="64" y="116" width="52" height="15" rx="3" fill="#F5F7F2" stroke="#383431" stroke-width="1.2"/>
                     <text x="90" y="126.5" font-size="7.5" fill="#242322" text-anchor="middle" font-weight="700">celimax</text>
-                    <!-- 左側實體微針軟管 -->
                     <path d="M36 36 L60 36 L57 98 L39 98 Z" fill="#F7F8F4" stroke="#383431" stroke-width="1.4"/>
                     <path d="M37.3 48 L58.7 48 L56.8 88 L39.2 88 Z" fill="#D2E43A"/>
                     <text x="48" y="66" font-size="4.5" fill="#242322" text-anchor="middle" font-weight="700">RETINAL</text>
@@ -4501,10 +5898,8 @@
                 acnon: `<svg viewBox="0 0 160 150">
                     <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
                     <ellipse cx="80" cy="136" rx="52" ry="5.5" fill="#5C544C" opacity="0.12"/>
-                    <!-- 底部立體盒邊 -->
                     <path d="M14 100 L146 100 L142 106 L18 106 Z" fill="#E0DBD3" stroke="#383431" stroke-width="1.2"/>
                     <rect x="14" y="40" width="132" height="60" rx="5" fill="#FFFFFF" stroke="#383431" stroke-width="1.5"/>
-                    <!-- 左側經典粉紅方格紋 -->
                     <g>
                         <rect x="15" y="41" width="40" height="58" rx="4" fill="#F9D5D2"/>
                         <rect x="15" y="41" width="13.3" height="14.5" fill="#F29B94"/>
@@ -4515,9 +5910,7 @@
                         <rect x="28.3" y="84.5" width="13.3" height="14.5" fill="#F29B94"/>
                     </g>
                     <line x1="55" y1="40" x2="55" y2="100" stroke="#383431" stroke-width="1.3"/>
-                    <!-- 十字標誌 -->
                     <path d="M31 59 H39 V66 H46 V74 H39 V81 H31 V74 H24 V66 H31 Z" fill="#D62828" stroke="#B71C1C" stroke-width="0.8"/>
-                    <!-- 右側文字與東亞製藥標誌 -->
                     <text x="140" y="49" font-size="4.5" fill="#4A4542" text-anchor="end" font-weight="700">DONG-A PHARM.</text>
                     <text x="63" y="61" font-size="13.5" fill="#D62828" font-family="Noto Serif TC, serif" font-weight="700">acnon</text>
                     <text x="108" y="61" font-size="5.8" fill="#383431" font-weight="700">CREAM</text>
@@ -4532,7 +5925,6 @@
                     <ellipse cx="80" cy="136" rx="52" ry="5.5" fill="#5C544C" opacity="0.12"/>
                     <path d="M14 100 L146 100 L142 106 L18 106 Z" fill="#E0DBD3" stroke="#383431" stroke-width="1.2"/>
                     <rect x="14" y="40" width="132" height="60" rx="5" fill="#FFFFFF" stroke="#383431" stroke-width="1.5"/>
-                    <!-- 左側經典橘色方格紋 -->
                     <g>
                         <rect x="15" y="41" width="40" height="58" rx="4" fill="#FAD7C5"/>
                         <rect x="15" y="41" width="13.3" height="14.5" fill="#F29C78"/>
@@ -4558,7 +5950,6 @@
                     <ellipse cx="80" cy="136" rx="52" ry="5.5" fill="#5C544C" opacity="0.12"/>
                     <path d="M14 100 L146 100 L142 106 L18 106 Z" fill="#E0DBD3" stroke="#383431" stroke-width="1.2"/>
                     <rect x="14" y="40" width="132" height="60" rx="5" fill="#FFFFFF" stroke="#383431" stroke-width="1.5"/>
-                    <!-- 左側經典薄荷綠方格紋 -->
                     <g>
                         <rect x="15" y="41" width="40" height="58" rx="4" fill="#C8EAD6"/>
                         <rect x="15" y="41" width="13.3" height="14.5" fill="#75C295"/>
@@ -4584,7 +5975,6 @@
                     <ellipse cx="80" cy="136" rx="52" ry="5.5" fill="#5C544C" opacity="0.12"/>
                     <path d="M14 100 L146 100 L142 106 L18 106 Z" fill="#E0DBD3" stroke="#383431" stroke-width="1.2"/>
                     <rect x="14" y="40" width="132" height="60" rx="5" fill="#FFFFFF" stroke="#383431" stroke-width="1.5"/>
-                    <!-- 左側經典萊姆綠方格紋 -->
                     <g>
                         <rect x="15" y="41" width="40" height="58" rx="4" fill="#E2F2BA"/>
                         <rect x="15" y="41" width="13.3" height="14.5" fill="#A9D84B"/>
@@ -4608,29 +5998,24 @@
                 antiphlamine: `<svg viewBox="0 0 160 150">
                     <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
                     <ellipse cx="82" cy="138" rx="48" ry="5.5" fill="#5C544C" opacity="0.12"/>
-                    <!-- 左側白色滾輪乳液瓶 -->
                     <rect x="40" y="18" width="21" height="15" rx="2.5" fill="#F5F3EF" stroke="#383431" stroke-width="1.4"/>
                     <line x1="45" y1="18" x2="45" y2="33" stroke="#D0C9C0" stroke-width="1"/>
                     <line x1="50" y1="18" x2="50" y2="33" stroke="#D0C9C0" stroke-width="1"/>
                     <line x1="55" y1="18" x2="55" y2="33" stroke="#D0C9C0" stroke-width="1"/>
                     <path d="M32 33 Q50.5 31 69 33 L71 124 Q50.5 127 30 124 Z" fill="#FFFFFF" stroke="#383431" stroke-width="1.5"/>
-                    <!-- 側邊金屬按摩滾輪器 -->
                     <path d="M70 46 L77 49 L77 115 L70 118 Z" fill="#E6E2DC" stroke="#383431" stroke-width="1.3"/>
                     <rect x="75" y="56" width="3" height="50" rx="1.5" fill="#B0B5B8"/>
-                    <!-- 瓶身紅標 -->
                     <rect x="36" y="47" width="29" height="68" rx="4" fill="#D62828"/>
                     <circle cx="44" cy="56" r="5" fill="#FFFFFF" stroke="#383431" stroke-width="0.8"/>
                     <text x="50.5" y="71" font-size="5.6" fill="#FFFFFF" text-anchor="middle" font-weight="700">안티푸라민</text>
                     <text x="50.5" y="82" font-size="4.5" fill="#FFE082" text-anchor="middle" font-weight="600">筋肉痛·關節痛</text>
                     <path d="M51 86 L65 86 L65 115 L44 115 Z" fill="#B0BEC5" opacity="0.45"/>
-                    <!-- 右側外盒（含孫興慜剪影細節） -->
                     <rect x="84" y="20" width="52" height="106" rx="3.5" fill="#D62828" stroke="#383431" stroke-width="1.5"/>
                     <circle cx="96" cy="36" r="7.5" fill="#FFFFFF" stroke="#383431" stroke-width="1"/>
                     <circle cx="96" cy="36" r="5" fill="none" stroke="#D62828" stroke-width="0.8"/>
                     <text x="118" y="33" font-size="4.8" fill="#FFFFFF" text-anchor="middle" font-weight="700">유한양행</text>
                     <text x="110" y="55" font-size="8.2" fill="#FFFFFF" text-anchor="middle" font-weight="700">안티푸라민</text>
                     <text x="110" y="64" font-size="5.5" fill="#FFE082" text-anchor="middle" font-weight="700">에스 로션 100ml</text>
-                    <!-- 代言人白色球衣造型插畫 -->
                     <circle cx="118" cy="79" r="6.5" fill="#FAD7B8" stroke="#383431" stroke-width="1.1"/>
                     <path d="M111 75 Q118 70 125 75" fill="#2B2927"/>
                     <path d="M105 125 L108 87 Q118 85 128 87 L132 125 Z" fill="#FFFFFF" stroke="#383431" stroke-width="1.1"/>
@@ -4640,21 +6025,17 @@
                 daisopad: `<svg viewBox="0 0 160 150">
                     <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
                     <ellipse cx="80" cy="138" rx="46" ry="5.5" fill="#5C544C" opacity="0.12"/>
-                    <!-- 夾鏈袋包裝 -->
                     <path d="M35 16 L125 16 L129 126 Q80 130 31 126 Z" fill="#9CCC65" stroke="#383431" stroke-width="1.5"/>
                     <line x1="35" y1="28" x2="125" y2="28" stroke="#689F38" stroke-width="1.2" stroke-dasharray="3 2"/>
                     <circle cx="80" cy="22" r="3" fill="#FCFAF2" stroke="#383431" stroke-width="1"/>
-                    <!-- 標籤與字樣 -->
                     <text x="54" y="42" font-size="8" fill="#1B5E20" text-anchor="middle" font-weight="700">화잘먹</text>
                     <text x="110" y="41" font-size="5.5" fill="#1B5E20" text-anchor="middle" font-weight="700">₩5,000</text>
                     <text x="80" y="55" font-size="9.2" fill="#FFFFFF" text-anchor="middle" font-weight="700">바다포도 스킨팩</text>
-                    <!-- 中央棉片與海葡萄串 -->
                     <circle cx="76" cy="89" r="25" fill="#FFFFFF" stroke="#7CB342" stroke-width="1.4"/>
                     <rect x="64" y="72" width="24" height="5.5" rx="2.5" fill="#689F38"/>
                     <text x="76" y="76" font-size="3.8" fill="#FFFFFF" text-anchor="middle" font-weight="700">수분진정</text>
                     <text x="76" y="88" font-size="6.5" fill="#33691E" text-anchor="middle" font-weight="700">바다포도 스킨팩</text>
                     <text x="76" y="97" font-size="4.8" fill="#689F38" text-anchor="middle" font-weight="600">60 Pads · 保濕服貼</text>
-                    <!-- 右側立體海葡萄串 -->
                     <g fill="#7CB342" stroke="#33691E" stroke-width="0.9">
                         <circle cx="98" cy="75" r="4"/><circle cx="105" cy="79" r="4.2"/><circle cx="96" cy="83" r="4.2"/>
                         <circle cx="103" cy="87" r="4.2"/><circle cx="110" cy="85" r="3.8"/><circle cx="99" cy="94" r="3.8"/>
@@ -4664,7 +6045,6 @@
                 madeca21: `<svg viewBox="0 0 160 150">
                     <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
                     <ellipse cx="80" cy="138" rx="46" ry="5.5" fill="#5C544C" opacity="0.12"/>
-                    <!-- 左側外盒 -->
                     <rect x="34" y="18" width="42" height="108" rx="3.5" fill="#FFFFFF" stroke="#383431" stroke-width="1.5"/>
                     <rect x="34" y="18" width="42" height="6" fill="#0F6B4A"/>
                     <rect x="34" y="86" width="42" height="40" rx="2" fill="#98E2C6"/>
@@ -4673,7 +6053,6 @@
                     <text x="56" y="61" font-size="4.8" fill="#0F6B4A" text-anchor="middle" font-weight="700">TECA SOLUTION</text>
                     <text x="56" y="69" font-size="4.5" fill="#4A4542" text-anchor="middle" font-weight="600">Soothing</text>
                     <text x="56" y="75" font-size="4.5" fill="#4A4542" text-anchor="middle" font-weight="600">Mist Toner</text>
-                    <!-- 右側噴霧瓶與透明蓋 -->
                     <rect x="92" y="18" width="20" height="24" rx="3" fill="#F4F7F6" stroke="#383431" stroke-width="1.3"/>
                     <rect x="95" y="23" width="14" height="9" rx="1.5" fill="#FFFFFF" stroke="#B0B5B8" stroke-width="1"/>
                     <rect x="93" y="32" width="18" height="10" fill="#ECEFF1" stroke="#383431" stroke-width="1"/>
@@ -4687,20 +6066,16 @@
                 daisocloth: `<svg viewBox="0 0 160 150">
                     <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
                     <ellipse cx="80" cy="138" rx="48" ry="5.5" fill="#5C544C" opacity="0.12"/>
-                    <!-- 外層透明包裝袋 -->
                     <rect x="30" y="14" width="100" height="114" rx="5" fill="#FFFFFF" stroke="#383431" stroke-width="1.5"/>
                     <circle cx="80" cy="21" r="3.2" fill="#ECEFF4" stroke="#383431" stroke-width="1"/>
                     <text x="45" y="25" font-size="6.2" fill="#383431" font-weight="700">3매입 32×32cm</text>
                     <text x="112" y="25" font-size="6.2" fill="#2B2927" text-anchor="end" font-weight="700">₩1,000</text>
-                    <!-- 三色超細纖維抹布 -->
                     <rect x="36" y="31" width="88" height="29" rx="4" fill="#FAF8F5" stroke="#D5CEC2" stroke-width="1.2"/>
                     <rect x="36" y="62" width="88" height="29" rx="4" fill="#B3CEE2" stroke="#89ACC7" stroke-width="1.2"/>
                     <rect x="36" y="93" width="88" height="29" rx="4" fill="#CCC8C1" stroke="#ABA69E" stroke-width="1.2"/>
-                    <!-- 中央腰封說明卡 -->
                     <rect x="57" y="31" width="46" height="91" fill="#FFFFFF" stroke="#D8D0C5" stroke-width="1.2"/>
                     <text x="80" y="42" font-size="4.8" fill="#6E655F" text-anchor="middle" font-weight="600">Dishcloth</text>
                     <text x="80" y="53" font-size="8.2" fill="#2B2927" text-anchor="middle" font-weight="700">극세사행주</text>
-                    <!-- 腰封擦桌子插圖 -->
                     <rect x="61" y="64" width="38" height="24" rx="2" fill="#D7B38C"/>
                     <path d="M68 79 L84 74 L91 79 L75 84 Z" fill="#6C9BC2" stroke="#383431" stroke-width="0.8"/>
                     <circle cx="96" cy="88" r="7" fill="#D94E36" stroke="#FFF" stroke-width="1"/>
@@ -4715,10 +6090,8 @@
                     <rect x="34" y="14" width="92" height="114" rx="5" fill="#BCE0E8" stroke="#383431" stroke-width="1.5"/>
                     <circle cx="80" cy="23" r="3.8" fill="#FCFAF2" stroke="#383431" stroke-width="1.1"/>
                     <text x="45" y="58" font-size="8.5" fill="#FFFFFF" font-family="Noto Serif TC, serif" font-weight="700" transform="rotate(-90, 45, 58)" opacity="0.85">HAND CARE</text>
-                    <!-- 雙手柔嫩插畫 -->
                     <path d="M44 50 Q74 38 106 49 Q94 64 52 64 Z" fill="#FCE6D4" stroke="#C59B7D" stroke-width="1.2"/>
                     <path d="M52 68 Q82 54 116 60 Q100 78 58 80 Z" fill="#FADBC4" stroke="#C59B7D" stroke-width="1.2"/>
-                    <!-- 底部白色資訊框 -->
                     <rect x="34" y="86" width="92" height="42" rx="3" fill="#FFFFFF" stroke="#383431" stroke-width="1.2"/>
                     <text x="40" y="98" font-size="7.2" fill="#0E5A70" font-weight="700">꿀광보습</text>
                     <text x="40" y="108" font-size="8.2" fill="#0E5A70" font-weight="700">핸드케어 팩</text>
@@ -4740,7 +6113,6 @@
                     </defs>
                     <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.45"/>
                     <ellipse cx="84" cy="138" rx="52" ry="5.5" fill="#5C544C" opacity="0.12"/>
-                    <!-- 後方顏料罐 -->
                     <g transform="translate(18, 20)">
                         <path d="M 4 22 L 0 22 Q -4 22 -4 27 L -2 45" fill="none" stroke="#616161" stroke-width="1.8" stroke-linecap="round"/>
                         <path d="M 76 22 L 80 22 Q 84 22 84 27 L 82 45" fill="none" stroke="#616161" stroke-width="1.8" stroke-linecap="round"/>
@@ -4749,7 +6121,6 @@
                         <path d="M 24 28 Q 36 22 54 38 Q 62 46 50 56 Q 34 52 22 36 Z" fill="#F4C430" stroke="#D4A017" stroke-width="1"/>
                         <text x="66" y="38" font-size="8.5" fill="#FFFFFF" font-weight="700" transform="rotate(90, 66, 38)">Daisy</text>
                     </g>
-                    <!-- 前方主顏料罐 (Daisy) -->
                     <g transform="translate(52, 46)">
                         <path d="M 4 22 L -1 22 Q -5 22 -4 28 L 0 48" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round"/>
                         <path d="M 80 22 L 85 22 Q 89 22 88 28 L 84 48" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round"/>
@@ -4760,7 +6131,6 @@
                         <ellipse cx="42" cy="8" rx="30" ry="3.2" fill="none" stroke="#616161" stroke-width="1"/>
                         <text x="10" y="21" font-size="4.6" fill="#FFFFFF" font-weight="600">Premium Perfume</text>
                         <text x="10" y="27" font-size="4.6" fill="#FFFFFF" font-weight="600">Odor Eliminator</text>
-                        <!-- 黃色奶油顏料抹痕 -->
                         <path d="M 22 36 Q 34 25 54 42 Q 66 54 56 68 Q 42 74 28 56 Q 16 42 22 36 Z" fill="#F5C732" stroke="#D49B16" stroke-width="1.2"/>
                         <path d="M 27 40 Q 38 33 50 47 Q 58 56 50 63" fill="none" stroke="#FFE57F" stroke-width="1.5" stroke-linecap="round"/>
                         <text x="41" y="50" font-size="8.5" fill="#FFFFFF" font-family="Noto Serif TC, serif" text-anchor="middle" font-weight="700" letter-spacing="1">HET</text>
@@ -4772,23 +6142,17 @@
                 milkyshop: `<svg viewBox="0 0 160 150">
                     <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
                     <ellipse cx="80" cy="138" rx="50" ry="5.5" fill="#5C544C" opacity="0.12"/>
-                    <!-- 復古美式奶油色禮盒 -->
                     <rect x="20" y="24" width="90" height="78" rx="5" fill="#FFFDF7" stroke="#383431" stroke-width="1.5"/>
                     <rect x="25" y="29" width="80" height="68" rx="3" fill="none" stroke="#1E4D8C" stroke-width="1.2"/>
-                    <!-- 紅藍復古緞帶與牛奶瓶標誌 -->
                     <rect x="57" y="24" width="16" height="78" fill="#D63B2F" opacity="0.9"/>
                     <circle cx="65" cy="60" r="20" fill="#FFFDF7" stroke="#1E4D8C" stroke-width="1.4"/>
                     <text x="65" y="57" font-size="7.5" fill="#1E4D8C" font-family="Noto Serif TC, serif" text-anchor="middle" font-weight="700">MILKY</text>
                     <text x="65" y="66" font-size="7.2" fill="#D63B2F" font-family="Noto Serif TC, serif" text-anchor="middle" font-weight="700">SHOP</text>
                     <text x="65" y="73" font-size="4.2" fill="#5C544C" text-anchor="middle" font-weight="600">BUTTER SAND</text>
-                    <!-- 右前方厚實焦糖奶油夾心餅乾 -->
                     <g transform="translate(76, 72)">
-                        <!-- 下層餅乾 -->
                         <rect x="4" y="34" width="60" height="12" rx="4" fill="#E3B168" stroke="#383431" stroke-width="1.4"/>
-                        <!-- 厚實奶油與焦糖流心夾層 -->
                         <rect x="7" y="20" width="54" height="15" rx="3" fill="#FFF8E1" stroke="#383431" stroke-width="1.3"/>
                         <path d="M 18 20 Q 26 30 34 26 Q 42 32 48 20 Z" fill="#C87528"/>
-                        <!-- 上層壓紋酥餅 -->
                         <rect x="4" y="8" width="60" height="13" rx="4" fill="#EAC07D" stroke="#383431" stroke-width="1.4"/>
                         <rect x="10" y="10.5" width="48" height="8" rx="2" fill="none" stroke="#B5833E" stroke-width="0.9" stroke-dasharray="2 1.5"/>
                         <text x="34" y="16.5" font-size="5.2" fill="#8C581C" text-anchor="middle" font-weight="700">MILKY SHOP</text>
@@ -4797,7 +6161,6 @@
                 yegamdip: `<svg viewBox="0 0 160 150">
                     <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
                     <ellipse cx="80" cy="138" rx="50" ry="5.5" fill="#5C544C" opacity="0.12"/>
-                    <!-- 六角柱紙盒 (好麗友 찍먹 예감) -->
                     <g transform="translate(22, 14) rotate(-8)">
                         <rect x="8" y="8" width="56" height="110" rx="5" fill="#184332" stroke="#383431" stroke-width="1.5"/>
                         <path d="M8 8 L64 8 L64 52 Q36 62 8 52 Z" fill="#FAF6EE" stroke="#383431" stroke-width="1.4"/>
@@ -4807,21 +6170,17 @@
                         <text x="36" y="47" font-size="13" fill="#D62828" stroke="#383431" stroke-width="0.8" text-anchor="middle" font-weight="700">예감</text>
                         <text x="36" y="68" font-size="6.8" fill="#DCE775" text-anchor="middle" font-weight="700">갈릭청양마요</text>
                         <text x="36" y="77" font-size="5.8" fill="#FFFFFF" text-anchor="middle" font-weight="700">소스맛</text>
-                        <!-- 盒上波浪洋芋片與青陽辣椒沾醬圖 -->
                         <ellipse cx="36" cy="96" rx="20" ry="12" fill="#F2C15A" stroke="#C68B2C" stroke-width="1"/>
                         <path d="M18 96 Q26 88 38 96" fill="#FFF8E1"/>
                     </g>
-                    <!-- 右上波浪沾醬洋芋片 -->
                     <g transform="translate(96, 32)">
                         <circle cx="22" cy="22" r="19" fill="#F5CA69" stroke="#383431" stroke-width="1.4"/>
                         <line x1="8" y1="14" x2="36" y2="14" stroke="#D9A33F" stroke-width="1.1"/>
                         <line x1="6" y1="20" x2="38" y2="20" stroke="#D9A33F" stroke-width="1.1"/>
                         <line x1="6" y1="26" x2="38" y2="26" stroke="#D9A33F" stroke-width="1.1"/>
                         <line x1="9" y1="32" x2="35" y2="32" stroke="#D9A33F" stroke-width="1.1"/>
-                        <!-- 沾上的奶油美乃滋醬 -->
                         <path d="M 4 16 A 19 19 0 0 1 28 4 Q 24 22 10 34 A 19 19 0 0 1 4 16 Z" fill="#FFFDF5" stroke="#D8D0C5" stroke-width="1"/>
                     </g>
-                    <!-- 右下獨立沾醬小盒 -->
                     <g transform="translate(88, 86)">
                         <rect x="2" y="4" width="48" height="36" rx="7" fill="#F3F7EC" stroke="#383431" stroke-width="1.4"/>
                         <rect x="6" y="8" width="40" height="28" rx="4" fill="#FFFFFF" stroke="#C5D6B8" stroke-width="1"/>
@@ -4832,29 +6191,24 @@
                 arihnoodle: `<svg viewBox="0 0 160 150">
                     <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
                     <ellipse cx="80" cy="138" rx="52" ry="5.5" fill="#5C544C" opacity="0.12"/>
-                    <!-- 左後方紅色包裝 (海苔超辣) -->
                     <g transform="translate(14, 28) rotate(-6)">
                         <rect x="0" y="0" width="48" height="62" rx="4" fill="#C92A2A" stroke="#383431" stroke-width="1.3"/>
                         <text x="24" y="23" font-size="10" fill="#FCE8E6" text-anchor="middle" font-weight="700">ARIH</text>
                         <circle cx="24" cy="40" r="9" fill="#FF8787"/>
                     </g>
-                    <!-- 右後方綠色包裝 (經典海苔) -->
                     <g transform="translate(96, 26) rotate(6)">
                         <rect x="0" y="0" width="48" height="62" rx="4" fill="#4C9540" stroke="#383431" stroke-width="1.3"/>
                         <text x="24" y="23" font-size="10" fill="#EBFBEE" text-anchor="middle" font-weight="700">ARIH</text>
                         <circle cx="24" cy="40" r="9" fill="#A9E34B"/>
                     </g>
-                    <!-- 正中央主打奶油/松露方形包裝 -->
                     <g transform="translate(42, 22)">
                         <rect x="0" y="0" width="76" height="100" rx="5" fill="#F7EFE2" stroke="#383431" stroke-width="1.5"/>
                         <rect x="0" y="0" width="76" height="8" rx="2" fill="#D5C4AC"/>
                         <text x="38" y="20" font-size="6.2" fill="#4A3222" text-anchor="middle" font-weight="700">아리</text>
                         <text x="38" y="36" font-size="16" fill="#4A3222" text-anchor="middle" font-weight="700" letter-spacing="1">ARIH</text>
-                        <!-- 叉子捲起Q彈拌麵插圖 -->
                         <line x1="38" y1="68" x2="38" y2="86" stroke="#7D756D" stroke-width="2.2"/>
                         <ellipse cx="38" cy="54" rx="14" ry="8" fill="#D9722B" stroke="#7A360D" stroke-width="1.2"/>
                         <path d="M26 51 Q38 45 50 51 M25 55 Q38 50 51 55 M27 59 Q38 54 49 59" fill="none" stroke="#F7B76D" stroke-width="2" stroke-linecap="round"/>
-                        <!-- 奶油塊與松露點綴 -->
                         <rect x="52" y="64" width="8" height="7" rx="1" fill="#FFE066" stroke="#383431" stroke-width="0.9"/>
                         <circle cx="22" cy="66" r="4.5" fill="#3B2F2F"/>
                         <text x="38" y="83" font-size="5.2" fill="#4A3222" text-anchor="middle" font-weight="700">MODERN NOODLE</text>
@@ -4865,53 +6219,40 @@
                 ottogisesame: `<svg viewBox="0 0 160 150">
                     <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
                     <ellipse cx="80" cy="139" rx="44" ry="5.5" fill="#5C544C" opacity="0.12"/>
-                    <!-- 左上方黃色防漏瓶蓋 -->
                     <rect x="48" y="10" width="22" height="16" rx="3" fill="#FFF000" stroke="#383431" stroke-width="1.4"/>
                     <line x1="48" y1="15" x2="70" y2="15" stroke="#D4B800" stroke-width="1.1"/>
-                    <!-- 鐵罐主體 -->
                     <rect x="42" y="25" width="76" height="106" rx="4" fill="#FDE021" stroke="#383431" stroke-width="1.5"/>
-                    <!-- 頂部與底部紅條 -->
                     <rect x="42" y="26" width="76" height="14" rx="2" fill="#C92A2A"/>
                     <text x="80" y="35.5" font-size="5.6" fill="#FFFFFF" text-anchor="middle" font-weight="700">100% <tspan fill="#FFF000">통참깨</tspan>만 사용한</text>
                     <rect x="42" y="117" width="76" height="13" rx="2" fill="#C92A2A"/>
                     <text x="80" y="125.5" font-size="5" fill="#FFFFFF" text-anchor="middle" font-weight="700">양조절이 가능한 <tspan fill="#FFF000">안심캡</tspan> 사용!</text>
-                    <!-- 不倒翁經典紅色微笑標誌 -->
                     <path d="M 80 44 C 72 44 68 50 68 56 C 68 63 73 68 80 68 C 87 68 92 63 92 56 C 92 50 88 44 80 44 Z" fill="#C92A2A" stroke="#FFFFFF" stroke-width="1.6"/>
                     <circle cx="80" cy="51" r="4" fill="#FFFFFF"/>
                     <text x="80" y="62.5" font-size="6.8" fill="#FFFFFF" text-anchor="middle" font-weight="700">오뚜기</text>
-                    <!-- 品名：고소한 참기름 -->
                     <text x="80" y="75" font-size="5" fill="#2B2927" text-anchor="middle" font-weight="700">세계일류상품</text>
                     <text x="80" y="89" font-size="13" fill="#D62828" stroke="#FFFFFF" stroke-width="0.9" text-anchor="middle" font-weight="700">고소한</text>
                     <text x="80" y="106" font-size="16.5" fill="#4A3520" stroke="#FFF6B3" stroke-width="0.7" text-anchor="middle" font-weight="700">참기름</text>
                     <text x="80" y="114.5" font-size="4.6" fill="#2B2927" text-anchor="middle" font-weight="700">OTTOGI SESAME OIL 500ml</text>
-                    <!-- 金屬上下邊框 -->
                     <line x1="40" y1="25" x2="120" y2="25" stroke="#B89B5E" stroke-width="2.2" stroke-linecap="round"/>
                     <line x1="40" y1="131" x2="120" y2="131" stroke="#B89B5E" stroke-width="2.2" stroke-linecap="round"/>
                 </svg>`,
                 daisomold: `<svg viewBox="0 0 160 150">
                     <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
                     <ellipse cx="80" cy="139" rx="40" ry="5.5" fill="#5C544C" opacity="0.12"/>
-                    <!-- 白色噴頭蓋 -->
                     <path d="M58 12 L98 12 Q102 12 102 17 L102 32 L62 32 L62 21 L58 21 Z" fill="#FFFFFF" stroke="#383431" stroke-width="1.5"/>
-                    <!-- 藍白高壓氣壓罐身 -->
                     <rect x="62" y="32" width="40" height="98" rx="4" fill="#E3F2FD" stroke="#383431" stroke-width="1.5"/>
-                    <!-- 泡沫與磁磚背景視覺 -->
                     <circle cx="92" cy="54" r="10" fill="#81D4FA" opacity="0.55"/>
                     <circle cx="72" cy="64" r="12" fill="#4FC3F7" opacity="0.45"/>
                     <text x="82" y="42" font-size="4.2" fill="#0D47A1" text-anchor="middle" font-weight="700">컬러로 확인하는</text>
                     <text x="82" y="48.5" font-size="5.5" fill="#FFF000" stroke="#0D47A1" stroke-width="0.6" text-anchor="middle" font-weight="700">세정효과!</text>
-                    <!-- 核心品名：폼타입 크리너 -->
                     <text x="82" y="63" font-size="10.5" fill="#FFEE58" stroke="#0D47A1" stroke-width="0.9" text-anchor="middle" font-weight="700">폼타입</text>
                     <text x="82" y="75" font-size="11.5" fill="#FFFFFF" stroke="#0D47A1" stroke-width="1" text-anchor="middle" font-weight="700">크리너</text>
-                    <!-- 藍變白泡沫圖示 -->
                     <circle cx="73" cy="84" r="4.5" fill="#29B6F6" stroke="#0D47A1" stroke-width="0.8"/>
                     <text x="82" y="86" font-size="5" fill="#0D47A1" text-anchor="middle" font-weight="700">➔</text>
                     <circle cx="91" cy="84" r="4.5" fill="#FFFFFF" stroke="#0D47A1" stroke-width="0.8"/>
-                    <!-- 藍色斜橫幅 -->
                     <path d="M62 92 L102 87 L102 102 L62 107 Z" fill="#0277BD"/>
                     <text x="82" y="98" font-size="4.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">문지르고 닦아내면</text>
                     <text x="82" y="103.5" font-size="4.8" fill="#FFF59D" text-anchor="middle" font-weight="700">찌든 때가 싹!</text>
-                    <!-- 底部浴廁圖示與容量 -->
                     <circle cx="72" cy="114" r="4.5" fill="#FFFFFF" stroke="#90CAF9" stroke-width="0.9"/>
                     <circle cx="82" cy="114" r="4.5" fill="#FFFFFF" stroke="#90CAF9" stroke-width="0.9"/>
                     <circle cx="92" cy="114" r="4.5" fill="#FFFFFF" stroke="#90CAF9" stroke-width="0.9"/>
@@ -4921,33 +6262,27 @@
                 daisobattery: `<svg viewBox="0 0 160 150">
                     <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
                     <ellipse cx="80" cy="139" rx="52" ry="5.5" fill="#5C544C" opacity="0.12"/>
-                    <!-- 左側主包裝盒 (NEOCELL 16入) -->
                     <g transform="translate(22, 16)">
-                        <!-- 頂部白卡吊頭 -->
                         <rect x="0" y="0" width="74" height="36" rx="3" fill="#FAF8F5" stroke="#383431" stroke-width="1.5"/>
                         <circle cx="37" cy="11" r="4.2" fill="#8C827A"/>
                         <text x="70" y="9" font-size="5.5" fill="#2B2927" text-anchor="end" font-weight="700">₩3,000</text>
                         <rect x="52" y="11" width="18" height="6" rx="1" fill="#FDE021"/>
                         <text x="37" y="25" font-size="9.5" fill="#1F1D1B" text-anchor="middle" font-weight="700">NEOCELL</text>
                         <text x="37" y="33" font-size="6.2" fill="#383431" text-anchor="middle" font-weight="700">알카라인 건전지</text>
-                        <!-- 中段藍黃色塊 (AAA 16개입) -->
                         <rect x="0" y="36" width="50" height="22" fill="#0D47A1" stroke="#383431" stroke-width="1.4"/>
                         <text x="25" y="49" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="700">AAA</text>
                         <text x="25" y="56" font-size="5" fill="#BBDEFB" text-anchor="middle" font-weight="600">LR03 1.5V</text>
                         <rect x="50" y="36" width="24" height="22" fill="#FDE021" stroke="#383431" stroke-width="1.4"/>
                         <text x="62" y="49" font-size="10.5" fill="#1F1D1B" text-anchor="middle" font-weight="700">16</text>
                         <text x="62" y="56" font-size="5.5" fill="#1F1D1B" text-anchor="middle" font-weight="700">개입</text>
-                        <!-- 下方藍色透明視窗盒身 -->
                         <rect x="0" y="58" width="74" height="54" rx="2" fill="#1565C0" stroke="#383431" stroke-width="1.5"/>
                         <rect x="9" y="65" width="56" height="36" rx="5" fill="#FFFFFF" stroke="#0D47A1" stroke-width="1.2"/>
-                        <!-- 視窗內橫排電池 -->
                         <line x1="9" y1="77" x2="65" y2="77" stroke="#B0BEC5" stroke-width="1.2"/>
                         <line x1="9" y1="89" x2="65" y2="89" stroke="#B0BEC5" stroke-width="1.2"/>
                         <text x="37" y="74" font-size="6.5" fill="#0D47A1" text-anchor="middle" font-weight="700">ALKALINE NEO</text>
                         <text x="37" y="86" font-size="6.5" fill="#0D47A1" text-anchor="middle" font-weight="700">ALKALINE NEO</text>
                         <text x="37" y="98" font-size="6.5" fill="#0D47A1" text-anchor="middle" font-weight="700">ALKALINE NEO</text>
                     </g>
-                    <!-- 右下散落兩顆 NEO 鹼性電池 -->
                     <g transform="translate(102, 78) rotate(12)">
                         <rect x="-2" y="4" width="3" height="6" rx="1" fill="#9E9E9E" stroke="#383431" stroke-width="1"/>
                         <rect x="0" y="0" width="44" height="14" rx="2.5" fill="#F5F5F5" stroke="#383431" stroke-width="1.3"/>
@@ -4962,13 +6297,11 @@
                 trufflejamon: `<svg viewBox="0 0 160 150">
                     <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.45"/>
                     <ellipse cx="80" cy="139" rx="52" ry="5.5" fill="#5C544C" opacity="0.14"/>
-                    <!-- 左後方黑松露火腿餅乾袋 (黃字版) -->
                     <g transform="translate(14, 14) rotate(-6)">
                         <path d="M2 0 L62 0 L65 82 L0 82 Z" fill="#252629" stroke="#383431" stroke-width="1.4"/>
                         <line x1="2" y1="3" x2="62" y2="3" stroke="#555" stroke-width="1.2" stroke-dasharray="2 1.5"/>
                         <text x="32" y="19" font-size="11.5" fill="#FFFFFF" text-anchor="middle" font-weight="700" letter-spacing="0.8">BLACK</text>
                         <text x="32" y="34" font-size="12" fill="#F5B700" text-anchor="middle" font-family="Noto Serif TC, serif" font-style="italic" font-weight="700">Truffle</text>
-                        <!-- 主廚剪影與生火腿 -->
                         <circle cx="33" cy="36" r="8" fill="#F2CCB6" stroke="#252629" stroke-width="1"/>
                         <path d="M25 32 Q33 25 41 32" fill="#18181A"/>
                         <path d="M19 60 Q33 44 47 60 Z" fill="#18181A"/>
@@ -4977,7 +6310,6 @@
                         <path d="M16 54 Q23 50 28 57 Q22 62 15 58 Z" fill="#D94E4E" stroke="#F8D7DA" stroke-width="0.8"/>
                         <text x="32" y="72" font-size="11" fill="#FFFFFF" text-anchor="middle" font-weight="700" letter-spacing="0.5">JAMON</text>
                     </g>
-                    <!-- 右後方黑松露火腿薯條袋 (綠字版) -->
                     <g transform="translate(82, 18) rotate(6)">
                         <path d="M2 0 L60 0 L63 80 L0 80 Z" fill="#252629" stroke="#383431" stroke-width="1.4"/>
                         <line x1="2" y1="3" x2="60" y2="3" stroke="#555" stroke-width="1.2" stroke-dasharray="2 1.5"/>
@@ -4986,23 +6318,19 @@
                         <circle cx="31" cy="36" r="7.5" fill="#F2CCB6" stroke="#252629" stroke-width="1"/>
                         <path d="M23 32 Q31 25 39 32" fill="#18181A"/>
                         <path d="M18 58 Q31 43 44 58 Z" fill="#18181A"/>
-                        <!-- 金黃炸薯條插圖 -->
                         <line x1="36" y1="56" x2="52" y2="44" stroke="#F59F00" stroke-width="3.2" stroke-linecap="round"/>
                         <line x1="38" y1="45" x2="50" y2="57" stroke="#FCC419" stroke-width="3.2" stroke-linecap="round"/>
                         <text x="31" y="70" font-size="10.5" fill="#FFFFFF" text-anchor="middle" font-weight="700" letter-spacing="0.5">JAMON</text>
                     </g>
-                    <!-- 前方中央主打袋 (紅字版) -->
                     <g transform="translate(42, 62)">
                         <path d="M3 0 L75 0 L78 72 L0 72 Z" fill="#1E1F22" stroke="#383431" stroke-width="1.5"/>
                         <line x1="3" y1="3" x2="75" y2="3" stroke="#666" stroke-width="1.2" stroke-dasharray="2.5 1.5"/>
                         <line x1="1" y1="69" x2="77" y2="69" stroke="#666" stroke-width="1.2" stroke-dasharray="2.5 1.5"/>
                         <text x="39" y="19" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="700" letter-spacing="1">BLACK</text>
                         <text x="39" y="36" font-size="13.5" fill="#E03131" text-anchor="middle" font-family="Noto Serif TC, serif" font-style="italic" font-weight="700">Truffle</text>
-                        <!-- 黑白大廚主廚半身像 -->
                         <circle cx="39" cy="34" r="8.5" fill="#F2CCB6" stroke="#1E1F22" stroke-width="1"/>
                         <path d="M30 30 Q39 22 48 30" fill="#141416"/>
                         <path d="M22 57 Q39 42 56 57 Z" fill="#141416"/>
-                        <!-- 黑松露與酥脆薯條、火腿 -->
                         <circle cx="35" cy="53" r="4.5" fill="#3B2F2F" stroke="#8C6D46" stroke-width="0.8"/>
                         <line x1="42" y1="56" x2="58" y2="46" stroke="#F59F00" stroke-width="3.8" stroke-linecap="round"/>
                         <text x="39" y="66" font-size="11.5" fill="#EFEAE2" text-anchor="middle" font-weight="700" letter-spacing="1.2">JAMON</text>
@@ -5011,12 +6339,10 @@
                 dongwongim: `<svg viewBox="0 0 160 150">
                     <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
                     <ellipse cx="80" cy="139" rx="54" ry="5.5" fill="#5C544C" opacity="0.12"/>
-                    <!-- 中後方原味黃色包裝 (김부각) -->
                     <g transform="translate(50, 12)">
                         <rect x="0" y="0" width="60" height="82" rx="3" fill="#E0A82E" stroke="#383431" stroke-width="1.4"/>
                         <rect x="6" y="0" width="11" height="14" fill="#C92A2A"/>
                         <text x="11.5" y="10" font-size="5.5" fill="#FFF000" text-anchor="middle" font-weight="700">1등</text>
-                        <!-- 酥炸糯米海苔片圓盤 -->
                         <ellipse cx="30" cy="28" rx="22" ry="12" fill="#FAF6F0" stroke="#D5CEC2" stroke-width="1"/>
                         <path d="M16 26 Q24 18 32 26 Q40 20 44 29 Q32 35 16 28 Z" fill="#2D312E" stroke="#DCD6CC" stroke-width="1"/>
                         <rect x="0" y="42" width="60" height="32" fill="#FAF8F2"/>
@@ -5025,7 +6351,6 @@
                         <text x="30" y="59" font-size="11" fill="#1F1D1B" font-family="Noto Serif TC, serif" text-anchor="middle" font-weight="700">김부각</text>
                         <rect x="0" y="72" width="60" height="10" rx="1" fill="#C92A2A"/>
                     </g>
-                    <!-- 左前方紫色蒜香包裝 (마늘김부각) -->
                     <g transform="translate(12, 34)">
                         <rect x="0" y="0" width="58" height="88" rx="3" fill="#9C7A97" stroke="#383431" stroke-width="1.4"/>
                         <rect x="6" y="0" width="10" height="14" fill="#C92A2A"/>
@@ -5040,7 +6365,6 @@
                         <rect x="0" y="76" width="58" height="12" rx="1" fill="#B71C1C"/>
                         <text x="12" y="84" font-size="5.5" fill="#FFFFFF" font-weight="700">50g</text>
                     </g>
-                    <!-- 右前方粉紅鮮蝦包裝 (새우김부각) -->
                     <g transform="translate(90, 44)">
                         <rect x="0" y="0" width="58" height="86" rx="3" fill="#F09898" stroke="#383431" stroke-width="1.4"/>
                         <ellipse cx="29" cy="29" rx="21" ry="12" fill="#FAF6F0" stroke="#D5CEC2" stroke-width="1"/>
@@ -5063,7 +6387,6 @@
                     </defs>
                     <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
                     <ellipse cx="80" cy="139" rx="52" ry="5.5" fill="#5C544C" opacity="0.13"/>
-                    <!-- 右後方烤海苔片疊盤 -->
                     <ellipse cx="114" cy="74" rx="34" ry="18" fill="#FFFFFF" stroke="#D5CEC2" stroke-width="1.3"/>
                     <g transform="translate(86, 32) rotate(-8)">
                         <rect x="4" y="8" width="46" height="34" rx="2" fill="#1B2A1E" stroke="#0F1911" stroke-width="1.2"/>
@@ -5071,29 +6394,21 @@
                         <line x1="6" y1="12" x2="40" y2="12" stroke="#364F39" stroke-width="0.9" stroke-dasharray="2 2"/>
                         <line x1="6" y1="22" x2="40" y2="22" stroke="#364F39" stroke-width="0.9" stroke-dasharray="2 2"/>
                     </g>
-                    <!-- 左前方大川海苔經典黑金圓筒鐵罐 -->
                     <g transform="translate(18, 36)">
-                        <!-- 罐身黑底 -->
                         <rect x="4" y="8" width="74" height="86" rx="4" fill="#1C1D1F" stroke="#383431" stroke-width="1.5"/>
-                        <!-- 塑膠透明上蓋 -->
                         <rect x="2" y="3" width="78" height="6" rx="2.5" fill="#F0F4F8" stroke="#383431" stroke-width="1.3"/>
-                        <!-- 金色雙線方框標貼 -->
                         <rect x="11" y="15" width="60" height="72" rx="2" fill="url(#goldLabelGrad)" stroke="#383431" stroke-width="1"/>
                         <rect x="13.5" y="17.5" width="55" height="67" fill="none" stroke="#5C4308" stroke-width="0.8"/>
-                        <!-- 紅底白字 대천김 標誌 -->
                         <rect x="24" y="22" width="34" height="12" rx="1" fill="#D62828" stroke="#FFFFFF" stroke-width="1"/>
                         <text x="41" y="30.5" font-size="7.5" fill="#FFFFFF" text-anchor="middle" font-weight="700" letter-spacing="1">대천김</text>
                         <text x="41" y="40" font-size="4.8" fill="#1C1D1F" text-anchor="middle" font-weight="700">1588-9293</text>
-                        <!-- 粗黑體 곱창김 與 大川海苔 紅章 -->
                         <text x="38" y="58" font-size="14.5" fill="#141414" font-family="Noto Serif TC, serif" text-anchor="middle" font-weight="700">곱창김</text>
                         <rect x="61" y="44" width="5" height="15" rx="1" fill="#D62828"/>
                         <text x="63.5" y="55" font-size="3.6" fill="#FFFFFF" text-anchor="middle" font-weight="700">大川</text>
                         <text x="41" y="66" font-size="4.2" fill="#FFFFFF" text-anchor="middle" font-weight="700">ROASTED SEASONED SEAWEED</text>
                         <text x="41" y="79" font-size="4.6" fill="#1C1D1F" text-anchor="middle" font-weight="700">30g (155 kcal) / 국산 55.2%</text>
-                        <!-- 底部金邊 -->
                         <line x1="4" y1="94" x2="78" y2="94" stroke="#D4AF37" stroke-width="2.2"/>
                     </g>
-                    <!-- 右下角金色 30g/罐 圓章 -->
                     <circle cx="122" cy="110" r="18" fill="url(#goldLabelGrad)" stroke="#FFFFFF" stroke-width="1.5"/>
                     <text x="122" y="107" font-size="6.8" fill="#4A3508" text-anchor="middle" font-weight="700">30g/罐</text>
                     <text x="122" y="118" font-size="7.5" fill="#7A490A" text-anchor="middle" font-weight="700">頭水海苔</text>
@@ -5101,7 +6416,6 @@
                 delightbagel: `<svg viewBox="0 0 160 150">
                     <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
                     <ellipse cx="80" cy="139" rx="52" ry="5.5" fill="#5C544C" opacity="0.12"/>
-                    <!-- 左後方包裝 (彩虹起司 245 kcal) -->
                     <g transform="translate(14, 22) rotate(-6)">
                         <rect x="0" y="0" width="52" height="68" rx="3.5" fill="#F6F5F0" stroke="#383431" stroke-width="1.3"/>
                         <text x="6" y="13" font-size="8" fill="#5C544C" font-weight="300">245</text>
@@ -5110,7 +6424,6 @@
                         <path d="M 36 26 A 13 13 0 0 1 34 44" fill="none" stroke="#76A5AF" stroke-width="6.5"/>
                         <text x="26" y="58" font-size="4.2" fill="#383431" text-anchor="middle" font-weight="700">RAINBOW CHEESE</text>
                     </g>
-                    <!-- 右後方包裝 (巧克肉桂 220 kcal) -->
                     <g transform="translate(94, 22) rotate(6)">
                         <rect x="0" y="0" width="52" height="68" rx="3.5" fill="#F6F5F0" stroke="#383431" stroke-width="1.3"/>
                         <text x="6" y="13" font-size="8" fill="#5C544C" font-weight="300">220</text>
@@ -5118,22 +6431,17 @@
                         <ellipse cx="38" cy="43" rx="5" ry="7" fill="#4A2E1B" stroke="#383431" stroke-width="0.9"/>
                         <text x="26" y="58" font-size="4.2" fill="#383431" text-anchor="middle" font-weight="700">CHOCO CINNAMON</text>
                     </g>
-                    <!-- 前方中央主打包裝 (大蒜奶油 Garlic Butter 260 kcal) -->
                     <g transform="translate(45, 34)">
                         <rect x="0" y="0" width="70" height="94" rx="4.5" fill="#FAF9F5" stroke="#383431" stroke-width="1.5"/>
-                        <!-- 左上卡路里標示與右上微笑 U 標誌 -->
                         <text x="8" y="18" font-size="11.5" fill="#4A4542" font-weight="300">260</text>
                         <text x="28" y="18" font-size="4.2" fill="#8C827A">kcal</text>
                         <path d="M56 9 V13 A 3.5 3.5 0 0 0 63 13 V9" fill="none" stroke="#383431" stroke-width="1.2" stroke-linecap="round"/>
                         <text x="59.5" y="19" font-size="3.2" fill="#6E655F" text-anchor="middle" font-weight="700">delight</text>
-                        <!-- 烤金黃貝果圈與酥脆切片 -->
                         <circle cx="34" cy="46" r="17" fill="none" stroke="#D99B4E" stroke-width="9.5"/>
                         <circle cx="34" cy="46" r="17" fill="none" stroke="#F3C677" stroke-width="6" opacity="0.7"/>
                         <circle cx="34" cy="46" r="12" fill="none" stroke="#383431" stroke-width="1.1"/>
-                        <!-- 右下酥脆貝果薄片與左方大蒜奶油抹醬 -->
                         <ellipse cx="51" cy="56" rx="7" ry="11" transform="rotate(22, 51, 56)" fill="#E6B465" stroke="#8C581C" stroke-width="1.2"/>
                         <path d="M10 52 Q16 46 20 56 Q14 62 10 52 Z" fill="#FFF8D6" stroke="#D4B86A" stroke-width="0.9"/>
-                        <!-- 底部英韓品名 -->
                         <text x="35" y="75" font-size="5.2" fill="#2B2927" text-anchor="middle" font-weight="700" letter-spacing="0.3">GARLIC BUTTER BAGEL CHIPS</text>
                         <text x="35" y="84" font-size="6.2" fill="#7A5835" text-anchor="middle" font-weight="700">갈릭버터 베이글칩</text>
                     </g>
@@ -5154,7 +6462,7 @@
             { id: 'daisocloth', store: '大創', badge: '韓國大創', bg: '#ECEFF4', name: '大創 超細纖維抹布 (3入)', krName: '극세사행주 3매입 (32×32cm)', tags: ['超細纖維', '強力吸水', '₩1,000神物'], desc: '只要 ₩1,000 的超高 CP 值居家神物！三色入（白/藍/灰），組織細密吸水力極強、擦拭水垢不留毛絮。', stamped: false },
             { id: 'daisohand', store: '大創', badge: '韓國大創', bg: '#E5F2F6', name: '大創 蜂膠膠原蛋白手膜', krName: '꿀광보습 핸드케어 팩 (1세트)', tags: ['蜂膠滋潤', '膠原蛋白', '手套式手膜'], desc: '冬日韓國乾冷必備！含蜂膠與膠原蛋白精華，像戴手套一樣穿戴 20 分鐘，深層修護乾燥粗糙雙手。', stamped: false },
             { id: 'hetras', store: '其他', badge: '其他', bg: '#F7F2E4', name: 'HETRAS 固態香氛 (Daisy)', krName: '헤트라스 프리미엄 퍼퓸 고체 탈취제 (300g)', tags: ['室內擴香', '除臭芳香', '顏料罐造型'], desc: '韓國超人氣顏料鐵罐造型固態香氛！大容量 300g 兼具除臭與持久擴香，Daisy 雛菊香氣清新療癒。', stamped: false },
-            { id: 'milkyshop', store: '伴手禮', badge: '伴手禮', bg: '#FAF0E1', name: 'Milky Shop 焦糖奶油夾心餅', krName: '밀키샵 카라멜 버터샌드 (Milky Shop)', tags: ['首爾爆紅', '濃郁奶油餅', '精緻伴手禮'], desc: '從首爾紅遍全韓的超人氣復古奶油夾心餅！酥脆法式餅乾夾入厚實法國發酵奶油與焦糖流心，冰鎮後更好吃。', stamped: false },
+            { id: 'milkyshop', store: '其他', badge: '其他', bg: '#FAF0E1', name: 'Milky Shop 焦糖奶油夾心餅', krName: '밀키샵 카라멜 버터샌드 (Milky Shop)', tags: ['首爾爆紅', '濃郁奶油餅', '精緻伴手禮'], desc: '從首爾紅遍全韓的超人氣復古奶油夾心餅！酥脆法式餅乾夾入厚實法國發酵奶油與焦糖流心，冰鎮後更好吃。', stamped: false },
             { id: 'yegamdip', store: '超市', badge: '韓國超市', bg: '#EBF2E6', name: '好麗友 預感沾醬洋芋片', krName: '오리온 찍먹 예감 갈릭청양마요 소스맛', tags: ['內附沾醬盒', '蒜香青陽美乃滋', '非油炸烘焙'], desc: '韓國超市超驚豔零食！非油炸波浪馬鈴薯片內附一整盒「蒜香青陽辣椒美乃滋沾醬」，濃郁微辣超涮嘴。', stamped: false },
             { id: 'arihnoodle', store: '超市', badge: '韓國超市', bg: '#F6EDE2', name: '韓國 ARIH 現代拌麵', krName: '아리 모던누들 (ARIH Modern Noodle)', tags: ['7種風味', '松露牛肉/奶油醬油', '餐廳級拌麵'], desc: '韓國熱銷人氣現代拌麵！共有海苔超辣、奶油醬油、松露牛肉、韓式辣醬奶油、蛤蜊等 7 種風味，Q彈麵條完美吸附醬汁。', stamped: false },
             { id: 'ottogisesame', store: '超市', badge: '韓國超市', bg: '#FBF3D5', name: '不倒翁 100%香醇芝麻油', krName: '오뚜기 고소한 참기름 (500ml)', tags: ['100%整顆芝麻', '鐵罐裝大容量', '韓式料理靈魂'], desc: '韓國家庭廚房必備國民麻油！嚴選 100% 整顆芝麻低溫焙炒壓榨，開瓶香氣超濃郁，拌飯、拌麵或沾肉都絕配。', stamped: false },
@@ -5167,7 +6475,7 @@
         ];
 
         const SHOPPING_STORAGE_KEY = 'busan_v2_shopping_clean_v13';
-        let savedShop = JSON.parse(localStorage.getItem(SHOPPING_STORAGE_KEY) || 'null');
+        let savedShop = safeReadStorage(SHOPPING_STORAGE_KEY, null);
         let shoppingItems = JSON.parse(JSON.stringify(DEFAULT_SHOPPING_DATA));
         if (Array.isArray(savedShop)) {
             shoppingItems.forEach(item => {
@@ -5175,14 +6483,14 @@
                 if (found && typeof found.stamped === 'boolean') item.stamped = found.stamped;
             });
         }
-        localStorage.setItem(SHOPPING_STORAGE_KEY, JSON.stringify(shoppingItems));
+        safeWriteStorage(SHOPPING_STORAGE_KEY, shoppingItems);
 
         let currentShopStoreFilter = 'ALL';
 
         function moveShopFilterPillTo(targetBtn) {
             const pill = document.getElementById('shopFilterPill');
             const nav = document.getElementById('shopStoreFilterNav');
-            if (!pill || !targetBtn || !nav) return;
+            if (!pill || !targetBtn || !nav || targetBtn.offsetWidth === 0) return;
 
             pill.style.width = `${targetBtn.offsetWidth}px`;
             pill.style.transform = `translateX(${targetBtn.offsetLeft}px)`;
@@ -5212,6 +6520,13 @@
             nav.addEventListener('pointerleave', () => {
                 updateActiveShopFilterPill();
             });
+
+            if (typeof ResizeObserver !== 'undefined') {
+                const ro = new ResizeObserver(() => {
+                    requestAnimationFrame(() => updateActiveShopFilterPill());
+                });
+                ro.observe(nav);
+            }
 
             updateActiveShopFilterPill();
         }
@@ -5289,17 +6604,27 @@
 
                 let pressTimer = null;
                 let longPressTriggered = false;
+                let pressStartX = 0;
+                let pressStartY = 0;
+                let movedDuringPress = false;
+                let canceledDuringPress = false;
 
                 const startPress = (e) => {
                     if (e.target.closest('.shop-more-link')) return;
                     if (e.button !== undefined && e.button !== 0) return;
+                    cancelPress();
                     longPressTriggered = false;
+                    movedDuringPress = false;
+                    canceledDuringPress = false;
+                    pressStartX = e.clientX;
+                    pressStartY = e.clientY;
                     card.classList.add('holding-press');
                     pressTimer = setTimeout(() => {
+                        pressTimer = null;
                         longPressTriggered = true;
                         card.classList.remove('holding-press');
                         shoppingItems[idx].stamped = !shoppingItems[idx].stamped;
-                        localStorage.setItem(SHOPPING_STORAGE_KEY, JSON.stringify(shoppingItems));
+                        safeWriteStorage(SHOPPING_STORAGE_KEY, shoppingItems);
                         card.classList.toggle('stamped', shoppingItems[idx].stamped);
                         updateCheckinBadges();
 
@@ -5313,6 +6638,16 @@
                     }, 650);
                 };
 
+                const movePress = (e) => {
+                    if (!pressTimer && !card.classList.contains('holding-press')) return;
+                    const dx = e.clientX - pressStartX;
+                    const dy = e.clientY - pressStartY;
+                    if (Math.hypot(dx, dy) > 8) {
+                        movedDuringPress = true;
+                        cancelPress();
+                    }
+                };
+
                 const cancelPress = () => {
                     if (pressTimer) {
                         clearTimeout(pressTimer);
@@ -5321,15 +6656,24 @@
                     card.classList.remove('holding-press');
                 };
 
+                const handlePointerCancel = () => {
+                    canceledDuringPress = true;
+                    cancelPress();
+                };
+
                 card.addEventListener('pointerdown', startPress);
+                card.addEventListener('pointermove', movePress);
                 card.addEventListener('pointerup', cancelPress);
                 card.addEventListener('pointerleave', cancelPress);
-                card.addEventListener('pointercancel', cancelPress);
+                card.addEventListener('pointercancel', handlePointerCancel);
+                card.addEventListener('contextmenu', (e) => e.preventDefault());
 
                 card.addEventListener('click', (e) => {
                     if (e.target.closest('.shop-more-link')) return;
-                    if (longPressTriggered) {
+                    if (longPressTriggered || movedDuringPress || canceledDuringPress) {
                         longPressTriggered = false;
+                        movedDuringPress = false;
+                        canceledDuringPress = false;
                         return;
                     }
                     card.classList.toggle('panel-open');
@@ -5467,7 +6811,7 @@
                 note: 'CU 超商聯名 All The Ugly Cookie 爆紅甜點！Q彈濃郁可可外皮內塞滿 26% 酥脆中東麵線（Kadaif）與 100% 義大利開心果醬，咬下卡滋作響。'
             },
             {
-                name: 'Puraduk 炸雞',
+                name: 'Puradak 炸雞',
                 krName: '푸라닭치킨 (PuraDak)',
                 category: '速食',
                 checked: false,
@@ -5572,22 +6916,23 @@
         ];
 
         const CHECKIN_STORAGE_KEY = 'busan_v2_checkin_clean_v11';
-        let savedFood = JSON.parse(localStorage.getItem(CHECKIN_STORAGE_KEY) || 'null');
+        let savedFood = safeReadStorage(CHECKIN_STORAGE_KEY, null);
         let checkinItems = JSON.parse(JSON.stringify(DEFAULT_CHECKIN_DATA));
         if (Array.isArray(savedFood)) {
             checkinItems.forEach(item => {
-                const found = savedFood.find(f => f.name === item.name);
+                // 相容舊版拼法「Puraduk 炸雞」，保留先前已勾選狀態
+                const found = savedFood.find(f => f.name === item.name || (item.name === 'Puradak 炸雞' && f.name === 'Puraduk 炸雞'));
                 if (found && typeof found.checked === 'boolean') item.checked = found.checked;
             });
         }
-        localStorage.setItem(CHECKIN_STORAGE_KEY, JSON.stringify(checkinItems));
+        safeWriteStorage(CHECKIN_STORAGE_KEY, checkinItems);
 
         let currentFoodCategoryFilter = 'ALL';
 
         function moveFoodFilterPillTo(targetBtn) {
             const pill = document.getElementById('foodFilterPill');
             const nav = document.getElementById('foodCategoryFilterNav');
-            if (!pill || !targetBtn || !nav) return;
+            if (!pill || !targetBtn || !nav || targetBtn.offsetWidth === 0) return;
 
             pill.style.width = `${targetBtn.offsetWidth}px`;
             pill.style.transform = `translateX(${targetBtn.offsetLeft}px)`;
@@ -5617,6 +6962,13 @@
             nav.addEventListener('pointerleave', () => {
                 updateActiveFoodFilterPill();
             });
+
+            if (typeof ResizeObserver !== 'undefined') {
+                const ro = new ResizeObserver(() => {
+                    requestAnimationFrame(() => updateActiveFoodFilterPill());
+                });
+                ro.observe(nav);
+            }
 
             updateActiveFoodFilterPill();
         }
@@ -5652,7 +7004,7 @@
             filtered.forEach(({ item, idx }) => {
                 const card = document.createElement('div');
                 card.className = `food-pocket-card ${item.checked ? 'eaten' : ''}`;
-                
+
                 const picksHtml = (item.picks || []).map((p) => `
                     <button type="button" class="food-pick-chip" onclick="openFlashcard('${p.kr} 주세요.', '請給我「${p.zh}」(${item.name})')">
                         <span class="food-pick-zh">${p.zh}</span>
@@ -5691,7 +7043,7 @@
         function toggleFoodCheck(idx) {
             if (!checkinItems[idx]) return;
             checkinItems[idx].checked = !checkinItems[idx].checked;
-            localStorage.setItem(CHECKIN_STORAGE_KEY, JSON.stringify(checkinItems));
+            safeWriteStorage(CHECKIN_STORAGE_KEY, checkinItems);
             renderFoodPocketList();
         }
 
@@ -5699,15 +7051,33 @@
         renderFoodPocketList();
         fetchLiveRate();
         setInterval(() => {
-            fetchCloudExpenses();
+            const pageAcc = document.getElementById('page-accounting');
+            if (document.visibilityState === 'visible' && pageAcc && pageAcc.classList.contains('active')) {
+                fetchCloudExpenses();
+            }
         }, 10000);
+
+        function fallbackCopyText(txt) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = txt;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            } catch (e) {}
+        }
 
         function copyText(id) {
             const el = document.getElementById(id);
             if (!el) return;
             const txt = el.innerText;
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(txt);
+                navigator.clipboard.writeText(txt).catch(() => fallbackCopyText(txt));
+            } else {
+                fallbackCopyText(txt);
             }
             showToast('已複製韓文地址！');
         }
@@ -5717,7 +7087,9 @@
             if (!el) return;
             const txt = el.innerText;
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(txt);
+                navigator.clipboard.writeText(txt).catch(() => fallbackCopyText(txt));
+            } else {
+                fallbackCopyText(txt);
             }
             showToast('已複製會員卡號！');
         }
