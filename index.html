@@ -3138,10 +3138,6 @@
                         </svg>
                         記帳與匯率換算
                     </h2>
-                    <div style="display:flex; gap:8px; align-items:center; margin-bottom:12px;">
-                        <input type="password" id="accTokenInput" placeholder="家族記帳通行碼（選填）" onchange="saveAccToken()" style="flex:1; height:36px; padding:0 12px; border:1px solid #E5E0D5; border-radius:10px; background:#FFF; outline:none;">
-                        <button type="button" onclick="saveAccToken()" class="btn-copy-addr" style="height:36px;">儲存</button>
-                    </div>
                     <div style="padding: 2px 0 16px 0; border-bottom: 1px dashed #E5DFC9; margin-bottom: 14px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                             <span style="font-size:0.75rem; color:var(--ink-muted); font-weight:700;">即時試算</span>
@@ -5369,21 +5365,6 @@
         // ==================== 記帳本與離線待同步佇列 ====================
         let RATE = 0.0243;
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzBHHj0ZD4xK0ZdIWZ2LMeiG_FKV8z3LNT-jWgTseRVoleSri2itZBBRJBs-Ag7eDE74g/exec";
-        const TOKEN_STORAGE_KEY = 'busan_api_token_v1';
-        let accApiToken = '';
-        try {
-            accApiToken = localStorage.getItem(TOKEN_STORAGE_KEY) || '';
-        } catch (e) {}
-
-        function saveAccToken() {
-            const inp = document.getElementById('accTokenInput');
-            accApiToken = inp ? inp.value.trim() : '';
-            try {
-                localStorage.setItem(TOKEN_STORAGE_KEY, accApiToken);
-            } catch (e) {}
-            showToast('已儲存通行碼');
-            fetchCloudExpenses();
-        }
         const LOCAL_STORAGE_KEY = 'busan_v2_expenses_clean';
         const PENDING_SYNC_KEY = 'busan_v2_pending_sync_v1';
         let expenses = safeReadStorage(LOCAL_STORAGE_KEY, [], Array.isArray);
@@ -5629,8 +5610,7 @@
         async function fetchCloudExpenses() {
             if (isWritingLock || !navigator.onLine) return;
             try {
-                const tokenParam = accApiToken ? `&token=${encodeURIComponent(accApiToken)}` : '';
-                const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=get${tokenParam}&t=${Date.now()}`, {
+                const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=get&t=${Date.now()}`, {
                     method: 'GET',
                     redirect: 'follow',
                     cache: 'no-store'
@@ -5667,16 +5647,15 @@
 
         async function syncToCloud(payloadObj) {
             if (!navigator.onLine) return false;
-            const payloadWithToken = accApiToken ? Object.assign({}, payloadObj, { token: accApiToken }) : payloadObj;
             const params = new URLSearchParams();
-            Object.keys(payloadWithToken).forEach(k => {
-                if (typeof payloadWithToken[k] !== 'object') {
-                    params.append(k, payloadWithToken[k]);
+            Object.keys(payloadObj).forEach(k => {
+                if (typeof payloadObj[k] !== 'object') {
+                    params.append(k, payloadObj[k]);
                 }
             });
             params.append('t', Date.now());
             const targetUrl = `${GOOGLE_SCRIPT_URL}?${params.toString()}`;
-            const jsonBody = JSON.stringify(payloadWithToken);
+            const jsonBody = JSON.stringify(payloadObj);
             try {
                 await fetch(targetUrl, {
                     method: 'POST',
@@ -7190,8 +7169,6 @@
 
         renderShoppingGrid();
         renderFoodPocketList();
-        const tokenInpInit = document.getElementById('accTokenInput');
-        if (tokenInpInit && accApiToken) tokenInpInit.value = accApiToken;
         fetchLiveRate();
         // 僅在「記帳」分頁開啟且頁面處於可見狀態時執行雲端輪詢，節省流量並避免撞到寫入鎖
         setInterval(() => {
