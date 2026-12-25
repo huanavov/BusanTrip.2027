@@ -3077,6 +3077,190 @@
             border-radius: 8px;
             text-decoration: none;
         }
+
+        /* 購買清單實體照燈箱（Modal） */
+        .shop-photo-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 5100;
+            background: rgba(42, 38, 35, 0.68);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 18px;
+        }
+
+        .shop-photo-overlay.open {
+            display: flex;
+        }
+
+        .shop-photo-card {
+            width: 100%;
+            max-width: 420px;
+            max-height: 86vh;
+            background: #FCFAF2;
+            border: 1px solid #E5DFC9;
+            border-radius: 18px;
+            box-shadow: 0 16px 40px rgba(32, 28, 25, 0.28);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .shop-photo-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 11px 14px;
+            border-bottom: 1px solid #EFEAE2;
+            background: #FAF6EE;
+        }
+
+        .shop-photo-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #6E655F;
+            background: #EFEAE2;
+            padding: 2px 10px;
+            border-radius: 999px;
+            letter-spacing: 0.4px;
+        }
+
+        .shop-photo-close {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid #E2D9C8;
+            background: #FFFFFF;
+            color: var(--ink-muted);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .shop-photo-stage {
+            position: relative;
+            background: #F4EFE6;
+            min-height: 230px;
+            max-height: 54vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            overflow: hidden;
+        }
+
+        .shop-photo-img {
+            max-width: 100%;
+            max-height: 50vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(56, 52, 49, 0.12);
+            display: none;
+        }
+
+        .shop-photo-empty {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 18px 14px;
+            gap: 8px;
+            color: var(--ink-muted);
+        }
+
+        .shop-photo-empty-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 1px solid #E5DFC9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-warm);
+        }
+
+        .shop-photo-empty-title {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--ink-color);
+        }
+
+        .shop-photo-empty-hint {
+            font-size: 0.72rem;
+            color: var(--ink-muted);
+            line-height: 1.5;
+        }
+
+        .shop-photo-empty-code {
+            display: inline-block;
+            background: #FFFFFF;
+            border: 1px dashed #D8D0C5;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.72rem;
+            color: #6E533B;
+            margin-top: 2px;
+        }
+
+        .shop-photo-meta {
+            padding: 14px 16px 16px 16px;
+            background: #FCFAF2;
+            border-top: 1px solid #EFEAE2;
+        }
+
+        .shop-photo-name-zh {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--ink-color);
+            line-height: 1.35;
+        }
+
+        .shop-photo-name-kr {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--accent-warm);
+            margin-top: 4px;
+            line-height: 1.4;
+            word-break: keep-all;
+        }
+
+        .shop-photo-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .shop-photo-search-btn {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: var(--primary-coral);
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 9px 12px;
+            border-radius: 10px;
+        }
+
+        .shop-photo-search-btn.secondary {
+            background: #FAF6F0;
+            color: var(--ink-color);
+            border: 1px solid #DFD7C8;
+        }
     </style>
 </head>
 <body>
@@ -3456,7 +3640,7 @@
                                     <path d="M16 10a4 4 0 0 1-8 0"/>
                                 </svg>
                                 <span>購買清單</span>
-                                <span class="checkin-mode-count" id="shopCountBadge">0/21</span>
+                                <span class="checkin-mode-count" id="shopCountBadge">0/45</span>
                             </button>
                             <button type="button" class="checkin-mode-btn" id="modeBtnFood" onclick="switchCheckinMode('food')">
                                 <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
@@ -3946,6 +4130,39 @@
         </div>
     </div>
 
+    <!-- 購買清單實體照燈箱 Modal -->
+    <div class="shop-photo-overlay" id="shopPhotoOverlay" onclick="closeShopPhotoModal()">
+        <div class="shop-photo-card" id="shopPhotoCard" onclick="event.stopPropagation()">
+            <div class="shop-photo-topbar">
+                <span class="shop-photo-badge" id="shopPhotoBadge">實體照對照</span>
+                <button type="button" class="shop-photo-close" onclick="closeShopPhotoModal()" aria-label="關閉">✕</button>
+            </div>
+            <div class="shop-photo-stage">
+                <img id="shopPhotoImg" class="shop-photo-img" alt="商品實體照">
+                <div id="shopPhotoEmpty" class="shop-photo-empty">
+                    <div class="shop-photo-empty-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="5" width="18" height="14" rx="2"/>
+                            <circle cx="8.5" cy="10.5" r="1.5"/>
+                            <path d="m21 15-5-5L5 21"/>
+                        </svg>
+                    </div>
+                    <div class="shop-photo-empty-title">尚未上傳實體照</div>
+                    <div class="shop-photo-empty-hint">
+                        將圖片放入 GitHub 專案的 <span class="shop-photo-empty-code" id="shopPhotoFileHint">images/xxx.jpg</span> 即可顯示<br>（支援 .jpg / .png / .webp）
+                    </div>
+                </div>
+            </div>
+            <div class="shop-photo-meta">
+                <div class="shop-photo-name-zh" id="shopPhotoZh"></div>
+                <div class="shop-photo-name-kr" id="shopPhotoKr"></div>
+                <div class="shop-photo-actions">
+                    <a id="shopPhotoGoogleLink" class="shop-photo-search-btn" href="#" target="_blank" rel="noopener noreferrer">Google 搜實拍圖 ↗</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- 底部導覽列 -->
     <nav class="bottom-nav" id="bottomNav">
         <div class="nav-indicator" id="navIndicator"></div>
@@ -4337,6 +4554,100 @@
                 gsap.to(overlay, {
                     opacity: 0,
                     duration: 0.18,
+                    ease: "power2.in",
+                    onComplete: () => {
+                        overlay.classList.remove('open');
+                        document.body.style.overflow = '';
+                    }
+                });
+            } else {
+                overlay.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // 購買清單實體照燈箱（自動嘗試 .jpg / .png / .webp，未上傳時切換為搜圖備援）
+        let shopPhotoReqSeq = 0;
+
+        function openShopPhotoModal(item) {
+            const overlay = document.getElementById('shopPhotoOverlay');
+            const card = document.getElementById('shopPhotoCard');
+            const badgeEl = document.getElementById('shopPhotoBadge');
+            const imgEl = document.getElementById('shopPhotoImg');
+            const emptyEl = document.getElementById('shopPhotoEmpty');
+            const hintEl = document.getElementById('shopPhotoFileHint');
+            const zhEl = document.getElementById('shopPhotoZh');
+            const krEl = document.getElementById('shopPhotoKr');
+            const googleLink = document.getElementById('shopPhotoGoogleLink');
+            if (!overlay || !imgEl || !emptyEl || !item) return;
+
+            const reqId = ++shopPhotoReqSeq;
+            if (badgeEl) badgeEl.textContent = `${item.badge || item.store} · 實體照對照`;
+            if (zhEl) zhEl.textContent = item.name || '';
+            if (krEl) krEl.textContent = item.krName || '';
+            if (hintEl) hintEl.textContent = `images/${item.id}.jpg`;
+
+            const searchQuery = item.krName || item.name || '';
+            if (googleLink) {
+                googleLink.href = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(searchQuery)}`;
+                googleLink.classList.remove('secondary');
+                googleLink.textContent = 'Google 搜實拍圖 ↗';
+            }
+
+            // 依序嘗試讀取 images/{id}.jpg、.png、.webp
+            const candidates = [
+                `./images/${item.id}.jpg`,
+                `./images/${item.id}.png`,
+                `./images/${item.id}.webp`
+            ];
+            let tryIdx = 0;
+
+            imgEl.style.display = 'none';
+            emptyEl.style.display = 'none';
+
+            imgEl.onload = () => {
+                if (reqId !== shopPhotoReqSeq) return;
+                imgEl.style.display = 'block';
+                emptyEl.style.display = 'none';
+                if (googleLink) {
+                    googleLink.classList.add('secondary');
+                    googleLink.textContent = 'Google 看更多實拍 ↗';
+                }
+            };
+
+            imgEl.onerror = () => {
+                if (reqId !== shopPhotoReqSeq) return;
+                tryIdx += 1;
+                if (tryIdx < candidates.length) {
+                    imgEl.src = candidates[tryIdx];
+                } else {
+                    imgEl.style.display = 'none';
+                    emptyEl.style.display = 'flex';
+                }
+            };
+
+            imgEl.alt = item.name || '商品實體照';
+            imgEl.src = candidates[0];
+
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+
+            if (window.gsap) {
+                gsap.fromTo(overlay, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" });
+                if (card) {
+                    gsap.fromTo(card, { scale: 0.94, y: 12, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.26, ease: "back.out(1.4)" });
+                }
+            }
+        }
+
+        function closeShopPhotoModal() {
+            const overlay = document.getElementById('shopPhotoOverlay');
+            if (!overlay) return;
+
+            if (window.gsap) {
+                gsap.to(overlay, {
+                    opacity: 0,
+                    duration: 0.16,
                     ease: "power2.in",
                     onComplete: () => {
                         overlay.classList.remove('open');
@@ -5958,28 +6269,28 @@
                     <!-- 右側外盒 -->
                     <rect x="64" y="13" width="52" height="118" rx="4.5" fill="url(#celiBoxGrad)" stroke="#383431" stroke-width="1.5"/>
                     <rect x="64" y="13" width="52" height="15" rx="3.5" fill="#242322"/>
-                    <text x="90" y="23" font-size="4.6" fill="#DCE775" text-anchor="middle" font-weight="700" letter-spacing="0.2">#모공쫀쫀 #탄력부스터</text>
+                    <text x="90" y="23" font-size="3.4" textLength="46" lengthAdjust="spacingAndGlyphs" fill="#DCE775" text-anchor="middle" font-weight="700" style="letter-spacing:0;">#모공쫀쫀 #탄력부스터</text>
                     <text x="90" y="40" font-size="8.5" fill="#242322" text-anchor="middle" font-weight="700">레티날샷</text>
                     <text x="90" y="50" font-size="7.8" fill="#242322" text-anchor="middle" font-weight="700">스팟크림</text>
                     <!-- 盒面主軟管圖樣與右側小贈品圖樣 -->
                     <path d="M71 58 L85 58 L83 103 L73 103 Z" fill="#F2F4EC" stroke="#383431" stroke-width="1"/>
                     <rect x="76" y="103" width="4" height="9" fill="#B0B5B8" stroke="#383431" stroke-width="0.9"/>
                     <circle cx="101" cy="62" r="9.5" fill="#FFFFFF" stroke="#558B2F" stroke-width="1.2"/>
-                    <text x="101" y="61" font-size="4.8" fill="#33691E" text-anchor="middle" font-weight="700">ONLY</text>
-                    <text x="101" y="66.5" font-size="3.6" fill="#D84315" text-anchor="middle" font-weight="700">올리브영</text>
+                    <text x="101" y="61" font-size="4.2" textLength="13" lengthAdjust="spacingAndGlyphs" fill="#33691E" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">ONLY</text>
+                    <text x="101" y="66.5" font-size="3.0" textLength="13" lengthAdjust="spacingAndGlyphs" fill="#D84315" text-anchor="middle" font-weight="700" style="letter-spacing:0;">올리브영</text>
                     <!-- 盒上小贈品3ml圖示 -->
-                    <rect x="92" y="75" width="19" height="11" rx="3" fill="#242322"/>
-                    <text x="101.5" y="82" font-size="3.8" fill="#FFF" text-anchor="middle" font-weight="700">+추가증정 3ml</text>
+                    <rect x="87.5" y="75" width="27" height="11" rx="3" fill="#242322"/>
+                    <text x="101" y="82" font-size="2.7" textLength="23" lengthAdjust="spacingAndGlyphs" fill="#FFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">+추가증정 3ml</text>
                     <path d="M95 88 L107 88 L105.5 110 L96.5 110 Z" fill="#FFFFFF" stroke="#383431" stroke-width="0.9"/>
                     <rect x="64" y="116" width="52" height="15" rx="3" fill="#F5F7F2" stroke="#383431" stroke-width="1.2"/>
                     <text x="90" y="126.5" font-size="7.5" fill="#242322" text-anchor="middle" font-weight="700">celimax</text>
                     <!-- 左側實體微針軟管 -->
                     <path d="M36 36 L60 36 L57 98 L39 98 Z" fill="#F7F8F4" stroke="#383431" stroke-width="1.4"/>
                     <path d="M37.3 48 L58.7 48 L56.8 88 L39.2 88 Z" fill="#D2E43A"/>
-                    <text x="48" y="66" font-size="4.5" fill="#242322" text-anchor="middle" font-weight="700">RETINAL</text>
-                    <text x="48" y="73" font-size="4.2" fill="#242322" text-anchor="middle" font-weight="600">BOOSTER</text>
-                    <rect x="35" y="88" width="13" height="9" rx="1.5" fill="#1F1E1D"/>
-                    <text x="41.5" y="94" font-size="3.8" fill="#D4E63C" text-anchor="middle" font-weight="700">TRY ME</text>
+                    <text x="48" y="66" font-size="3.1" textLength="15.5" lengthAdjust="spacingAndGlyphs" fill="#242322" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">RETINAL</text>
+                    <text x="48" y="73" font-size="2.9" textLength="15.5" lengthAdjust="spacingAndGlyphs" fill="#242322" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">BOOSTER</text>
+                    <rect x="40" y="88.5" width="16" height="8" rx="1.5" fill="#1F1E1D"/>
+                    <text x="48" y="93.7" font-size="2.7" textLength="12.5" lengthAdjust="spacingAndGlyphs" fill="#D4E63C" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">TRY ME</text>
                     <path d="M41 98 L55 98 L53 114 L43 114 Z" fill="#E4E7E2" stroke="#383431" stroke-width="1.3"/>
                     <path d="M45.5 114 L50.5 114 L49.2 131 L46.8 131 Z" fill="#B0B5B8" stroke="#383431" stroke-width="1.2"/>
                 </svg>`,
@@ -6102,20 +6413,19 @@
                     <rect x="75" y="56" width="3" height="50" rx="1.5" fill="#B0B5B8"/>
                     <rect x="36" y="47" width="29" height="68" rx="4" fill="#D62828"/>
                     <circle cx="44" cy="56" r="5" fill="#FFFFFF" stroke="#383431" stroke-width="0.8"/>
-                    <text x="50.5" y="71" font-size="5.6" fill="#FFFFFF" text-anchor="middle" font-weight="700">안티푸라민</text>
-                    <text x="50.5" y="82" font-size="4.5" fill="#FFE082" text-anchor="middle" font-weight="600">筋肉痛·關節痛</text>
-                    <path d="M51 86 L65 86 L65 115 L44 115 Z" fill="#B0BEC5" opacity="0.45"/>
+                    <text x="50.5" y="71" font-size="4.2" textLength="24" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">안티푸라민</text>
+                    <text x="50.5" y="81" font-size="3.1" textLength="24" lengthAdjust="spacingAndGlyphs" fill="#FFE082" text-anchor="middle" font-weight="700" style="letter-spacing:0;">筋肉痛·關節痛</text>
                     <rect x="84" y="20" width="52" height="106" rx="3.5" fill="#D62828" stroke="#383431" stroke-width="1.5"/>
                     <circle cx="96" cy="36" r="7.5" fill="#FFFFFF" stroke="#383431" stroke-width="1"/>
                     <circle cx="96" cy="36" r="5" fill="none" stroke="#D62828" stroke-width="0.8"/>
                     <text x="118" y="33" font-size="4.8" fill="#FFFFFF" text-anchor="middle" font-weight="700">유한양행</text>
-                    <text x="110" y="55" font-size="8.2" fill="#FFFFFF" text-anchor="middle" font-weight="700">안티푸라민</text>
-                    <text x="110" y="64" font-size="5.5" fill="#FFE082" text-anchor="middle" font-weight="700">에스 로션 100ml</text>
+                    <text x="110" y="55" font-size="7.6" textLength="40" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">안티푸라민</text>
+                    <text x="110" y="64" font-size="4.8" textLength="42" lengthAdjust="spacingAndGlyphs" fill="#FFE082" text-anchor="middle" font-weight="700" style="letter-spacing:0;">에스 로션 100ml</text>
                     <circle cx="118" cy="79" r="6.5" fill="#FAD7B8" stroke="#383431" stroke-width="1.1"/>
                     <path d="M111 75 Q118 70 125 75" fill="#2B2927"/>
                     <path d="M105 125 L108 87 Q118 85 128 87 L132 125 Z" fill="#FFFFFF" stroke="#383431" stroke-width="1.1"/>
                     <text x="124" y="106" font-size="7.5" fill="#2B2927" font-weight="700">7</text>
-                    <text x="90" y="100" font-size="6.5" fill="#FFFFFF" font-weight="700" transform="rotate(90, 90, 100)">Antiphlamine</text>
+                    <text x="90" y="76" font-size="4.6" textLength="42" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF" font-weight="700" transform="rotate(90, 90, 76)" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">Antiphlamine</text>
                 </svg>`,
                 daisopad: `<svg viewBox="0 0 160 150">
                     <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
@@ -6184,17 +6494,17 @@
                     <ellipse cx="80" cy="138" rx="46" ry="5.5" fill="#5C544C" opacity="0.12"/>
                     <rect x="34" y="14" width="92" height="114" rx="5" fill="#BCE0E8" stroke="#383431" stroke-width="1.5"/>
                     <circle cx="80" cy="23" r="3.8" fill="#FCFAF2" stroke="#383431" stroke-width="1.1"/>
-                    <text x="45" y="58" font-size="8.5" fill="#FFFFFF" font-family="Noto Serif TC, serif" font-weight="700" transform="rotate(-90, 45, 58)" opacity="0.85">HAND CARE</text>
+                    <text x="45" y="75" font-size="6.8" fill="#FFFFFF" font-family="Noto Serif TC, serif" font-weight="700" transform="rotate(-90, 45, 75)" opacity="0.88" style="letter-spacing:0.3;">HAND CARE</text>
                     <path d="M44 50 Q74 38 106 49 Q94 64 52 64 Z" fill="#FCE6D4" stroke="#C59B7D" stroke-width="1.2"/>
                     <path d="M52 68 Q82 54 116 60 Q100 78 58 80 Z" fill="#FADBC4" stroke="#C59B7D" stroke-width="1.2"/>
                     <rect x="34" y="86" width="92" height="42" rx="3" fill="#FFFFFF" stroke="#383431" stroke-width="1.2"/>
-                    <text x="40" y="98" font-size="7.2" fill="#0E5A70" font-weight="700">꿀광보습</text>
-                    <text x="40" y="108" font-size="8.2" fill="#0E5A70" font-weight="700">핸드케어 팩</text>
-                    <text x="86" y="98" font-size="5.2" fill="#0E5A70" font-weight="700">Moisturizing</text>
+                    <text x="40" y="98" font-size="7.2" fill="#0E5A70" font-weight="700" style="letter-spacing:0;">꿀광보습</text>
+                    <text x="40" y="108" font-size="8.2" fill="#0E5A70" font-weight="700" style="letter-spacing:0;">핸드케어 팩</text>
+                    <text x="122" y="98" font-size="4.8" fill="#0E5A70" text-anchor="end" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">Moisturizing</text>
                     <line x1="38" y1="112" x2="122" y2="112" stroke="#BCE0E8" stroke-width="1"/>
-                    <text x="40" y="121" font-size="4.8" fill="#0E5A70" font-weight="700">Propolis &amp; Collagen</text>
-                    <text x="85" y="122" font-size="6.5" fill="#0E5A70" font-weight="700">20m</text>
-                    <text x="112" y="122" font-size="6.5" fill="#0E5A70" font-weight="700">1세트</text>
+                    <text x="39" y="121.5" font-size="4.0" fill="#0E5A70" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">Propolis &amp; Collagen</text>
+                    <text x="90" y="121.5" font-size="5.4" fill="#0E5A70" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">20m</text>
+                    <text x="122" y="121.5" font-size="5.4" fill="#0E5A70" text-anchor="end" font-weight="700" style="letter-spacing:0;">1세트</text>
                 </svg>`,
                 hetras: `<svg viewBox="0 0 160 150">
                     <defs>
@@ -6540,6 +6850,810 @@
                         <text x="35" y="75" font-size="5.2" fill="#2B2927" text-anchor="middle" font-weight="700" letter-spacing="0.3">GARLIC BUTTER BAGEL CHIPS</text>
                         <text x="35" y="84" font-size="6.2" fill="#7A5835" text-anchor="middle" font-weight="700">갈릭버터 베이글칩</text>
                     </g>
+                </svg>`,
+                dongastain: `<svg viewBox="0 0 160 150">
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="139" rx="46" ry="5.5" fill="#5C544C" opacity="0.12"/>
+                    <!-- 米白吊卡背板 -->
+                    <rect x="34" y="10" width="92" height="124" rx="6" fill="#F6F1E9" stroke="#383431" stroke-width="1.5"/>
+                    <rect x="66" y="16" width="28" height="6" rx="3" fill="#E6F4F1" stroke="#383431" stroke-width="1.1"/>
+                    <text x="41" y="21" font-size="4.6" fill="#7D736A" font-weight="700" style="letter-spacing:0;">오렌지향</text>
+                    <text x="120" y="21" font-size="5.6" fill="#2B2927" text-anchor="end" font-weight="700" style="letter-spacing:0;">₩1,500</text>
+                    <!-- 右上桃紅去漬吊牌＋白襯衫污漬圖 -->
+                    <path d="M74 28 L114 28 L120 38 L120 72 L68 72 L68 38 Z" fill="#E62B6E" stroke="#383431" stroke-width="1.2"/>
+                    <text x="94" y="40" font-size="5" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">즉석 얼룩제거!</text>
+                    <!-- 白襯衫領口與咖啡污漬 -->
+                    <path d="M76 47 L88 45 L94 52 L100 45 L112 47 L116 72 L72 72 Z" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="1"/>
+                    <path d="M88 45 L94 55 L100 45" fill="none" stroke="#90A4AE" stroke-width="1"/>
+                    <circle cx="84" cy="63" r="4.2" fill="#A69B66" opacity="0.85"/>
+                    <circle cx="81" cy="60" r="2" fill="#A69B66" opacity="0.85"/>
+                    <circle cx="87" cy="66" r="1.8" fill="#A69B66" opacity="0.85"/>
+                    <!-- 下方 싹스틱 CLEANER 字樣 -->
+                    <text x="96" y="88" font-size="11" fill="#2B2927" text-anchor="middle" font-weight="700" style="letter-spacing:0;">싹스틱</text>
+                    <text x="97" y="96" font-size="4.8" fill="#5C544C" text-anchor="middle" font-weight="700" style="letter-spacing:0.6;">CLEANER</text>
+                    <circle cx="96" cy="112" r="11" fill="#FFFFFF" stroke="#D8D0C5" stroke-width="1"/>
+                    <text x="96" y="110.5" font-size="4.4" fill="#2B2927" text-anchor="middle" font-weight="700" style="letter-spacing:0;">고체타입</text>
+                    <text x="96" y="117" font-size="3.8" fill="#E62B6E" text-anchor="middle" font-weight="700" style="letter-spacing:0;">음식·커피</text>
+                    <!-- 左側立體青綠筆身＋白筆蓋 -->
+                    <rect x="44" y="29" width="18" height="36" rx="4.5" fill="#FFFFFF" stroke="#383431" stroke-width="1.4"/>
+                    <line x1="57" y1="33" x2="57" y2="61" stroke="#CFD8DC" stroke-width="2" stroke-linecap="round"/>
+                    <rect x="45.5" y="65" width="15" height="46" fill="#0FA58C" stroke="#383431" stroke-width="1.4"/>
+                    <text x="53" y="88" font-size="4.8" fill="#FFFFFF" text-anchor="middle" font-weight="700" transform="rotate(90, 53, 88)" style="letter-spacing:0.5;">DONG-A 싹스틱</text>
+                    <rect x="45.5" y="111" width="15" height="16" rx="2.5" fill="#FFFFFF" stroke="#383431" stroke-width="1.4"/>
+                    <line x1="48" y1="115" x2="58" y2="115" stroke="#CFD8DC" stroke-width="1"/>
+                    <line x1="48" y1="119" x2="58" y2="119" stroke="#CFD8DC" stroke-width="1"/>
+                </svg>`,
+                daisobrush: `<svg viewBox="0 0 160 150">
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="138" rx="48" ry="5.5" fill="#5C544C" opacity="0.14"/>
+                    <!-- 黑色吊卡外袋 -->
+                    <rect x="28" y="12" width="104" height="118" rx="6" fill="#2A2827" stroke="#181615" stroke-width="1.5"/>
+                    <circle cx="80" cy="20" r="3.8" fill="#EFECE8" stroke="#181615" stroke-width="1"/>
+                    <!-- 上方黑底說明條 -->
+                    <text x="80" y="32" font-size="4.6" fill="#D5CEC2" text-anchor="middle" font-weight="600" style="letter-spacing:0.3;">DAISO · 乾式免水洗海綿盒</text>
+                    <!-- 中間方形黑色清潔盒 -->
+                    <rect x="36" y="38" width="88" height="84" rx="7" fill="#1F1D1C" stroke="#5C544C" stroke-width="1.4"/>
+                    <!-- 粗孔黑海綿點狀質感 -->
+                    <g fill="#4A4644" opacity="0.75">
+                        <circle cx="46" cy="48" r="1.4"/><circle cx="54" cy="46" r="1.2"/><circle cx="64" cy="48" r="1.3"/><circle cx="96" cy="46" r="1.2"/><circle cx="108" cy="49" r="1.4"/><circle cx="114" cy="56" r="1.2"/>
+                        <circle cx="44" cy="60" r="1.2"/><circle cx="115" cy="70" r="1.4"/><circle cx="45" cy="108" r="1.3"/><circle cx="56" cy="113" r="1.2"/><circle cx="108" cy="112" r="1.4"/><circle cx="114" cy="102" r="1.2"/>
+                    </g>
+                    <!-- 盒面中央白框文字 -->
+                    <rect x="48" y="52" width="64" height="34" rx="2.5" fill="#181615" stroke="#FFFFFF" stroke-width="1.1"/>
+                    <text x="80" y="62" font-size="4.8" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0.4;">MAKEUP BRUSH</text>
+                    <text x="80" y="75" font-size="9" fill="#FFFFFF" font-family="Noto Serif TC, serif" font-style="italic" text-anchor="middle" font-weight="700" style="letter-spacing:0;">Dry Cleaner</text>
+                    <text x="80" y="82.5" font-size="3.6" fill="#D5CEC2" text-anchor="middle" style="letter-spacing:0;">브러쉬 드라이 클리너</text>
+                    <!-- 右下粉紅餘粉暈染 -->
+                    <ellipse cx="99" cy="101" rx="14" ry="8" fill="#F08CA8" opacity="0.85"/>
+                    <!-- 左下斜入彩妝刷 -->
+                    <g transform="translate(26, 78) rotate(22)">
+                        <rect x="0" y="8" width="38" height="8" rx="3" fill="#5D4777" stroke="#181615" stroke-width="1.2"/>
+                        <rect x="38" y="7.5" width="11" height="9" rx="1" fill="#CFD8DC" stroke="#181615" stroke-width="1.1"/>
+                        <path d="M49 7.5 Q64 2 67 12 Q64 22 49 16.5 Z" fill="#E87A90" stroke="#181615" stroke-width="1.2"/>
+                        <path d="M58 6 Q66 9 67 12 Q66 15 58 18" fill="#F7B7C5" opacity="0.65"/>
+                    </g>
+                </svg>`,
+                cjtrufflesalt: `<svg viewBox="0 0 160 150">
+                    <defs>
+                        <linearGradient id="truffleBodyGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#F7F5F0"/>
+                            <stop offset="68%" stop-color="#E7DFD3"/>
+                            <stop offset="100%" stop-color="#8B735B"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="78" cy="138" rx="52" ry="5.5" fill="#5C544C" opacity="0.13"/>
+                    <!-- 主瓶身（透明八角蓋＋米白漸層瓶身） -->
+                    <g transform="translate(30, 12)">
+                        <path d="M12 10 L18 2 L38 2 L44 10 L44 30 L12 30 Z" fill="#F5F7F8" stroke="#383431" stroke-width="1.4"/>
+                        <line x1="20" y1="2" x2="20" y2="30" stroke="#CFD8DC" stroke-width="1.2"/>
+                        <line x1="36" y1="2" x2="36" y2="30" stroke="#CFD8DC" stroke-width="1.2"/>
+                        <rect x="10" y="30" width="36" height="94" rx="4.5" fill="url(#truffleBodyGrad)" stroke="#383431" stroke-width="1.5"/>
+                        <!-- 白雪雪花標誌 -->
+                        <circle cx="20" cy="43" r="4" fill="#D62828"/>
+                        <path d="M20 40 V46 M17 43 H23 M18 41 L22 45 M22 41 L18 45" stroke="#FFFFFF" stroke-width="0.9"/>
+                        <text x="27" y="45.5" font-size="6.2" fill="#2B2927" font-weight="700" style="letter-spacing:0;">백설</text>
+                        <text x="28" y="54" font-size="3.3" fill="#4A3520" text-anchor="middle" font-weight="700" style="letter-spacing:0;">찍어먹는 트러플 솔트</text>
+                        <text x="28" y="65" font-size="6.5" fill="#5A3A1E" font-family="Noto Serif TC, serif" text-anchor="middle" font-weight="700" style="letter-spacing:0;">TRUFFLE</text>
+                        <!-- 瓶身中央切開黑松露圖 -->
+                        <circle cx="28" cy="84" r="9.5" fill="#2C2520" stroke="#181412" stroke-width="1"/>
+                        <path d="M21 81 Q28 74 34 81 Q30 88 21 85 Z" fill="#C9A87C"/>
+                        <text x="28" y="106" font-size="3.0" fill="#4A3520" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">ANDES LAKE SALT</text>
+                        <text x="28" y="114" font-size="4.8" fill="#2B2927" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">50g</text>
+                    </g>
+                    <!-- 右側黑松露與細鹽玻璃小碗 -->
+                    <g transform="translate(86, 70)">
+                        <ellipse cx="32" cy="10" rx="16" ry="12" fill="#2B2521" stroke="#181412" stroke-width="1.2"/>
+                        <path d="M22 12 Q32 3 41 11 Q36 20 22 15 Z" fill="#D7BC96"/>
+                        <path d="M6 34 Q28 24 52 34 L48 56 Q29 61 10 56 Z" fill="#FFFFFF" fill-opacity="0.72" stroke="#90A4AE" stroke-width="1.3"/>
+                        <path d="M12 36 Q29 22 46 36 Z" fill="#EFE7DA" stroke="#D5C8B5" stroke-width="1"/>
+                        <line x1="18" y1="40" x2="18" y2="54" stroke="#B0BEC5" stroke-width="1"/>
+                        <line x1="29" y1="41" x2="29" y2="56" stroke="#B0BEC5" stroke-width="1"/>
+                        <line x1="40" y1="40" x2="40" y2="54" stroke="#B0BEC5" stroke-width="1"/>
+                    </g>
+                </svg>`,
+                teazenwatermelon: `<svg viewBox="0 0 160 150">
+                    <defs>
+                        <linearGradient id="teazenBoxBg" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#DDF2F4"/>
+                            <stop offset="50%" stop-color="#CBEBE4"/>
+                            <stop offset="100%" stop-color="#E4F5E8"/>
+                        </linearGradient>
+                        <linearGradient id="teazenStickBg" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#9CD8EC"/>
+                            <stop offset="52%" stop-color="#A6E2C9"/>
+                            <stop offset="100%" stop-color="#F26A8D"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="138" rx="52" ry="5.5" fill="#5C544C" opacity="0.12"/>
+                    <!-- 左側外盒 -->
+                    <rect x="14" y="24" width="98" height="102" rx="4" fill="url(#teazenBoxBg)" stroke="#383431" stroke-width="1.5"/>
+                    <!-- 西瓜粉紅與綠皮裝飾塊 -->
+                    <path d="M15 25 L48 25 Q68 62 46 94 Q28 106 15 92 Z" fill="#F25C84" opacity="0.72"/>
+                    <path d="M15 92 Q32 104 52 94" fill="none" stroke="#9CCC65" stroke-width="4" opacity="0.8"/>
+                    <path d="M68 25 L111 25 L111 64 Q80 56 68 25 Z" fill="#F25C84" opacity="0.65"/>
+                    <path d="M74 125 L111 86 L111 125 Z" fill="#F25C84" opacity="0.62"/>
+                    <!-- 西瓜黑籽 -->
+                    <g fill="#2B2927">
+                        <ellipse cx="26" cy="48" rx="1.6" ry="2.6" transform="rotate(-20 26 48)"/>
+                        <ellipse cx="34" cy="58" rx="1.5" ry="2.4" transform="rotate(15 34 58)"/>
+                        <ellipse cx="94" cy="38" rx="1.5" ry="2.4" transform="rotate(-15 94 38)"/>
+                        <ellipse cx="98" cy="112" rx="1.5" ry="2.4" transform="rotate(20 98 112)"/>
+                    </g>
+                    <text x="63" y="38" font-size="6.8" fill="#1F4E3D" text-anchor="middle" font-weight="700" style="letter-spacing:0.6;">TEAZEN</text>
+                    <!-- 中央白框紅字 ICED TEA -->
+                    <rect x="38" y="44" width="50" height="44" rx="2" fill="#FFFFFF" stroke="#EAE4D8" stroke-width="0.8"/>
+                    <text x="63" y="60" font-size="11.5" fill="#D61F2C" text-anchor="middle" font-weight="700" style="letter-spacing:0.2;">ICED</text>
+                    <text x="63" y="74" font-size="11.5" fill="#D61F2C" text-anchor="middle" font-weight="700" style="letter-spacing:0.2;">TEA</text>
+                    <text x="63" y="83" font-size="3.9" fill="#B71C1C" text-anchor="middle" font-weight="700" style="letter-spacing:0;">Watermelon Oolong</text>
+                    <text x="63" y="99" font-size="7.4" fill="#FFFFFF" stroke="#5C544C" stroke-width="0.4" text-anchor="middle" font-weight="700" style="letter-spacing:0.3;">ZERO SUGAR</text>
+                    <text x="63" y="114" font-size="7.6" fill="#1F4E3D" text-anchor="middle" font-weight="700" style="letter-spacing:0;">티젠 아이스티 <tspan font-size="5">수박우롱</tspan></text>
+                    <!-- 右側隨身粉包條 -->
+                    <g transform="translate(115, 32) rotate(-8)">
+                        <rect x="0" y="0" width="24" height="94" rx="2.5" fill="url(#teazenStickBg)" stroke="#383431" stroke-width="1.4"/>
+                        <rect x="0" y="0" width="24" height="7" rx="1.5" fill="#E62129"/>
+                        <rect x="0" y="87" width="24" height="7" rx="1.5" fill="#E62129"/>
+                        <text x="12" y="17" font-size="4.4" fill="#1F4E3D" text-anchor="middle" font-weight="700" style="letter-spacing:0;">TEAZEN</text>
+                        <rect x="3" y="23" width="18" height="19" rx="1" fill="#FFFFFF"/>
+                        <text x="12" y="31.5" font-size="5.5" fill="#D61F2C" text-anchor="middle" font-weight="700" style="letter-spacing:0;">ICED</text>
+                        <text x="12" y="38.5" font-size="5.5" fill="#D61F2C" text-anchor="middle" font-weight="700" style="letter-spacing:0;">TEA</text>
+                        <text x="12" y="64" font-size="5.2" fill="#1F4E3D" text-anchor="middle" font-weight="700" transform="rotate(90, 12, 64)" style="letter-spacing:0;">ZERO SUGAR</text>
+                    </g>
+                </svg>`,
+                goodtodaygim: `<svg viewBox="0 0 160 150">
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="139" rx="54" ry="5.5" fill="#5C544C" opacity="0.12"/>
+                    <!-- 左袋：原味水藍 -->
+                    <g transform="translate(10, 22)">
+                        <rect x="0" y="0" width="52" height="92" rx="4" fill="#BCE0F0" stroke="#383431" stroke-width="1.3"/>
+                        <line x1="0" y1="10" x2="52" y2="10" stroke="#89C4DF" stroke-width="1.2"/>
+                        <rect x="18" y="15" width="16" height="16" rx="4" fill="#D61F2C"/>
+                        <text x="26" y="22.5" font-size="4.5" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">오늘</text>
+                        <text x="26" y="28.5" font-size="4.5" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">좋은</text>
+                        <text x="26" y="45" font-size="6.8" fill="#144A6E" text-anchor="middle" font-weight="700" style="letter-spacing:0;">김부각</text>
+                        <text x="26" y="54" font-size="6.4" fill="#144A6E" text-anchor="middle" font-weight="700" style="letter-spacing:0;">오리지널</text>
+                        <path d="M6 68 L26 62 L32 82 L10 86 Z" fill="#2A362B" stroke="#EAE4D8" stroke-width="1.4"/>
+                    </g>
+                    <!-- 右袋：青陽美乃滋草綠 -->
+                    <g transform="translate(98, 22)">
+                        <rect x="0" y="0" width="52" height="92" rx="4" fill="#B5DF9C" stroke="#383431" stroke-width="1.3"/>
+                        <line x1="0" y1="10" x2="52" y2="10" stroke="#85C266" stroke-width="1.2"/>
+                        <rect x="18" y="15" width="16" height="16" rx="4" fill="#D61F2C"/>
+                        <text x="26" y="22.5" font-size="4.5" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">오늘</text>
+                        <text x="26" y="28.5" font-size="4.5" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">좋은</text>
+                        <text x="26" y="45" font-size="6.8" fill="#1F5926" text-anchor="middle" font-weight="700" style="letter-spacing:0;">김부각</text>
+                        <text x="26" y="54" font-size="6" fill="#1F5926" text-anchor="middle" font-weight="700" style="letter-spacing:0;">청양마요</text>
+                        <path d="M22 64 L44 60 L46 80 L24 84 Z" fill="#2A362B" stroke="#EAE4D8" stroke-width="1.4"/>
+                    </g>
+                    <!-- 中袋：粉紅烤蒜鮮蝦主袋 -->
+                    <g transform="translate(46, 32)">
+                        <rect x="0" y="0" width="68" height="100" rx="5" fill="#F8D2D6" stroke="#383431" stroke-width="1.5"/>
+                        <line x1="0" y1="10" x2="68" y2="10" stroke="#E8A2AA" stroke-width="1.3"/>
+                        <circle cx="34" cy="5" r="2" fill="#FFFFFF"/>
+                        <rect x="25" y="16" width="18" height="18" rx="4.5" fill="#D61F2C"/>
+                        <text x="34" y="24" font-size="5.2" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">오늘</text>
+                        <text x="34" y="30.5" font-size="5.2" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">좋은</text>
+                        <text x="10" y="51" font-size="8.2" fill="#9E2424" font-weight="700" style="letter-spacing:0;">김부각</text>
+                        <text x="10" y="61" font-size="7.2" fill="#C92A2A" font-weight="700" style="letter-spacing:0;">구운마늘&amp;새우</text>
+                        <!-- 海苔脆片與蝦仁插畫 -->
+                        <path d="M40 58 L58 64 L54 78 L36 73 Z" fill="#2F352E" stroke="#F6F2E9" stroke-width="1.5"/>
+                        <path d="M16 74 Q26 68 30 78 Q24 85 18 82" fill="none" stroke="#EA5B3A" stroke-width="4.2" stroke-linecap="round"/>
+                        <circle cx="52" cy="84" r="10.5" fill="#C48B28" stroke="#FFFFFF" stroke-width="1"/>
+                        <text x="52" y="82.5" font-size="3.6" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">김 함량</text>
+                        <text x="52" y="89" font-size="5.4" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">15.5%</text>
+                    </g>
+                </svg>`,
+                ottogidak: `<svg viewBox="0 0 160 150">
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="139" rx="50" ry="5.5" fill="#5C544C" opacity="0.13"/>
+                    <!-- 白色拉麵四入包裝袋 -->
+                    <path d="M26 16 L134 16 L138 128 Q80 132 22 128 Z" fill="#FFFFFF" stroke="#383431" stroke-width="1.5"/>
+                    <path d="M26 16 L134 16 L134 21 L26 21 Z" fill="#2B2927"/>
+                    <path d="M23 114 L137 114 L138 128 Q80 132 22 128 Z" fill="#D8D6D2"/>
+                    <!-- 上方黑框標題 -->
+                    <rect x="44" y="27" width="72" height="12" rx="2" fill="#FFFFFF" stroke="#2B2927" stroke-width="1.2"/>
+                    <rect x="92" y="27" width="24" height="12" fill="#1F1D1B"/>
+                    <text x="68" y="35.5" font-size="6.4" fill="#1F1D1B" text-anchor="middle" font-weight="700" style="letter-spacing:0;">닭칼국수</text>
+                    <text x="104" y="35.5" font-size="6.2" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">4개입</text>
+                    <!-- 不倒翁小紅圓標 -->
+                    <circle cx="78" cy="52" r="8.5" fill="#D62828" stroke="#FFFFFF" stroke-width="1"/>
+                    <circle cx="78" cy="48.5" r="2.6" fill="#FFFFFF"/>
+                    <text x="78" y="57" font-size="4.4" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">오뚜기</text>
+                    <!-- 紅筆刷「동대문식」 -->
+                    <rect x="33" y="58" width="38" height="11" rx="5" fill="#C92A2A" transform="rotate(-5 52 63)"/>
+                    <text x="52" y="65.5" font-size="5.6" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">동대문식</text>
+                    <!-- 豪邁毛筆大字「닭칼국수」 -->
+                    <text x="58" y="88" font-size="17" fill="#181615" font-family="Noto Serif TC, serif" text-anchor="middle" font-weight="700" style="letter-spacing:0;">닭칼</text>
+                    <text x="56" y="100" font-size="6.2" fill="#2B2927" text-anchor="middle" font-weight="700" style="letter-spacing:0;">한마리 국수</text>
+                    <text x="48" y="110" font-size="4.4" fill="#5C544C" text-anchor="middle" font-weight="600" style="letter-spacing:0;">Dakhanmari</text>
+                    <!-- 右下陶碗一隻雞刀削麵 -->
+                    <g transform="translate(80, 74)">
+                        <ellipse cx="26" cy="24" rx="26" ry="22" fill="#9E958C" stroke="#383431" stroke-width="1.3"/>
+                        <ellipse cx="26" cy="22" rx="22" ry="18" fill="#E8D89E" stroke="#C5B47A" stroke-width="1"/>
+                        <!-- 刀削麵紋理 -->
+                        <path d="M10 22 Q18 14 26 22 T42 22 M12 28 Q20 20 28 28 T40 28" fill="none" stroke="#FBF4D8" stroke-width="2.4" stroke-linecap="round"/>
+                        <!-- 雞肉塊、蔥段、紅椒 -->
+                        <ellipse cx="24" cy="19" rx="7" ry="4.5" fill="#FAF6EE" stroke="#C5B47A" stroke-width="0.9"/>
+                        <ellipse cx="33" cy="24" rx="5.5" ry="3.5" fill="#F5EFE2" stroke="#C5B47A" stroke-width="0.9"/>
+                        <rect x="14" y="15" width="7" height="3" rx="1" fill="#4C9540" transform="rotate(-18 17 16)"/>
+                        <circle cx="32" cy="16" r="2.2" fill="#D62828"/>
+                    </g>
+                </svg>`,
+                ottogisesameramen: `<svg viewBox="0 0 160 150">
+                    <defs>
+                        <linearGradient id="sesameBagGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#F7C948"/>
+                            <stop offset="100%" stop-color="#F0B429"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="139" rx="50" ry="5.5" fill="#5C544C" opacity="0.13"/>
+                    <!-- 黃底四入拉麵包裝袋 -->
+                    <rect x="24" y="14" width="112" height="116" rx="6" fill="url(#sesameBagGrad)" stroke="#383431" stroke-width="1.5"/>
+                    <path d="M24 20 Q24 14 30 14 L130 14 Q136 14 136 20 L136 38 L24 38 Z" fill="#EAECEF"/>
+                    <!-- 頂部橫條 -->
+                    <rect x="34" y="21" width="92" height="12" rx="2" fill="#D62828"/>
+                    <rect x="98" y="21" width="28" height="12" rx="1" fill="#B68B4C"/>
+                    <text x="66" y="29.5" font-size="6.4" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">열 참깨라면</text>
+                    <text x="112" y="29.5" font-size="6" fill="#1F1D1B" text-anchor="middle" font-weight="700" style="letter-spacing:0;">4개입</text>
+                    <!-- 中央鮮紅圓形熱辣區塊 -->
+                    <path d="M26 68 Q80 34 134 62 L134 94 Q80 112 26 92 Z" fill="#D61F26"/>
+                    <!-- 不倒翁紅標 -->
+                    <circle cx="76" cy="57" r="8" fill="#B71C1C" stroke="#FFFFFF" stroke-width="1.1"/>
+                    <circle cx="76" cy="54" r="2.5" fill="#FFFFFF"/>
+                    <text x="76" y="61.5" font-size="4" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">오뚜기</text>
+                    <!-- 兩根紅辣椒 -->
+                    <path d="M90 70 Q108 66 118 52" fill="none" stroke="#FF3B30" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M118 52 L120 46" stroke="#2E7D32" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M96 76 Q114 73 125 60" fill="none" stroke="#E01E26" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M125 60 L127 54" stroke="#2E7D32" stroke-width="1.8" stroke-linecap="round"/>
+                    <!-- 火焰字「열려라」＋綠字「참깨라면」 -->
+                    <text x="50" y="83" font-size="16" fill="#181615" stroke="#FFEE58" stroke-width="1.4" text-anchor="middle" font-weight="700" style="letter-spacing:0;">열</text>
+                    <text x="68" y="75" font-size="6.4" fill="#181615" stroke="#FFEE58" stroke-width="0.6" text-anchor="middle" font-weight="700" style="letter-spacing:0;">려라</text>
+                    <text x="98" y="87" font-size="12.5" fill="#0F8A43" stroke="#FFFFFF" stroke-width="1.1" text-anchor="middle" font-weight="700" style="letter-spacing:0;">참깨<tspan font-size="7">라면</tspan></text>
+                    <!-- 下方黑碗辣拉麵＋荷包蛋標籤 -->
+                    <ellipse cx="86" cy="111" rx="34" ry="15" fill="#1F1D1B" stroke="#383431" stroke-width="1.2"/>
+                    <ellipse cx="86" cy="109" rx="28" ry="11.5" fill="#C93824"/>
+                    <path d="M64 109 Q74 103 86 109 T108 109 M68 114 Q78 109 88 114 T104 114" fill="none" stroke="#F6C86E" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="94" cy="110" r="4.5" fill="#FFE066"/>
+                    <!-- 右下荷包蛋氣泡 -->
+                    <ellipse cx="118" cy="103" rx="14" ry="9" fill="#FFFFFF" stroke="#D62828" stroke-width="0.9"/>
+                    <circle cx="118" cy="100" r="4.2" fill="#FFB300"/>
+                    <text x="118" y="109" font-size="3.6" fill="#C92A2A" text-anchor="middle" font-weight="700" style="letter-spacing:0;">계란블럭!</text>
+                    <!-- 左下芝麻堆 -->
+                    <path d="M32 117 Q42 104 54 117 Z" fill="#D5B88C" stroke="#A68B5B" stroke-width="0.9"/>
+                </svg>`,
+                ogranola: `<svg viewBox="0 0 160 150">
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="139" rx="54" ry="5.5" fill="#5C544C" opacity="0.13"/>
+                    <!-- 右側桃紅袋：真實巧克力 41% -->
+                    <g transform="translate(80, 26)">
+                        <rect x="0" y="0" width="66" height="102" rx="4.5" fill="#C9184A" stroke="#383431" stroke-width="1.4"/>
+                        <path d="M12 0 L54 0 L54 34 Q33 48 12 34 Z" fill="#FAF6EE"/>
+                        <text x="33" y="12" font-size="5.6" fill="#3B2316" text-anchor="middle" font-weight="700" style="letter-spacing:0;">오!그래놀라</text>
+                        <text x="33" y="29" font-size="15.5" fill="#3B2316" text-anchor="middle" font-weight="700" style="letter-spacing:0;">오트</text>
+                        <text x="33" y="38" font-size="4.4" fill="#C9184A" text-anchor="middle" font-weight="700" style="letter-spacing:0;">리얼 초콜릿</text>
+                        <text x="53" y="58" font-size="11.5" fill="#FDE047" text-anchor="middle" font-style="italic" font-weight="700" style="letter-spacing:0;">41%</text>
+                        <!-- 燕麥白碗 -->
+                        <ellipse cx="28" cy="72" rx="18" ry="13" fill="#FFFDF8" stroke="#D8D0C5" stroke-width="1"/>
+                        <ellipse cx="28" cy="68" rx="14" ry="9" fill="#4A2C1D"/>
+                        <path d="M18 68 Q24 62 30 68" fill="#FFFFFF"/>
+                        <rect x="34" y="82" width="7" height="6" rx="1" fill="#3B2316" transform="rotate(-15 37 85)"/>
+                        <rect x="0" y="90" width="66" height="12" rx="2" fill="#5C0B23"/>
+                    </g>
+                    <!-- 左側寶藍袋：原味堅果 50% -->
+                    <g transform="translate(14, 16)">
+                        <rect x="0" y="0" width="72" height="114" rx="5" fill="#0E56A3" stroke="#383431" stroke-width="1.5"/>
+                        <path d="M12 0 L60 0 L60 40 Q36 56 12 40 Z" fill="#FAF8F2"/>
+                        <text x="36" y="7" font-size="3.8" fill="#C59B7D" text-anchor="middle" font-weight="700" style="letter-spacing:0;">Market O NATURE</text>
+                        <text x="36" y="16" font-size="6.4" fill="#0E3B75" text-anchor="middle" font-weight="700" style="letter-spacing:0;">오!그래놀라</text>
+                        <text x="36" y="35" font-size="18" fill="#0E4994" text-anchor="middle" font-weight="700" style="letter-spacing:0;">오트</text>
+                        <text x="36" y="45" font-size="5" fill="#5C4028" text-anchor="middle" font-weight="700" style="letter-spacing:0;">통넛츠</text>
+                        <text x="56" y="69" font-size="13" fill="#FDE047" text-anchor="middle" font-style="italic" font-weight="700" style="letter-spacing:0;">50%</text>
+                        <!-- 燕麥優格白碗與堅果 -->
+                        <ellipse cx="29" cy="83" rx="20" ry="14" fill="#FFFDF8" stroke="#D8D0C5" stroke-width="1.1"/>
+                        <ellipse cx="29" cy="78" rx="16" ry="10" fill="#B8762E"/>
+                        <ellipse cx="24" cy="77" rx="7" ry="5" fill="#FFFFFF"/>
+                        <circle cx="34" cy="76" r="3" fill="#8C4A19"/>
+                        <circle cx="29" cy="83" r="2.8" fill="#D99B4E"/>
+                        <ellipse cx="44" cy="96" rx="4.5" ry="2.8" fill="#B85D19" transform="rotate(30 44 96)"/>
+                        <rect x="0" y="102" width="72" height="12" rx="2" fill="#F2BE32"/>
+                    </g>
+                </svg>`,
+                daisoleggings: `<svg viewBox="0 0 160 150">
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="139" rx="44" ry="5.5" fill="#5C544C" opacity="0.14"/>
+                    <!-- 頂部透明掛鉤 -->
+                    <path d="M72 15 Q80 8 88 15" fill="none" stroke="#B0A89E" stroke-width="2" stroke-linecap="round"/>
+                    <!-- 摺疊深炭灰光腿神器本體 -->
+                    <rect x="46" y="16" width="68" height="114" rx="5" fill="#46423F" stroke="#2B2927" stroke-width="1.5"/>
+                    <line x1="46" y1="24" x2="114" y2="24" stroke="#5A5551" stroke-width="1"/>
+                    <line x1="46" y1="122" x2="114" y2="122" stroke="#363230" stroke-width="1.2"/>
+                    <!-- 中央白色紙封腰帶 -->
+                    <rect x="43" y="45" width="74" height="46" rx="2.5" fill="#FFFFFF" stroke="#383431" stroke-width="1.4"/>
+                    <!-- 左側文字區 -->
+                    <text x="48" y="55.5" font-size="5.2" fill="#D97A6C" font-weight="700" style="letter-spacing:0;">시스루 착시</text>
+                    <text x="48" y="64" font-size="6.4" fill="#2B2927" font-weight="700" style="letter-spacing:0;">기모 레깅스</text>
+                    <rect x="48" y="67" width="33" height="5" rx="1.5" fill="#E89A90"/>
+                    <text x="64.5" y="70.8" font-size="3.1" textLength="29" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">스타킹 착시효과</text>
+                    <!-- 內層刷毛圓形示意 -->
+                    <circle cx="58" cy="81" r="7" fill="#E9C7A6" stroke="#D97A6C" stroke-width="1.1"/>
+                    <text x="58" y="82.5" font-size="3.4" fill="#5A3A1E" text-anchor="middle" font-weight="700" style="letter-spacing:0;">융털기모</text>
+                    <!-- 右側透膚美腿示意＋300D -->
+                    <path d="M90 46 Q94 60 100 72 Q96 82 93 90 L98 90 Q103 78 106 68 Q101 56 97 46 Z" fill="#7D5E52" stroke="#383431" stroke-width="0.9"/>
+                    <path d="M97 46 Q102 58 111 66 L108 69 Q99 61 94 50 Z" fill="#63483E"/>
+                    <text x="113" y="81" font-size="8" fill="#2B2927" text-anchor="end" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">300</text>
+                    <text x="113" y="87" font-size="3.6" fill="#6E655F" text-anchor="end" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">DENIER</text>
+                    <!-- 右上價格標籤 -->
+                    <rect x="92" y="19" width="20" height="8.5" rx="2" fill="#2B2927"/>
+                    <text x="102" y="25" font-size="4.4" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">₩5,000</text>
+                </svg>`,
+                goodtodaytrufflefries: `<svg viewBox="0 0 160 150">
+                    <defs>
+                        <linearGradient id="gtTruffleFriesBg" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#E7D8C3"/>
+                            <stop offset="65%" stop-color="#D8C2A2"/>
+                            <stop offset="100%" stop-color="#BA9A70"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="139" rx="50" ry="5.5" fill="#5C544C" opacity="0.14"/>
+                    <!-- 夾鏈立袋 -->
+                    <path d="M30 16 Q80 12 130 16 L133 126 Q80 132 27 126 Z" fill="url(#gtTruffleFriesBg)" stroke="#383431" stroke-width="1.5"/>
+                    <line x1="30" y1="24" x2="130" y2="24" stroke="#B69974" stroke-width="1.1"/>
+                    <!-- 紅色 오늘좋은 標誌 -->
+                    <rect x="69" y="26" width="22" height="22" rx="5.5" fill="#C91D2B"/>
+                    <text x="80" y="35.5" font-size="5.6" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">오늘</text>
+                    <text x="80" y="42.5" font-size="5.6" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">좋은</text>
+                    <!-- 標題文字 -->
+                    <text x="80" y="59" font-size="8.6" textLength="84" lengthAdjust="spacingAndGlyphs" fill="#2B241E" text-anchor="middle" font-weight="700" style="letter-spacing:0;">감자스틱 트러플</text>
+                    <text x="80" y="66.5" font-size="4.4" fill="#5A4631" text-anchor="middle" font-weight="600" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">Potato Sticks Truffle</text>
+                    <!-- 薯條堆插畫 -->
+                    <g fill="#F0CE86" stroke="#9C783E" stroke-width="1">
+                        <rect x="76" y="72" width="38" height="7" rx="2.5" transform="rotate(-32 95 75)"/>
+                        <rect x="78" y="82" width="40" height="7" rx="2.5" transform="rotate(-12 98 85)"/>
+                        <rect x="64" y="88" width="40" height="7" rx="2.5" transform="rotate(14 84 91)"/>
+                        <rect x="74" y="96" width="42" height="7" rx="2.5" transform="rotate(-6 95 99)"/>
+                        <rect x="66" y="102" width="38" height="7" rx="2.5" transform="rotate(8 85 105)"/>
+                    </g>
+                    <!-- 黑松露切片 -->
+                    <circle cx="52" cy="95" r="11" fill="#2A2420" stroke="#181412" stroke-width="1"/>
+                    <path d="M44 93 Q52 85 59 93 Q55 102 45 98 Z" fill="#C9B090"/>
+                    <!-- 右下馬鈴薯 78% 圓標 -->
+                    <circle cx="112" cy="109" r="12.5" fill="#2B241E" stroke="#F4EFE6" stroke-width="1"/>
+                    <text x="112" y="104.5" font-size="3.8" fill="#E7D8C3" text-anchor="middle" font-weight="700" style="letter-spacing:0;">감자</text>
+                    <text x="112" y="113" font-size="6.8" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">78%</text>
+                    <text x="36" y="119" font-size="5.4" fill="#383431" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">100g</text>
+                </svg>`,
+                goodtodaytomatofries: `<svg viewBox="0 0 160 150">
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="139" rx="50" ry="5.5" fill="#5C544C" opacity="0.14"/>
+                    <!-- 奶白夾鏈立袋 -->
+                    <path d="M30 16 Q80 12 130 16 L133 126 Q80 132 27 126 Z" fill="#F8F3E8" stroke="#383431" stroke-width="1.5"/>
+                    <circle cx="80" cy="20" r="2.2" fill="#8C827A"/>
+                    <!-- 紅色 오늘좋은 標誌 -->
+                    <rect x="69" y="25" width="22" height="22" rx="5.5" fill="#C91D2B"/>
+                    <text x="80" y="34.5" font-size="5.6" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">오늘</text>
+                    <text x="80" y="41.5" font-size="5.6" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">좋은</text>
+                    <!-- 標題文字 -->
+                    <text x="80" y="58" font-size="8.6" textLength="84" lengthAdjust="spacingAndGlyphs" fill="#2B2927" text-anchor="middle" font-weight="700" style="letter-spacing:0;">감자스틱 <tspan fill="#C92A2A">토마토</tspan></text>
+                    <text x="80" y="65.5" font-size="4.4" fill="#6E655F" text-anchor="middle" font-weight="600" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">Potato Sticks Tomato</text>
+                    <!-- 左下新鮮紅番茄 -->
+                    <circle cx="52" cy="91" r="12.5" fill="#D62828" stroke="#8E1919" stroke-width="1"/>
+                    <path d="M47 79 L52 83 L57 79 M52 76 L52 83" stroke="#2E7D32" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                    <circle cx="48" cy="87" r="3" fill="#FFFFFF" opacity="0.28"/>
+                    <!-- 右側番茄風味薯條堆 -->
+                    <g fill="#E58B54" stroke="#B04A24" stroke-width="1">
+                        <rect x="76" y="72" width="38" height="7" rx="2.5" transform="rotate(-38 95 75)"/>
+                        <rect x="78" y="82" width="40" height="7" rx="2.5" transform="rotate(-14 98 85)"/>
+                        <rect x="66" y="89" width="40" height="7" rx="2.5" transform="rotate(14 86 92)"/>
+                        <rect x="74" y="97" width="42" height="7" rx="2.5" transform="rotate(-6 95 100)"/>
+                        <rect x="66" y="103" width="38" height="7" rx="2.5" transform="rotate(9 85 106)"/>
+                    </g>
+                    <!-- 右下馬鈴薯 60% 圓標 -->
+                    <circle cx="112" cy="109" r="12.5" fill="#6E4427" stroke="#F8F3E8" stroke-width="1"/>
+                    <text x="112" y="104.5" font-size="3.8" fill="#F8E4D0" text-anchor="middle" font-weight="700" style="letter-spacing:0;">감자</text>
+                    <text x="112" y="113" font-size="6.8" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">60%</text>
+                    <text x="35" y="119" font-size="5.2" fill="#383431" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">X5봉 · 95g</text>
+                </svg>`,
+                goodtodaytrufflechips: `<svg viewBox="0 0 160 150">
+                    <defs>
+                        <linearGradient id="gtChipCanGrad" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#D2C2AD"/>
+                            <stop offset="35%" stop-color="#EFE6D8"/>
+                            <stop offset="72%" stop-color="#E4D6C1"/>
+                            <stop offset="100%" stop-color="#BBA78E"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="139" rx="40" ry="5.5" fill="#5C544C" opacity="0.14"/>
+                    <!-- 白色透明罐蓋 -->
+                    <rect x="52" y="12" width="56" height="10" rx="3.5" fill="#F5F7F8" stroke="#383431" stroke-width="1.4"/>
+                    <line x1="52" y1="18" x2="108" y2="18" stroke="#CFD8DC" stroke-width="1"/>
+                    <!-- 圓筒洋芋片罐身 -->
+                    <rect x="54" y="21" width="52" height="110" rx="4" fill="url(#gtChipCanGrad)" stroke="#383431" stroke-width="1.5"/>
+                    <!-- 紅色 오늘좋은 標誌 -->
+                    <rect x="70" y="28" width="20" height="20" rx="5" fill="#C91D2B"/>
+                    <text x="80" y="36.5" font-size="5.2" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">오늘</text>
+                    <text x="80" y="43" font-size="5.2" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">좋은</text>
+                    <!-- 罐身品名 -->
+                    <text x="80" y="60" font-size="9.5" fill="#2B241E" text-anchor="middle" font-weight="700" style="letter-spacing:0;">감자칩</text>
+                    <text x="80" y="70" font-size="7.4" fill="#4A3520" text-anchor="middle" font-weight="700" style="letter-spacing:0;">트러플맛</text>
+                    <text x="80" y="76.5" font-size="3.5" textLength="40" lengthAdjust="spacingAndGlyphs" fill="#6E655F" text-anchor="middle" font-weight="600" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">Potato Chips Truffle</text>
+                    <!-- 金黃波浪洋芋片與黑松露片 -->
+                    <path d="M62 96 Q76 80 96 92 Q84 108 66 105 Z" fill="#F4C44E" stroke="#C48B28" stroke-width="1.1"/>
+                    <path d="M66 95 Q78 86 92 93" fill="none" stroke="#FFE58F" stroke-width="1.3" stroke-linecap="round"/>
+                    <circle cx="90" cy="104" r="9" fill="#2A2420" stroke="#181412" stroke-width="1"/>
+                    <path d="M84 103 Q90 96 96 103 Q93 110 85 107 Z" fill="#D5C0A2"/>
+                    <!-- 底部容量 -->
+                    <text x="60" y="124" font-size="6.2" fill="#2B241E" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">110g</text>
+                </svg>`,
+                nongshimudon: `<svg viewBox="0 0 160 150">
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="138" rx="56" ry="5.5" fill="#5C544C" opacity="0.14"/>
+                    <!-- 生生烏龍麵橫式外盒 -->
+                    <rect x="14" y="28" width="132" height="96" rx="4" fill="#FFFFFF" stroke="#383431" stroke-width="1.5"/>
+                    <!-- 右半鮮紅背景＋底部黑條 -->
+                    <rect x="70" y="29" width="75" height="82" fill="#B71C1C"/>
+                    <rect x="15" y="109" width="130" height="14" rx="2" fill="#181615"/>
+                    <!-- 左下萊姆綠葉片色塊 -->
+                    <path d="M15 112 L15 96 Q42 74 72 78 L78 112 Z" fill="#9CCC3B"/>
+                    <!-- 農心紅圓標 -->
+                    <circle cx="29" cy="41" r="5" fill="#C92A2A"/>
+                    <circle cx="29" cy="41" r="2" fill="#FFFFFF"/>
+                    <text x="37" y="44" font-size="7.5" fill="#2B2927" font-weight="700" style="letter-spacing:0;">농심</text>
+                    <!-- 生生 우동 書法大字 -->
+                    <text x="44" y="64" font-size="13.5" fill="#3B241A" font-family="Noto Serif TC, serif" text-anchor="middle" font-weight="700" style="letter-spacing:0;">生生</text>
+                    <text x="44" y="88" font-size="17" fill="#181615" text-anchor="middle" font-weight="700" style="letter-spacing:0;">우동</text>
+                    <!-- 右側黑碗烏龍麵＋白湯匙 -->
+                    <ellipse cx="108" cy="86" rx="32" ry="22" fill="#261D19" stroke="#383431" stroke-width="1.2"/>
+                    <ellipse cx="108" cy="84" rx="27" ry="17" fill="#4A2E1B"/>
+                    <!-- 粗烏龍麵條 -->
+                    <path d="M88 86 Q98 79 110 86 T128 86 M90 92 Q100 86 112 92 T126 92" fill="none" stroke="#F6ECD6" stroke-width="3" stroke-linecap="round"/>
+                    <!-- 香菇＋鳴門卷魚板＋蔥花 -->
+                    <circle cx="94" cy="80" r="6" fill="#5C3A21"/>
+                    <path d="M91 78 L97 82 M97 78 L91 82" stroke="#EADBC4" stroke-width="1"/>
+                    <circle cx="114" cy="80" r="5.5" fill="#FFFFFF" stroke="#E87A90" stroke-width="1"/>
+                    <path d="M114 77.5 A2.5 2.5 0 1 1 112 81" fill="none" stroke="#E87A90" stroke-width="1.2"/>
+                    <circle cx="104" cy="86" r="2.2" fill="#4C9540"/>
+                    <!-- 上方白湯匙 -->
+                    <path d="M122 50 L144 37 L144 45 L125 56 Z" fill="#F2EFEA"/>
+                    <ellipse cx="110" cy="57" rx="18" ry="8" fill="#FFFFFF" stroke="#D5CEC2" stroke-width="1"/>
+                    <ellipse cx="110" cy="57" rx="13" ry="5" fill="#B8762E"/>
+                    <!-- 底部常溫標示 -->
+                    <rect x="114" y="112" width="26" height="8" rx="1.5" fill="none" stroke="#F5E6C8" stroke-width="0.9"/>
+                    <text x="127" y="118" font-size="4.6" fill="#F5E6C8" text-anchor="middle" font-weight="700" style="letter-spacing:0;">실온보관</text>
+                </svg>`,
+                nongshimtoomba: `<svg viewBox="0 0 160 150">
+                    <defs>
+                        <linearGradient id="toombaBoxGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#F7C96E"/>
+                            <stop offset="55%" stop-color="#F0A848"/>
+                            <stop offset="100%" stop-color="#D96B38"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="138" rx="56" ry="5.5" fill="#5C544C" opacity="0.14"/>
+                    <!-- 橘黃橫式外盒 -->
+                    <rect x="14" y="28" width="132" height="96" rx="4" fill="url(#toombaBoxGrad)" stroke="#383431" stroke-width="1.5"/>
+                    <!-- 上方 生生 標籤 -->
+                    <rect x="64" y="29" width="32" height="14" rx="2" fill="#FFFFFF"/>
+                    <path d="M64 38 L96 38 L96 43 L64 43 Z" fill="#C91D5B"/>
+                    <text x="80" y="39" font-size="8" fill="#1F1D1B" font-family="Noto Serif TC, serif" text-anchor="middle" font-weight="700" style="letter-spacing:0;">生生</text>
+                    <text x="33" y="40" font-size="6.4" fill="#2B2927" font-weight="700" style="letter-spacing:0;">농심</text>
+                    <!-- 左側紅塊＋黑色「辛」字 -->
+                    <path d="M15 44 L60 44 L66 78 L34 78 L26 84 L24 72 L15 74 Z" fill="#C92222"/>
+                    <text x="38" y="71" font-size="23" fill="#181615" stroke="#FFFFFF" stroke-width="1.4" font-family="Noto Serif TC, serif" text-anchor="middle" font-weight="700" style="letter-spacing:0;">辛</text>
+                    <!-- 右上 툼바 Toomba 떡볶이면 -->
+                    <text x="103" y="55" font-size="8.2" fill="#B81D4E" stroke="#FFFFFF" stroke-width="0.9" text-anchor="middle" font-weight="700" style="letter-spacing:0;">툼바 <tspan font-size="6.2">Toomba</tspan></text>
+                    <text x="105" y="72" font-size="13" textLength="66" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF" stroke="#2B2927" stroke-width="1.3" text-anchor="middle" font-weight="700" style="letter-spacing:0;">떡볶이면</text>
+                    <!-- 下方白盤奶油辣寬麵 -->
+                    <ellipse cx="82" cy="100" rx="52" ry="20" fill="#FFFFFF" stroke="#D5CEC2" stroke-width="1.1"/>
+                    <ellipse cx="82" cy="99" rx="45" ry="15.5" fill="#D9532F"/>
+                    <!-- 寬扁麵條紋理 -->
+                    <path d="M46 98 Q58 88 70 98 T94 98 T118 98 M52 105 Q64 95 76 105 T100 105 T114 103" fill="none" stroke="#F49D52" stroke-width="4.2" stroke-linecap="round"/>
+                    <!-- 起司絲與巴西里點綴 -->
+                    <ellipse cx="82" cy="95" rx="14" ry="5.5" fill="#FAF6EE" opacity="0.9"/>
+                    <circle cx="78" cy="94" r="1.4" fill="#2E7D32"/><circle cx="85" cy="96" r="1.4" fill="#2E7D32"/><circle cx="82" cy="92.5" r="1.2" fill="#2E7D32"/>
+                    <rect x="114" y="112" width="26" height="8" rx="1.5" fill="#A6341E" stroke="#F5E6C8" stroke-width="0.8"/>
+                    <text x="127" y="118" font-size="4.6" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">실온보관</text>
+                </svg>`,
+                antiphlaminecool: `<svg viewBox="0 0 160 150">
+                    <defs>
+                        <linearGradient id="coolBoxGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="72%" stop-color="#F2F9FD"/>
+                            <stop offset="100%" stop-color="#CBE7F7"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="82" cy="139" rx="52" ry="5.5" fill="#5C544C" opacity="0.13"/>
+                    <!-- 左側冰藍白外盒 -->
+                    <rect x="22" y="16" width="54" height="114" rx="3.5" fill="url(#coolBoxGrad)" stroke="#383431" stroke-width="1.5"/>
+                    <path d="M22 20 L38 20 L76 46 L76 52 L22 26 Z" fill="#1DA1DC"/>
+                    <circle cx="49" cy="33" r="8" fill="#FFFFFF" stroke="#2B2927" stroke-width="1"/>
+                    <circle cx="49" cy="33" r="5" fill="none" stroke="#1DA1DC" stroke-width="0.9"/>
+                    <text x="72" y="25" font-size="4.4" fill="#2B2927" text-anchor="end" font-weight="700" style="letter-spacing:0;">유한양행</text>
+                    <text x="49" y="51" font-size="7.4" textLength="42" lengthAdjust="spacingAndGlyphs" fill="#1F2937" text-anchor="middle" font-weight="700" style="letter-spacing:0;">안티푸라민</text>
+                    <text x="44" y="69" font-size="17" fill="#0B5394" text-anchor="middle" font-weight="700" style="letter-spacing:0;">쿨</text>
+                    <text x="58" y="68" font-size="7.2" fill="#0B5394" font-weight="700" style="letter-spacing:0;">겔</text>
+                    <circle cx="63" cy="58" r="6" fill="#29B6F6"/>
+                    <text x="63" y="60" font-size="3.4" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">COOL</text>
+                    <!-- 孫興慜人物剪影＋7號白衣 -->
+                    <circle cx="56" cy="84" r="6.2" fill="#FAD7B8" stroke="#383431" stroke-width="1"/>
+                    <path d="M50 81 Q56 76 62 81" fill="#2B2927"/>
+                    <path d="M44 129 L47 92 Q56 90 65 92 L70 129 Z" fill="#FFFFFF" stroke="#383431" stroke-width="1"/>
+                    <text x="61" y="112" font-size="8" fill="#1F2937" font-weight="700" style="letter-spacing:0;">7</text>
+                    <!-- 左下滾珠圖示與80g -->
+                    <circle cx="34" cy="112" r="7.5" fill="#1F2937"/>
+                    <circle cx="34" cy="112" r="5" fill="#E3F2FD"/>
+                    <text x="26" y="126" font-size="4.8" fill="#2B2927" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">80g</text>
+                    <!-- 右側倒立軟管＋三顆金屬滾珠頭 -->
+                    <g transform="translate(88, 22)">
+                        <path d="M2 0 L48 0 L42 84 L8 84 Z" fill="#FFFFFF" stroke="#383431" stroke-width="1.5"/>
+                        <path d="M7 66 Q25 58 43 66 L42 84 L8 84 Z" fill="#D5EEFA"/>
+                        <circle cx="25" cy="20" r="7" fill="#FFFFFF" stroke="#383431" stroke-width="0.9"/>
+                        <text x="25" y="36" font-size="6.4" textLength="36" lengthAdjust="spacingAndGlyphs" fill="#1F2937" text-anchor="middle" font-weight="700" style="letter-spacing:0;">안티푸라민</text>
+                        <text x="21" y="53" font-size="14.5" fill="#0B5394" text-anchor="middle" font-weight="700" style="letter-spacing:0;">쿨</text>
+                        <text x="32" y="52" font-size="6.4" fill="#0B5394" font-weight="700" style="letter-spacing:0;">겔</text>
+                        <circle cx="37" cy="43" r="5" fill="#29B6F6"/>
+                        <text x="37" y="44.5" font-size="2.8" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">COOL</text>
+                        <!-- 底部螺紋蓋與三顆銀色按摩滾珠 -->
+                        <rect x="11" y="84" width="28" height="14" rx="4" fill="#F2F4F7" stroke="#383431" stroke-width="1.4"/>
+                        <ellipse cx="25" cy="99" rx="13" ry="5" fill="#DCE3E8" stroke="#383431" stroke-width="1.2"/>
+                        <circle cx="19" cy="100" r="3.4" fill="#B0BEC5" stroke="#383431" stroke-width="1"/>
+                        <circle cx="31" cy="100" r="3.4" fill="#B0BEC5" stroke="#383431" stroke-width="1"/>
+                        <circle cx="25" cy="104" r="3.4" fill="#CFD8DC" stroke="#383431" stroke-width="1"/>
+                    </g>
+                </svg>`,
+                qrsessed: `<svg viewBox="0 0 160 150">
+                    <defs>
+                        <radialGradient id="qrLensRing" cx="50%" cy="50%" r="50%">
+                            <stop offset="46%" stop-color="#FFFFFF" stop-opacity="0.1"/>
+                            <stop offset="68%" stop-color="#90A4AE" stop-opacity="0.65"/>
+                            <stop offset="86%" stop-color="#37474F" stop-opacity="0.92"/>
+                            <stop offset="100%" stop-color="#263238" stop-opacity="0.95"/>
+                        </radialGradient>
+                        <radialGradient id="qrBigLens" cx="50%" cy="50%" r="50%">
+                            <stop offset="38%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+                            <stop offset="62%" stop-color="#B0BEC5" stop-opacity="0.72"/>
+                            <stop offset="82%" stop-color="#455A64" stop-opacity="0.92"/>
+                            <stop offset="94%" stop-color="#263238" stop-opacity="0.95"/>
+                            <stop offset="100%" stop-color="#E1F5FE" stop-opacity="0.95"/>
+                        </radialGradient>
+                    </defs>
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.55"/>
+                    <ellipse cx="80" cy="139" rx="50" ry="5.5" fill="#5C544C" opacity="0.13"/>
+                    <!-- 白色隱眼外盒（Spotlight Runway Gray） -->
+                    <g transform="translate(22, 18) rotate(-5 46 58)">
+                        <rect x="0" y="0" width="76" height="112" rx="4" fill="#FFFFFF" stroke="#383431" stroke-width="1.5"/>
+                        <!-- 盒面細線方框與立體鏡片 -->
+                        <rect x="10" y="12" width="56" height="52" fill="#FAFBFD" stroke="#383431" stroke-width="0.9"/>
+                        <ellipse cx="38" cy="46" rx="16" ry="5.5" fill="#CFD8DC" opacity="0.45"/>
+                        <circle cx="38" cy="37" r="16.5" fill="url(#qrLensRing)" stroke="#455A64" stroke-width="0.8"/>
+                        <circle cx="38" cy="37" r="7.5" fill="#FAFBFD"/>
+                        <path d="M27 29 Q32 24 38 25" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+                        <!-- 品名與規格 -->
+                        <text x="10" y="75" font-size="5.6" fill="#455A64" font-weight="600" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">Spotlight</text>
+                        <text x="10" y="84" font-size="8.2" textLength="56" lengthAdjust="spacingAndGlyphs" fill="#181615" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">Runway Gray</text>
+                        <text x="10" y="95" font-size="3.6" fill="#5C544C" font-weight="600" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">1DAY · DIA:14.2mm</text>
+                        <text x="10" y="101" font-size="3.6" fill="#5C544C" font-weight="600" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">G.DIA:13.3mm · BC:8.6</text>
+                        <!-- 右下藍色草寫品牌字樣 -->
+                        <text x="69" y="106" font-size="8.5" fill="#38BDF8" text-anchor="end" font-style="italic" font-family="Georgia,serif" font-weight="700" style="letter-spacing:0;">Qrsessed</text>
+                    </g>
+                    <!-- 右側鏡片花紋放大特寫＋星芒高光 -->
+                    <g transform="translate(115, 76)">
+                        <circle cx="0" cy="0" r="24" fill="#54C6F5" stroke="#FFFFFF" stroke-width="2"/>
+                        <circle cx="0" cy="0" r="19" fill="url(#qrBigLens)" stroke="#FFFFFF" stroke-width="1.2"/>
+                        <circle cx="0" cy="0" r="7.5" fill="#FFFFFF" opacity="0.95"/>
+                        <!-- 高光星芒 -->
+                        <path d="M-9 -12 L-7.5 -8.5 L-4 -7 L-7.5 -5.5 L-9 -2 L-10.5 -5.5 L-14 -7 L-10.5 -8.5 Z" fill="#FFFFFF"/>
+                        <path d="M16 -22 L17 -19 L20 -18 L17 -17 L16 -14 L15 -17 L12 -18 L15 -19 Z" fill="#263238"/>
+                    </g>
+                </svg>`,
+                daisospoon: `<svg viewBox="0 0 160 150">
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="139" rx="44" ry="5.5" fill="#5C544C" opacity="0.12"/>
+                    <!-- 吊卡背板（微斜構圖） -->
+                    <g transform="translate(80, 74) rotate(-14)">
+                        <rect x="-26" y="-62" width="52" height="124" rx="5" fill="#FAF8F4" stroke="#383431" stroke-width="1.5"/>
+                        <circle cx="-12" cy="-50" r="3.2" fill="#E5DFC9" stroke="#383431" stroke-width="1"/>
+                        <text x="-19" y="-54" font-size="5" fill="#2B2927" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">₩1,000</text>
+                        <rect x="6" y="-56" width="13" height="13" rx="1.5" fill="#FDE047" stroke="#383431" stroke-width="0.8"/>
+                        <text x="12.5" y="-47.5" font-size="4.4" fill="#1F1D1B" text-anchor="middle" font-weight="700" style="letter-spacing:0;">계산</text>
+                        <text x="10" y="-20" font-size="5.6" fill="#2B2927" text-anchor="middle" font-weight="700" transform="rotate(90, 10, -20)" style="letter-spacing:0.6;">알뜰 스푼</text>
+                        <circle cx="12" cy="2" r="9.5" fill="#5B7065"/>
+                        <text x="12" y="1" font-size="4.2" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">실리콘</text>
+                        <text x="12" y="6.2" font-size="2.8" fill="#E2ECE8" text-anchor="middle" style="letter-spacing:0;">부드러운 소재</text>
+                        <!-- 白色矽膠湯匙本體 -->
+                        <rect x="-11" y="-44" width="11" height="58" rx="4.5" fill="#FFFFFF" stroke="#383431" stroke-width="1.4"/>
+                        <path d="M-11 12 L0 12 L4 34 Q5 54 -5.5 55 Q-16 54 -15 34 Z" fill="#FFFFFF" stroke="#383431" stroke-width="1.4"/>
+                        <path d="M-10 34 Q-5.5 48 -1 34" fill="none" stroke="#E0DDD6" stroke-width="1.3" stroke-linecap="round"/>
+                    </g>
+                </svg>`,
+                metagreen: `<svg viewBox="0 0 160 150">
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="82" cy="139" rx="52" ry="5.5" fill="#5C544C" opacity="0.13"/>
+                    <!-- 右後綠色外盒 -->
+                    <rect x="68" y="16" width="60" height="114" rx="3.5" fill="#0B7D3E" stroke="#383431" stroke-width="1.5"/>
+                    <rect x="68" y="22" width="60" height="22" fill="#DDF02B" stroke="#383431" stroke-width="1"/>
+                    <text x="98" y="32" font-size="6.4" textLength="52" lengthAdjust="spacingAndGlyphs" fill="#183A24" text-anchor="middle" font-weight="700" style="letter-spacing:0;">식후 집중공략</text>
+                    <text x="98" y="40.5" font-size="4.6" textLength="50" lengthAdjust="spacingAndGlyphs" fill="#183A24" text-anchor="middle" font-weight="700" style="letter-spacing:0;">체지방&amp;혈당 더블 CUT</text>
+                    <text x="98" y="54" font-size="4.4" fill="#D5F5E3" text-anchor="middle" font-weight="700" style="letter-spacing:0.4; font-family:Arial,Helvetica,sans-serif;">VITALBEAUTIE</text>
+                    <text x="98" y="66" font-size="7.4" textLength="50" lengthAdjust="spacingAndGlyphs" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">메타그린 슬림업</text>
+                    <circle cx="116" cy="84" r="7.5" fill="#DDF02B" stroke="#0B7D3E" stroke-width="0.9"/>
+                    <text x="116" y="86" font-size="3.6" fill="#183A24" text-anchor="middle" font-weight="700" style="letter-spacing:0;">1일1정</text>
+                    <circle cx="102" cy="108" r="14" fill="#63B85A" opacity="0.55"/>
+                    <!-- 左前白色掀蓋綠色方瓶 -->
+                    <rect x="26" y="44" width="54" height="20" rx="4" fill="#FFFFFF" stroke="#383431" stroke-width="1.5"/>
+                    <text x="53" y="56.5" font-size="5" fill="#B0B5B8" text-anchor="middle" font-weight="700" style="letter-spacing:0.3; font-family:Arial,Helvetica,sans-serif;">VITALBEAUTIE</text>
+                    <rect x="25" y="64" width="56" height="68" rx="4.5" fill="#0B8240" stroke="#383431" stroke-width="1.5"/>
+                    <rect x="25" y="124" width="56" height="8" rx="3" fill="#FFFFFF" stroke="#383431" stroke-width="1.2"/>
+                    <circle cx="53" cy="95" r="21" fill="#169B50" stroke="#A7E8C2" stroke-width="0.9"/>
+                    <text x="53" y="84" font-size="3.8" fill="#E8F8EE" text-anchor="middle" font-weight="700" style="letter-spacing:0.3; font-family:Arial,Helvetica,sans-serif;">VITALBEAUTIE</text>
+                    <text x="53" y="96" font-size="8.2" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">메타그린</text>
+                    <text x="53" y="106" font-size="8.2" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0;">슬림업</text>
+                    <text x="53" y="114.5" font-size="3.2" fill="#C8F0D8" text-anchor="middle" font-weight="600" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">30 DAYS SUPPLY</text>
+                </svg>`,
+                abibhand: `<svg viewBox="0 0 160 150">
+                    <defs>
+                        <radialGradient id="abibOrbGrad" cx="38%" cy="32%" r="68%">
+                            <stop offset="0%" stop-color="#E7D3B8"/>
+                            <stop offset="65%" stop-color="#CEB391"/>
+                            <stop offset="100%" stop-color="#A88B67"/>
+                        </radialGradient>
+                    </defs>
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="138" rx="54" ry="5.5" fill="#5C544C" opacity="0.14"/>
+                    <!-- 左側再生紙斑點方形外盒 -->
+                    <rect x="16" y="34" width="70" height="86" rx="3" fill="#DFCBB3" stroke="#383431" stroke-width="1.5"/>
+                    <g fill="#8C735B" opacity="0.45">
+                        <circle cx="24" cy="44" r="1"/><circle cx="38" cy="40" r="0.8"/><circle cx="72" cy="46" r="1.1"/><circle cx="28" cy="96" r="0.9"/><circle cx="76" cy="106" r="1"/><circle cx="60" cy="42" r="0.7"/>
+                    </g>
+                    <text x="51" y="69" font-size="11.5" fill="#2B2623" text-anchor="middle" font-weight="700" style="letter-spacing:0.6; font-family:Arial,Helvetica,sans-serif;">Abib</text>
+                    <text x="51" y="80" font-size="5.4" fill="#383431" text-anchor="middle" font-weight="600" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">Hand crème type N</text>
+                    <text x="51" y="109" font-size="4.4" fill="#4A4542" text-anchor="middle" font-weight="600" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">1.69 fl. oz. 50 mL</text>
+                    <!-- 右側圓潤鵝卵石球形護手霜 -->
+                    <circle cx="114" cy="84" r="32" fill="url(#abibOrbGrad)" stroke="#383431" stroke-width="1.5"/>
+                    <path d="M82.5 89 Q114 96 145.5 89" fill="none" stroke="#5C4A38" stroke-width="1.2"/>
+                    <g fill="#7D644B" opacity="0.45">
+                        <circle cx="102" cy="62" r="0.9"/><circle cx="128" cy="68" r="1"/><circle cx="96" cy="102" r="0.8"/><circle cx="126" cy="105" r="0.9"/>
+                    </g>
+                    <text x="114" y="77" font-size="8.5" fill="#2B2623" text-anchor="middle" font-weight="700" style="letter-spacing:0.5; font-family:Arial,Helvetica,sans-serif;">Abib</text>
+                    <text x="114" y="85.5" font-size="4.2" fill="#383431" text-anchor="middle" font-weight="600" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">Hand crème type N</text>
+                </svg>`,
+                roundlabsun: `<svg viewBox="0 0 160 150">
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.55"/>
+                    <ellipse cx="80" cy="139" rx="36" ry="5.5" fill="#5C544C" opacity="0.13"/>
+                    <!-- 背後淡藍1位光環 -->
+                    <circle cx="80" cy="68" r="44" fill="#CDE8FA" opacity="0.65"/>
+                    <!-- 白色軟管本體 -->
+                    <path d="M52 14 L108 14 L101 114 L59 114 Z" fill="#FFFFFF" stroke="#383431" stroke-width="1.5"/>
+                    <line x1="52" y1="19" x2="108" y2="19" stroke="#DCE3E8" stroke-width="1.2"/>
+                    <!-- 白樺樹樹幹插畫 -->
+                    <rect x="86" y="20" width="4.5" height="36" fill="#F4F6F8" stroke="#90A4AE" stroke-width="0.7"/>
+                    <rect x="93" y="20" width="4" height="36" fill="#F4F6F8" stroke="#90A4AE" stroke-width="0.7"/>
+                    <line x1="86" y1="28" x2="89.5" y2="28" stroke="#383431" stroke-width="0.9"/>
+                    <line x1="93" y1="35" x2="96.5" y2="35" stroke="#383431" stroke-width="0.9"/>
+                    <line x1="87" y1="44" x2="90" y2="44" stroke="#383431" stroke-width="0.9"/>
+                    <!-- 藍色水窪與小女孩 -->
+                    <ellipse cx="77" cy="56" rx="20" ry="6.5" fill="#1C63A8"/>
+                    <circle cx="77" cy="43" r="4.2" fill="#FCE0C8" stroke="#383431" stroke-width="0.8"/>
+                    <path d="M74 40 Q79 37 82 44 L80 46 Q77 42 74 43 Z" fill="#2B2927"/>
+                    <path d="M74 47 L81 47 L83 54 L72 54 Z" fill="#FFFFFF" stroke="#90A4AE" stroke-width="0.7"/>
+                    <!-- 品名與防曬係數 -->
+                    <text x="80" y="75" font-size="8" fill="#2B2927" text-anchor="middle" font-weight="700" style="letter-spacing:0;">자작나무</text>
+                    <text x="80" y="84.5" font-size="7.4" fill="#2B2927" text-anchor="middle" font-weight="700" style="letter-spacing:0;">수분선크림</text>
+                    <text x="80" y="92" font-size="3.6" fill="#2C7BB6" text-anchor="middle" font-weight="700" style="letter-spacing:0;">#수부지선크림</text>
+                    <text x="80" y="100" font-size="4.4" fill="#383431" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">SPF 50+ PA++++</text>
+                    <text x="80" y="106" font-size="4" fill="#6E655F" text-anchor="middle" font-weight="600" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">50ml</text>
+                    <!-- 底部深藍飾條＋白色圓蓋 -->
+                    <path d="M59.5 108 L100.5 108 L100 115 L60 115 Z" fill="#1A5A9A" stroke="#383431" stroke-width="1"/>
+                    <rect x="65" y="115" width="30" height="19" rx="2" fill="#F5F7F8" stroke="#383431" stroke-width="1.4"/>
+                    <line x1="71" y1="115" x2="71" y2="134" stroke="#CFD8DC" stroke-width="0.9"/>
+                    <line x1="80" y1="115" x2="80" y2="134" stroke="#CFD8DC" stroke-width="0.9"/>
+                    <line x1="89" y1="115" x2="89" y2="134" stroke="#CFD8DC" stroke-width="0.9"/>
+                </svg>`,
+                jsmcushion: `<svg viewBox="0 0 160 150">
+                    <defs>
+                        <linearGradient id="jsmLidGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#F6ECD6"/>
+                            <stop offset="55%" stop-color="#E5D1A8"/>
+                            <stop offset="100%" stop-color="#CCA972"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="138" rx="52" ry="5.5" fill="#5C544C" opacity="0.14"/>
+                    <!-- 氣墊黑色底座側身 -->
+                    <circle cx="84" cy="76" r="46" fill="#1E1D1C" stroke="#121110" stroke-width="1.5"/>
+                    <!-- 香檳金霧面頂蓋 -->
+                    <circle cx="76" cy="72" r="45" fill="url(#jsmLidGrad)" stroke="#383431" stroke-width="1.5"/>
+                    <circle cx="76" cy="72" r="41" fill="none" stroke="#FFFFFF" stroke-width="0.8" opacity="0.55"/>
+                    <!-- 頂部微流動奶霜裝飾 -->
+                    <path d="M40 46 Q56 26 84 28 Q72 42 66 56 Q62 66 56 58 Q50 48 40 58 Z" fill="#FAF2E1" opacity="0.92"/>
+                    <!-- JUNG SAEM MOOL 標誌 -->
+                    <text x="76" y="76" font-size="7.4" textLength="66" lengthAdjust="spacingAndGlyphs" fill="#2B2623" text-anchor="middle" font-weight="700" style="letter-spacing:0.3; font-family:Arial,Helvetica,sans-serif;">JUNG SAEM MOOL</text>
+                    <line x1="58" y1="68" x2="61" y2="65" stroke="#E0667B" stroke-width="1.3" stroke-linecap="round"/>
+                    <!-- 右下小黑色氣墊粉撲 -->
+                    <ellipse cx="122" cy="112" rx="18" ry="12" fill="#2A2827" stroke="#383431" stroke-width="1.3"/>
+                    <path d="M107 109 Q122 104 137 109" fill="none" stroke="#5C544C" stroke-width="2.2"/>
+                </svg>`,
+                rejuall: `<svg viewBox="0 0 160 150">
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="139" rx="50" ry="5.5" fill="#5C544C" opacity="0.14"/>
+                    <!-- 左側米白極簡紙盒 -->
+                    <rect x="26" y="16" width="44" height="114" rx="2.5" fill="#F7F3EC" stroke="#383431" stroke-width="1.5"/>
+                    <rect x="37" y="24" width="22" height="10" rx="2" fill="#3B2B23"/>
+                    <text x="48" y="31.5" font-size="6.4" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">PD3</text>
+                    <line x1="26" y1="39" x2="70" y2="39" stroke="#D5CCC0" stroke-width="0.9"/>
+                    <text x="53" y="72" font-size="6.2" fill="#2B2623" text-anchor="middle" font-weight="700" transform="rotate(90, 53, 72)" style="letter-spacing:0;">Advanced PDRN</text>
+                    <text x="43" y="72" font-size="5.6" fill="#4A4542" text-anchor="middle" font-weight="600" transform="rotate(90, 43, 72)" style="letter-spacing:0;">Rejuvenating Cream</text>
+                    <text x="48" y="114" font-size="7.2" fill="#2B2623" font-family="Noto Serif TC, serif" text-anchor="middle" font-weight="700" style="letter-spacing:0;">Dr.Reju-All</text>
+                    <text x="48" y="123" font-size="4" fill="#6E655F" text-anchor="middle" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">20 ml</text>
+                    <!-- 右側米白軟管＋深咖啡蓋 -->
+                    <path d="M84 22 L124 22 L117 108 L91 108 Z" fill="#F5F0E6" stroke="#383431" stroke-width="1.5"/>
+                    <line x1="84" y1="28" x2="124" y2="28" stroke="#DDD5C7" stroke-width="1.2"/>
+                    <text x="104" y="39" font-size="6.4" fill="#3B2B23" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">PD3</text>
+                    <line x1="88" y1="44" x2="120" y2="44" stroke="#8C827A" stroke-width="0.8"/>
+                    <line x1="104" y1="44" x2="104" y2="82" stroke="#8C827A" stroke-width="0.8"/>
+                    <text x="112" y="64" font-size="6.2" fill="#2B2623" font-family="Noto Serif TC, serif" text-anchor="middle" font-weight="700" transform="rotate(90, 112, 64)" style="letter-spacing:0;">Dr.Reju-All</text>
+                    <text x="97" y="64" font-size="4.4" fill="#4A4542" text-anchor="middle" font-weight="600" transform="rotate(90, 97, 64)" style="letter-spacing:0;">PDRN Cream</text>
+                    <line x1="89" y1="82" x2="119" y2="82" stroke="#8C827A" stroke-width="0.8"/>
+                    <text x="104" y="96" font-size="3.8" fill="#5C544C" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">PDRN 1,200 ppm</text>
+                    <rect x="94" y="108" width="20" height="22" rx="2.5" fill="#462C22" stroke="#2B1B15" stroke-width="1.4"/>
+                </svg>`,
+                holikaeye: `<svg viewBox="0 0 160 150">
+                    <defs>
+                        <linearGradient id="holikaHGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#A5D8FF"/>
+                            <stop offset="50%" stop-color="#F8F9FA"/>
+                            <stop offset="100%" stop-color="#D0BFFF"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="138" rx="54" ry="5.5" fill="#5C544C" opacity="0.12"/>
+                    <!-- 右後：SOFTIE 柔霧奶杏色 -->
+                    <g transform="translate(74, 24) rotate(6)">
+                        <rect x="0" y="0" width="66" height="72" rx="4" fill="#FFFFFF" fill-opacity="0.85" stroke="#B0BEC5" stroke-width="1.4"/>
+                        <rect x="0" y="0" width="66" height="9" rx="2" fill="#ECEFF1" stroke="#B0BEC5" stroke-width="1"/>
+                        <rect x="10" y="13" width="46" height="49" rx="3" fill="#F4D3C8" stroke="#E2B9AC" stroke-width="1"/>
+                        <path d="M27 29 V46 M39 29 V46 M27 37 L39 40" stroke="url(#holikaHGrad)" stroke-width="4" stroke-linecap="square" fill="none"/>
+                        <text x="33" y="69" font-size="4.4" fill="#7D736A" text-anchor="middle" font-weight="700" style="letter-spacing:0.3; font-family:Arial,Helvetica,sans-serif;">SOFTIE</text>
+                    </g>
+                    <!-- 左前：PINKID 嫩粉提亮色 -->
+                    <g transform="translate(22, 42) rotate(-5)">
+                        <rect x="0" y="0" width="76" height="82" rx="4.5" fill="#FFFFFF" fill-opacity="0.92" stroke="#90A4AE" stroke-width="1.5"/>
+                        <rect x="0" y="0" width="76" height="10" rx="2" fill="#E8ECEF" stroke="#90A4AE" stroke-width="1"/>
+                        <rect x="11" y="15" width="54" height="56" rx="3.5" fill="#F7B3C0" stroke="#E892A3" stroke-width="1.1"/>
+                        <path d="M31 33 V53 M45 33 V53 M31 42 L45 46" stroke="url(#holikaHGrad)" stroke-width="4.6" stroke-linecap="square" fill="none"/>
+                        <text x="38" y="78" font-size="4.8" fill="#5C544C" text-anchor="middle" font-weight="700" style="letter-spacing:0.4; font-family:Arial,Helvetica,sans-serif;">PINKID</text>
+                    </g>
+                </svg>`,
+                olensofresh: `<svg viewBox="0 0 160 150">
+                    <defs>
+                        <linearGradient id="ofreshDropGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#4CC9F0"/>
+                            <stop offset="50%" stop-color="#1E96C8"/>
+                            <stop offset="100%" stop-color="#0D6E9E"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="80" cy="76" r="54" fill="#FFFFFF" opacity="0.55" stroke="#BAE6FD" stroke-width="1.5"/>
+                    <ellipse cx="80" cy="138" rx="44" ry="5.5" fill="#0D6E9E" opacity="0.14"/>
+                    <!-- 白色圓頂蓋 -->
+                    <path d="M70 28 Q70 15 80 15 Q90 15 90 28 L91 36 L69 36 Z" fill="#FFFFFF" stroke="#383431" stroke-width="1.4"/>
+                    <!-- 水滴形透明藍瓶身 -->
+                    <path d="M69 36 L91 36 L108 106 Q111 128 80 128 Q49 128 52 106 Z" fill="url(#ofreshDropGrad)" stroke="#383431" stroke-width="1.5"/>
+                    <!-- 瓶身內部水波高光 -->
+                    <path d="M58 58 Q80 54 102 58" fill="none" stroke="#E0F7FA" stroke-width="1.2" opacity="0.7"/>
+                    <path d="M58 104 Q56 80 68 46" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.38"/>
+                    <!-- O·Fresh 標誌與文字 -->
+                    <circle cx="67" cy="77" r="4.2" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+                    <circle cx="67" cy="77" r="1.4" fill="#FFFFFF"/>
+                    <text x="73" y="80" font-size="7.6" fill="#FFFFFF" font-family="Noto Serif TC, serif" font-weight="700" style="letter-spacing:0;">·Fresh</text>
+                    <text x="80" y="92" font-size="3.8" textLength="38" lengthAdjust="spacingAndGlyphs" fill="#E0F7FA" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">CONTACT LENS</text>
+                    <text x="80" y="98" font-size="3.6" textLength="42" lengthAdjust="spacingAndGlyphs" fill="#E0F7FA" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">MOIST CUSHION DROP</text>
+                    <text x="80" y="118" font-size="4.6" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">30ml · OLENS</text>
                 </svg>`
             };
             return illustrations[id] || illustrations.celimax;
@@ -6567,7 +7681,31 @@
             { id: 'daecheongim', store: '超市', badge: '韓國超市', bg: '#F3EFE6', name: '大川海苔 罐裝頭水海苔', krName: '대천김 곱창김 캔 (30g)', tags: ['極品頭水紫菜', '防潮圓筒鐵罐', '酥脆鹹香'], desc: '選用韓國珍貴「頭水紫菜（곱창김）」烘烤，口感比一般海苔更厚實脆口、麻油香氣十足，鐵罐裝放行李不怕壓碎！', stamped: false },
             { id: 'delightbagel', store: 'Olive young', badge: 'Olive Young', bg: '#F5EFE6', name: 'Delight Project 貝果脆片', krName: '딜라이트 프로젝트 베이글칩 (Bagel Chips)', tags: ['Olive Young必買', '低卡烘焙', '大蒜奶油/玉米濃湯'], desc: 'Olive Young 霸榜第一名伴手禮零食！將熟成的貝果切薄片烘烤至極致酥脆，必買大蒜奶油、玉米濃湯、蜂蜜奶油與巧克肉桂口味。', stamped: false },
             { id: 'daisomold', store: '大創', badge: '韓國大創', bg: '#E5F2F8', name: '大創 變色泡沫黴菌清潔噴霧', krName: '다이소 컬러로 확인하는 폼타입 크리너 (550ml)', tags: ['藍泡變白泡', '550ml大容量', '浴室除霉去垢'], desc: '專為浴室、磁磚縫隙、窗台設計！噴出藍色泡沫待轉為白色後沖洗擦拭即可強力去除頑固黴菌與水垢。', stamped: false },
-            { id: 'daisobattery', store: '大創', badge: '韓國大創', bg: '#E8EFF7', name: '大創 NEOCELL 長效鹼性電池', krName: '다이소 네오셀 알카라인 건전지 (16개입)', tags: ['16入₩3,000', '超持久耐用', '網友激推CP值'], desc: '網友激推能用超久的韓國大創神級消耗品！整盒 16 顆只要 ₩3,000（AAA/AA皆有），電力持久、高耗電產品也超耐撐。', stamped: false }
+            { id: 'daisobattery', store: '大創', badge: '韓國大創', bg: '#E8EFF7', name: '大創 NEOCELL 長效鹼性電池', krName: '다이소 네오셀 알카라인 건전지 (16개입)', tags: ['16入₩3,000', '超持久耐用', '網友激推CP值'], desc: '網友激推能用超久的韓國大創神級消耗品！整盒 16 顆只要 ₩3,000（AAA/AA皆有），電力持久、高耗電產品也超耐撐。', stamped: false },
+            { id: 'dongastain', store: '大創', badge: '韓國大創', bg: '#E6F4F1', name: 'Dong-A 隨身去漬筆', krName: '동아 싹스틱 얼룩제거제 (₩1,500)', tags: ['固體去漬筆', '₩1,500好物', '隨身救急'], desc: '韓國大創必買 ₩1,500 固體型去漬筆！吃烤肉、咖啡、醬料沾到衣服即時塗抹救急，柑橘清香方便隨身攜帶。', stamped: false },
+            { id: 'daisobrush', store: '大創', badge: '韓國大創', bg: '#EFECE8', name: '大創 刷具清潔盒', krName: '다이소 메이크업 브러쉬 드라이 클리너', tags: ['免水洗乾清潔', '眼影快速換色', '雙面粗孔海綿'], desc: '免水洗乾式刷具清潔海綿盒！上眼影、腮紅換色時在粗目黑海綿上輕刷幾下即可快速帶走餘粉，兩面皆可用。', stamped: false },
+            { id: 'cjtrufflesalt', store: '超市', badge: '韓國超市', bg: '#F4EFE6', name: 'CJ 松露風味鹽', krName: '백설 찍어먹는 트러플 솔트 (50g)', tags: ['安地斯湖鹽', '黑松露香氣', '烤肉牛排百搭'], desc: 'CJ 白雪牌人氣松露安地斯湖鹽！細緻天然湖鹽融合濃郁黑松露香氣，沾烤五花肉、牛排、薯條或炒蛋瞬間升級。', stamped: false },
+            { id: 'teazenwatermelon', store: '超市', badge: '韓國超市', bg: '#FCEEEF', name: 'TEAZEN 零糖冰茶 西瓜烏龍', krName: '티젠 아이스티 제로슈거 수박우롱티', tags: ['零糖低卡', '冷水即溶', '西瓜烏龍茶'], desc: '韓國 TEAZEN 零糖低卡即溶冰茶！每條僅 1.2 大卡，冷水即可快速溶解，清爽高敞西瓜果香融合回甘烏龍茶超解膩。', stamped: false },
+            { id: 'goodtodaygim', store: '超市', badge: '韓國超市', bg: '#FCEEEB', name: 'GOOD TODAY 韓式海苔脆片', krName: '롯데마트 오늘좋은 김부각 (오리지널/구운마늘&새우/청양마요)', tags: ['樂天超市必買', '海苔含量15%+', '蒜蝦/原味/青陽'], desc: '樂天超市自有品牌高 CP 值海苔脆片！海苔含量超過 15%，酥脆不油膩，推薦原味、烤蒜鮮蝦與青陽辣椒美乃滋三款口味。', stamped: false },
+            { id: 'ottogidak', store: '超市', badge: '韓國超市', bg: '#F4F2EE', name: '不倒翁 東大門一隻雞刀削麵', krName: '오뚜기 동대문식 닭한마리 닭칼국수 (4개입)', tags: ['東大門風味', '蒜香清甜雞湯', 'Q彈刀削麵'], desc: '神還原首爾東大門排隊名店風味！濃郁清甜的蒜香雞湯底搭配 Q 彈寬版刀削麵，冬天宵夜煮一碗超暖胃。', stamped: false },
+            { id: 'ottogisesameramen', store: '超市', badge: '韓國超市', bg: '#FBF0D9', name: '不倒翁 芝麻開門熱辣拉麵', krName: '오뚜기 열려라 참깨라면 (4개입)', tags: ['熱拉麵×芝麻', '附蛋花與辣油', '香辣濃郁'], desc: '不倒翁兩大經典「熱拉麵×芝麻拉麵」強強聯手！附蛋花塊與香辣芝麻油包，湯頭火辣過癮又帶有濃郁焙炒芝麻香。', stamped: false },
+            { id: 'ogranola', store: '超市', badge: '韓國超市', bg: '#EDF2FA', name: 'O! Granola Oat 燕麥脆片', krName: '마켓오 네이처 오!그래놀라 오트 (통넛츠/리얼초콜릿)', tags: ['50%烤燕麥', '堅果/黑巧克力', '優格牛奶絕配'], desc: 'Market O Nature 超人氣早餐燕麥脆片！高達 50% 酥脆烤燕麥搭配整顆堅果或濃郁黑巧克力，配牛奶或希臘優格超絕配。', stamped: false },
+            { id: 'daisoleggings', store: '大創', badge: '韓國大創', bg: '#EFEBE6', name: '大創 光腿神器（保暖絲襪）', krName: '다이소 융털 기모 착시 레깅스 유발 타입 (₩5,000 / 품번 1056958)', tags: ['300丹保暖', '透膚光腿感', '₩5,000缺貨王'], desc: '韓國大創官方 APP 超常缺貨的 ₩5,000 保暖神物！300 丹內層刷毛（융털 기모），穿上卻有透膚黑絲視覺效果，冬天穿短裙必備。', stamped: false },
+            { id: 'goodtodaytrufflefries', store: '超市', badge: '韓國超市', bg: '#F4EDE2', name: 'GOOD TODAY 松露薯條', krName: '롯데마트 오늘좋은 감자스틱 트러플 (100g)', tags: ['樂天超市限定', '馬鈴薯78%', '濃郁松露香'], desc: '樂天超市自有品牌限定！高達 78% 馬鈴薯含量，口感如現炸薯條般酥脆紮實，滿滿黑松露鹹香超涮嘴。', stamped: false },
+            { id: 'goodtodaytomatofries', store: '超市', badge: '韓國超市', bg: '#F9ECE9', name: 'GOOD TODAY 番茄薯條', krName: '롯데마트 오늘좋은 감자스틱 토마토 (95g / 5봉)', tags: ['樂天超市限定', '內含5小包', '酸甜番茄味'], desc: '樂天超市自有品牌限定！酸甜濃郁的番茄風味薯條，內含 5 小包獨立包裝方便分享，價格親民 CP 值超高。', stamped: false },
+            { id: 'goodtodaytrufflechips', store: '超市', badge: '韓國超市', bg: '#F3EFE6', name: 'GOOD TODAY 松露洋芋片', krName: '롯데마트 오늘좋은 감자칩 트러플맛 (110g)', tags: ['樂天超市限定', '圓筒裝防碎', '松露洋芋片'], desc: '樂天超市自有品牌限定！圓筒罐裝放行李不怕壓碎，酥脆鹹香洋芋片裹上淡雅黑松露香氣，追劇配飲料必備。', stamped: false },
+            { id: 'nongshimudon', store: '超市', badge: '韓國超市', bg: '#F3F0EA', name: '農心 生生烏龍麵', krName: '농심 생생우동 (253g / 실온보관)', tags: ['常溫保存', '柴魚高湯', 'Q彈熟烏龍'], desc: '韓國超人氣常溫熟烏龍麵！柴魚昆布湯頭鮮甜清爽（국물이 끝내줘요），搭配滑溜彈牙的粗烏龍麵條，宵夜快煮超方便。', stamped: false },
+            { id: 'nongshimtoomba', store: '超市', badge: '韓國超市', bg: '#FBF0E2', name: '農心 生生辛 Toomba 辣炒年糕麵', krName: '농심 생생 辛 툼바 떡볶이면 (252g)', tags: ['辛拉麵×Toomba', '微辣奶香寬麵', '常溫保存'], desc: '農心爆紅 Toomba 奶油辣味結合生生寬扁年糕麵！香濃起司白醬與辛拉麵微辣醬汁緊緊裹住 Q 彈寬麵，常溫即可帶回台灣。', stamped: false },
+            { id: 'antiphlaminecool', store: '藥局', badge: '韓國藥局', bg: '#E6F2FA', name: 'Antiphlamine 쿨겔 冰涼滾珠凝膠', krName: '유한양행 안티푸라민 쿨겔 (80g)', tags: ['三滾珠按摩', '冰涼凝膠質地', '肩頸痠痛'], desc: '柳韓洋行孫興慜代言冰涼版！軟管自帶 3 顆金屬按摩滾珠，清爽凝膠質地吸收快不黏膩，逛街鐵腿或肩頸痠痛隨時冰涼舒緩。', stamped: false },
+            { id: 'qrsessed', store: '其他', badge: '其他', bg: '#E6F4FC', name: 'Qrsessed 隱形眼鏡 (Runway Gray)', krName: 'Qrsessed Spotlight Runway Gray (1DAY)', tags: ['宋雨琦代言', '高光迷霧灰', 'DIA 14.2mm'], desc: '(G)I-DLE 宋雨琦代言款！日拋高光迷霧灰（DIA 14.2 / 著色直徑 13.3mm），自然提亮眼神光。先記著備查，有逛到隱眼店可順便問問。', stamped: false },
+            { id: 'daisospoon', store: '大創', badge: '韓國大創', bg: '#F3F1EC', name: '大創 矽膠湯匙', krName: '다이소 실리콘 알뜰 스푼 (₩1,000)', tags: ['₩1,000好物', '挖優格果醬', '刮罐底神器'], desc: '社群討論度高，常被拿來挖優格、果醬或罐底；大支前端偏軟、刮罐底時小支更好施力。', stamped: false },
+            { id: 'metagreen', store: 'Olive young', badge: 'Olive Young', bg: '#E4F2EA', name: 'VITALBEAUTIE Meta Green 纖活錠', krName: '바이탈뷰티 메타그린 슬림업 (30일)', tags: ['餐後纖活錠', '1日1錠', '體脂血糖管理'], desc: '愛茉莉太平洋旗下人氣餐後纖活錠！含綠茶兒茶素與巴拿巴葉萃取，1 日 1 錠幫助餐後體脂與血糖管理。', stamped: false },
+            { id: 'abibhand', store: 'Olive young', badge: 'Olive Young', bg: '#F3ECE2', name: 'Abib 護手霜 type N', krName: '아비브 핸드크림 타입 N (50ml)', tags: ['鵝卵石球形', '保濕不黏膩', '質感香調'], desc: '極簡鵝卵石球形設計超好認！柔潤保濕不黏膩，散發溫潤木質草本與微甜果香調，質感送禮自用都適合。', stamped: false },
+            { id: 'roundlabsun', store: 'Olive young', badge: 'Olive Young', bg: '#E6F2FA', name: 'ROUND LAB 白樺樹保濕防曬霜', krName: '라운드랩 자작나무 수분 선크림 (50ml)', tags: ['OY防曬冠軍', '水潤不泛白', 'SPF50+ PA++++'], desc: '連續多年 Olive Young 防曬部門冠軍！質地如保濕乳液般水潤輕盈、不泛白不搓泥，妝前使用超服貼。', stamped: false },
+            { id: 'jsmcushion', store: 'Olive young', badge: 'Olive Young', bg: '#F7F0E4', name: 'JUNG SAEM MOOL 鄭瑄茉氣墊', krName: '정샘물 에센셜 스킨 누더 쿠션', tags: ['連續6年大賞', '奶油微光肌', '服貼不暗沉'], desc: '連續 6 年 Olive Young 氣墊大賞人氣王！輕薄服貼的自然奶油微光妝感，遮瑕與保濕度兼具，不易暗沉。', stamped: false },
+            { id: 'rejuall', store: 'Olive young', badge: 'Olive Young', bg: '#F3EDE4', name: 'REJUALL PDRN 修護霜', krName: '닥터 리쥬올 어드밴스드 PDRN 리쥬브네이팅 크림 (20ml)', tags: ['PD3修護霜', 'PDRN 1,200ppm', '修護屏障'], desc: '韓國超火紅 PD3 高純度 PDRN 修護霜（1,200 ppm）！搭配膠原蛋白與玻尿酸，溫和修護乾燥泛紅與肌膚屏障。', stamped: false },
+            { id: 'holikaeye', store: 'Olive young', badge: 'Olive Young', bg: '#FCEEF2', name: 'Holika 單色眼影 (PINKID & SOFTIE)', krName: '홀리카홀리카 마이페이브 피스 아이섀도우 (핑키드 / 소프티)', tags: ['淚溝神器', 'PINKID冷粉', 'SOFTIE柔霧奶杏'], desc: '超人氣淚溝提亮神器！必收冷粉調 PINKID 與柔霧奶杏色 SOFTIE 兩款色號，粉質細緻自然膨潤淚溝與臥蠶。', stamped: false },
+            { id: 'olensofresh', store: '其他', badge: '其他', bg: '#E4F4FA', name: 'OLENS O·fresh 隱眼保濕液', krName: '오렌즈 오프레쉬 콘택트렌즈 보습액 (30ml)', tags: ['隱眼保濕滴液', '水滴瓶30ml', '舒緩乾澀'], desc: 'OLENS 專屬隱形眼鏡保濕舒緩滴液（30ml）！配戴隱眼感到乾澀時滴入形成水潤保護膜，水滴瓶身方便隨身攜帶。', stamped: false }
         ];
 
         const SHOPPING_STORAGE_KEY = 'busan_v2_shopping_clean_v13';
@@ -6691,7 +7829,7 @@
                             </div>
                             <div class="shop-panel-footer">
                                 <span class="shop-hold-tip">長按蓋章</span>
-                                <button type="button" class="shop-more-link">查看韓文 →</button>
+                                <button type="button" class="shop-more-link">查看實拍 →</button>
                             </div>
                         </div>
                     </div>
@@ -6701,7 +7839,7 @@
                 if (moreBtn) {
                     moreBtn.addEventListener('click', (e) => {
                         e.stopPropagation();
-                        openFlashcard(`${item.krName} 어디 있어요?`, `請問「${item.name}」在哪裡？`);
+                        openShopPhotoModal(item);
                     });
                 }
 
