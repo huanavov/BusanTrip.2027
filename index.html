@@ -3640,7 +3640,7 @@
                                     <path d="M16 10a4 4 0 0 1-8 0"/>
                                 </svg>
                                 <span>購買清單</span>
-                                <span class="checkin-mode-count" id="shopCountBadge">0/45</span>
+                                <span class="checkin-mode-count" id="shopCountBadge">0/47</span>
                             </button>
                             <button type="button" class="checkin-mode-btn" id="modeBtnFood" onclick="switchCheckinMode('food')">
                                 <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
@@ -4589,16 +4589,21 @@
 
             const searchQuery = item.krName || item.name || '';
             if (googleLink) {
-                googleLink.href = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(searchQuery)}`;
+                googleLink.href = 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(searchQuery);
                 googleLink.classList.remove('secondary');
                 googleLink.textContent = 'Google 搜實拍圖 ↗';
             }
 
-            // 依序嘗試讀取 images/{id}.jpg、.png、.webp
+            // 依序嘗試讀取 images/{id} 常見副檔名（相容 GitHub 大小寫與 .jpeg）
             const candidates = [
                 `./images/${item.id}.jpg`,
+                `./images/${item.id}.JPG`,
+                `./images/${item.id}.jpeg`,
+                `./images/${item.id}.JPEG`,
                 `./images/${item.id}.png`,
-                `./images/${item.id}.webp`
+                `./images/${item.id}.PNG`,
+                `./images/${item.id}.webp`,
+                `./images/${item.id}.WEBP`
             ];
             let tryIdx = 0;
 
@@ -7654,6 +7659,97 @@
                     <text x="80" y="92" font-size="3.8" textLength="38" lengthAdjust="spacingAndGlyphs" fill="#E0F7FA" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">CONTACT LENS</text>
                     <text x="80" y="98" font-size="3.6" textLength="42" lengthAdjust="spacingAndGlyphs" fill="#E0F7FA" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">MOIST CUSHION DROP</text>
                     <text x="80" y="118" font-size="4.6" fill="#FFFFFF" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">30ml · OLENS</text>
+                </svg>`,
+                ladens: `<svg viewBox="0 0 160 150">
+                    <defs>
+                        <linearGradient id="ladensBoxGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="100%" stop-color="#EAF4FA"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.55"/>
+                    <ellipse cx="80" cy="139" rx="50" ry="5.5" fill="#5C544C" opacity="0.12"/>
+                    <!-- 右側極簡藍白外盒 -->
+                    <rect x="66" y="14" width="60" height="116" rx="5" fill="url(#ladensBoxGrad)" stroke="#383431" stroke-width="1.5"/>
+                    <rect x="66" y="14" width="60" height="22" rx="4" fill="#2A7BB8" stroke="#383431" stroke-width="1.2"/>
+                    <text x="96" y="24" font-size="7.6" fill="#FFFFFF" font-family="Noto Serif TC, serif" text-anchor="middle" font-weight="700" style="letter-spacing:0.4;">La dens</text>
+                    <text x="96" y="32" font-size="3.3" textLength="46" lengthAdjust="spacingAndGlyphs" fill="#DDF0FC" text-anchor="middle" font-weight="600" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">ORAL CARE SOLUTION</text>
+                    <text x="96" y="47" font-size="4.2" textLength="48" lengthAdjust="spacingAndGlyphs" fill="#2A7BB8" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">BETTER TONGUE</text>
+                    <text x="96" y="54" font-size="4.4" textLength="34" lengthAdjust="spacingAndGlyphs" fill="#1F2937" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">CLEANER</text>
+                    <text x="96" y="65" font-size="6.2" textLength="46" lengthAdjust="spacingAndGlyphs" fill="#2B2927" text-anchor="middle" font-weight="700" style="letter-spacing:0;">베럴 혀클리너</text>
+                    <!-- 盒面透明開窗示意 -->
+                    <rect x="78" y="72" width="36" height="42" rx="6" fill="#FFFFFF" stroke="#B8D4E8" stroke-width="1.1"/>
+                    <ellipse cx="96" cy="87" rx="10" ry="7.5" fill="#7EB8DF" stroke="#2A7BB8" stroke-width="1"/>
+                    <line x1="89" y1="85" x2="103" y2="85" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+                    <line x1="89" y1="88.5" x2="103" y2="88.5" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"/>
+                    <rect x="93" y="94.5" width="6" height="19.5" rx="2" fill="#7EB8DF" stroke="#2A7BB8" stroke-width="0.9"/>
+                    <text x="96" y="124" font-size="3.8" textLength="44" lengthAdjust="spacingAndGlyphs" fill="#5C6B73" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">TPE SILICONE · 100℃</text>
+                    <!-- 左側雙支實體矽膠舌苔刷（灰白款＋經典霧藍款） -->
+                    <g transform="translate(46, 28) rotate(-8)">
+                        <ellipse cx="14" cy="14" rx="11" ry="9" fill="#DCE3E8" stroke="#383431" stroke-width="1.3"/>
+                        <path d="M7 11 Q14 8 21 11 M7 15 Q14 12 21 15" fill="none" stroke="#8C99A3" stroke-width="1.3" stroke-linecap="round"/>
+                        <path d="M10.5 22 L17.5 22 L16.2 98 Q14 103 11.8 98 Z" fill="#F2F4F6" stroke="#383431" stroke-width="1.3"/>
+                    </g>
+                    <g transform="translate(26, 20) rotate(-3)">
+                        <ellipse cx="15" cy="15" rx="12" ry="9.5" fill="#4B95CC" stroke="#383431" stroke-width="1.4"/>
+                        <!-- 醫療級 TPE 雙重刮片＋細密刷毛點 -->
+                        <path d="M7.5 11.5 Q15 8.5 22.5 11.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M7.5 15.5 Q15 12.5 22.5 15.5" fill="none" stroke="#DDF0FC" stroke-width="1.3" stroke-linecap="round"/>
+                        <g fill="#FFFFFF" opacity="0.85">
+                            <circle cx="10.5" cy="19" r="0.9"/><circle cx="13.5" cy="19.5" r="0.9"/><circle cx="16.5" cy="19.5" r="0.9"/><circle cx="19.5" cy="19" r="0.9"/>
+                        </g>
+                        <!-- 人體工學長柄 -->
+                        <path d="M11 24 L19 24 L17.5 104 Q15 110 12.5 104 Z" fill="#6BB0E0" stroke="#383431" stroke-width="1.4"/>
+                        <line x1="15" y1="30" x2="15" y2="96" stroke="#A6D4F2" stroke-width="1.2" stroke-linecap="round"/>
+                        <text x="15" y="76" font-size="3.8" fill="#FFFFFF" text-anchor="middle" font-weight="700" transform="rotate(90, 15, 76)" style="letter-spacing:0.3; font-family:Arial,Helvetica,sans-serif;">La dens</text>
+                    </g>
+                </svg>`,
+                jsmmist: `<svg viewBox="0 0 160 150">
+                    <defs>
+                        <linearGradient id="jsmMistBodyGrad" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#EDEAE4"/>
+                            <stop offset="32%" stop-color="#FFFFFF"/>
+                            <stop offset="72%" stop-color="#F7F5F0"/>
+                            <stop offset="100%" stop-color="#DDD8CE"/>
+                        </linearGradient>
+                        <linearGradient id="jsmMistBoxGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#FAF8F4"/>
+                            <stop offset="100%" stop-color="#ECE7DD"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.55"/>
+                    <ellipse cx="80" cy="139" rx="48" ry="5.5" fill="#5C544C" opacity="0.13"/>
+                    <!-- 背後極簡米白外盒 -->
+                    <rect x="74" y="18" width="46" height="114" rx="3" fill="url(#jsmMistBoxGrad)" stroke="#383431" stroke-width="1.4"/>
+                    <line x1="74" y1="27" x2="120" y2="27" stroke="#DFD8CC" stroke-width="1"/>
+                    <text x="97" y="42" font-size="4.4" textLength="36" lengthAdjust="spacingAndGlyphs" fill="#4A4542" text-anchor="middle" font-weight="600" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">Essential Mool</text>
+                    <text x="97" y="49" font-size="4.6" textLength="38" lengthAdjust="spacingAndGlyphs" fill="#2B2623" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">Micro Fitting Mist</text>
+                    <line x1="84" y1="55" x2="110" y2="55" stroke="#C59B7D" stroke-width="0.9"/>
+                    <text x="97" y="114" font-size="4.2" textLength="38" lengthAdjust="spacingAndGlyphs" fill="#2B2623" text-anchor="middle" font-weight="700" style="letter-spacing:0.2; font-family:Arial,Helvetica,sans-serif;">JUNG SAEM MOOL</text>
+                    <line x1="88" y1="109.5" x2="89.8" y2="107.8" stroke="#E0667B" stroke-width="1.1" stroke-linecap="round"/>
+                    <text x="97" y="123" font-size="3.8" fill="#7D736A" text-anchor="middle" font-weight="600" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">120ml / 55ml</text>
+                    <!-- 左前微米噴霧瓶身 -->
+                    <g transform="translate(38, 14)">
+                        <!-- 噴霧水霧微粒特效 -->
+                        <g fill="#7BAAC8" opacity="0.65">
+                            <circle cx="-8" cy="10" r="1.5"/><circle cx="-13" cy="6" r="1.1"/><circle cx="-15" cy="14" r="1.2"/>
+                            <circle cx="-5" cy="4" r="1"/><circle cx="-11" cy="18" r="0.9"/><circle cx="-18" cy="10" r="0.9"/>
+                        </g>
+                        <!-- 霧白圓柱噴頭蓋 -->
+                        <rect x="7" y="0" width="26" height="24" rx="4" fill="#FFFFFF" stroke="#383431" stroke-width="1.4"/>
+                        <rect x="9" y="21" width="22" height="4" fill="#E0DBD2" stroke="#383431" stroke-width="1"/>
+                        <!-- 霧白圓柱瓶身 -->
+                        <rect x="5" y="25" width="30" height="94" rx="4.5" fill="url(#jsmMistBodyGrad)" stroke="#383431" stroke-width="1.5"/>
+                        <line x1="11" y1="30" x2="11" y2="114" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+                        <!-- 瓶身極簡英文排字 -->
+                        <text x="20" y="45" font-size="3.8" textLength="24" lengthAdjust="spacingAndGlyphs" fill="#5C544C" text-anchor="middle" font-weight="600" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">Essential Mool</text>
+                        <text x="20" y="51.5" font-size="3.9" textLength="25" lengthAdjust="spacingAndGlyphs" fill="#2B2623" text-anchor="middle" font-weight="700" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">Micro Fitting Mist</text>
+                        <circle cx="20" cy="70" r="7.5" fill="#E8F3FA" opacity="0.85" stroke="#B8D4E8" stroke-width="0.9"/>
+                        <path d="M20 65.5 Q23 69.5 23 71.5 A3 3 0 1 1 17 71.5 Q17 69.5 20 65.5 Z" fill="#6A9BC2"/>
+                        <text x="20" y="102" font-size="3.5" textLength="26" lengthAdjust="spacingAndGlyphs" fill="#2B2623" text-anchor="middle" font-weight="700" style="letter-spacing:0.1; font-family:Arial,Helvetica,sans-serif;">JUNG SAEM MOOL</text>
+                        <line x1="14" y1="98" x2="15.5" y2="96.5" stroke="#E0667B" stroke-width="1" stroke-linecap="round"/>
+                        <text x="20" y="111" font-size="3.4" fill="#8C827A" text-anchor="middle" font-weight="600" style="letter-spacing:0; font-family:Arial,Helvetica,sans-serif;">120 ml</text>
+                    </g>
                 </svg>`
             };
             return illustrations[id] || illustrations.celimax;
@@ -7705,7 +7801,9 @@
             { id: 'jsmcushion', store: 'Olive young', badge: 'Olive Young', bg: '#F7F0E4', name: 'JUNG SAEM MOOL 鄭瑄茉氣墊', krName: '정샘물 에센셜 스킨 누더 쿠션', tags: ['連續6年大賞', '奶油微光肌', '服貼不暗沉'], desc: '連續 6 年 Olive Young 氣墊大賞人氣王！輕薄服貼的自然奶油微光妝感，遮瑕與保濕度兼具，不易暗沉。', stamped: false },
             { id: 'rejuall', store: 'Olive young', badge: 'Olive Young', bg: '#F3EDE4', name: 'REJUALL PDRN 修護霜', krName: '닥터 리쥬올 어드밴스드 PDRN 리쥬브네이팅 크림 (20ml)', tags: ['PD3修護霜', 'PDRN 1,200ppm', '修護屏障'], desc: '韓國超火紅 PD3 高純度 PDRN 修護霜（1,200 ppm）！搭配膠原蛋白與玻尿酸，溫和修護乾燥泛紅與肌膚屏障。', stamped: false },
             { id: 'holikaeye', store: 'Olive young', badge: 'Olive Young', bg: '#FCEEF2', name: 'Holika 單色眼影 (PINKID & SOFTIE)', krName: '홀리카홀리카 마이페이브 피스 아이섀도우 (핑키드 / 소프티)', tags: ['淚溝神器', 'PINKID冷粉', 'SOFTIE柔霧奶杏'], desc: '超人氣淚溝提亮神器！必收冷粉調 PINKID 與柔霧奶杏色 SOFTIE 兩款色號，粉質細緻自然膨潤淚溝與臥蠶。', stamped: false },
-            { id: 'olensofresh', store: '其他', badge: '其他', bg: '#E4F4FA', name: 'OLENS O·fresh 隱眼保濕液', krName: '오렌즈 오프레쉬 콘택트렌즈 보습액 (30ml)', tags: ['隱眼保濕滴液', '水滴瓶30ml', '舒緩乾澀'], desc: 'OLENS 專屬隱形眼鏡保濕舒緩滴液（30ml）！配戴隱眼感到乾澀時滴入形成水潤保護膜，水滴瓶身方便隨身攜帶。', stamped: false }
+            { id: 'olensofresh', store: '其他', badge: '其他', bg: '#E6F5FC', name: 'OLENS O·fresh 隱眼保濕液', krName: '오렌즈 오프레쉬 콘택트렌즈 습윤액 (30ml)', tags: ['隱眼保濕', '水潤舒緩', 'OLENS必買'], desc: 'OLENS 人氣隱形眼鏡保濕護理液！戴彩片或長時間配戴乾澀時滴入形成水潤緩衝層，減少異物感、維持雙眼水潤清晰。', stamped: false },
+            { id: 'ladens', store: 'Olive young', badge: 'Olive Young', bg: '#E7F2F7', name: 'La dens 矽膠舌苔刷', krName: '라덴스 베럴 혀클리너 (La dens Better Tongue Cleaner)', tags: ['OY口腔冠軍', '醫療級TPE矽膠', '雙重刮片+刷毛'], desc: 'Olive Young 口腔護理人氣冠軍！醫療級柔軟 TPE 矽膠雙面設計（120 根刷毛＋雙重刮片），溫和清潔舌苔不易作嘔，刷頭可拆並支援熱水消毒。', stamped: false },
+            { id: 'jsmmist', store: 'Olive young', badge: 'Olive Young', bg: '#F4F1EA', name: 'JUNG SAEM MOOL 鄭瑄茉定妝噴霧', krName: '정샘물 에센셜 물 마이크로 피팅 미스트 (55ml / 120ml)', tags: ['微米水霧', '水光定妝膜', '妝前保濕三用'], desc: '韓國彩妝大神鄭瑄茉招牌微米定妝噴霧！細緻如煙的氣壓微粒噴頭，含捷克溫泉水與珍珠精華，妝前保濕、妝後定妝打造自然透亮水光膜。', stamped: false }
         ];
 
         const SHOPPING_STORAGE_KEY = 'busan_v2_shopping_clean_v13';
