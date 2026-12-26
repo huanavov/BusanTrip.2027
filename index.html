@@ -8016,7 +8016,14 @@
                         canceledDuringPress = false;
                         return;
                     }
-                    card.classList.toggle('panel-open');
+                    // 點開新卡片時自動收合其他已展開的卡片，維持畫面整潔
+                    const shouldOpen = !card.classList.contains('panel-open');
+                    grid.querySelectorAll('.shop-slide-card.panel-open').forEach(openCard => {
+                        if (openCard !== card) {
+                            openCard.classList.remove('panel-open');
+                        }
+                    });
+                    card.classList.toggle('panel-open', shouldOpen);
                 });
 
                 grid.appendChild(card);
